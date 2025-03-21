@@ -1,0 +1,320 @@
+create database PlayHouseTest;
+use PlayHouseTest;
+drop database playhousetest;
+
+CREATE TABLE NguoiDung (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    hoTen NVARCHAR(100),
+    ngaySinh DATE,
+    diaChi NVARCHAR(255),
+    anhDaiDien VARCHAR(255),
+    diemTichLuy INT
+);
+
+
+
+CREATE TABLE DanhMucSanPham (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tenDanhMuc NVARCHAR(100),
+    moTa NVARCHAR(255)
+);
+
+
+
+CREATE TABLE KhuyenMai (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    maKhuyenMai VARCHAR(10),
+    tenKhuyenMai NVARCHAR(50),
+    giaTriGiamGia FLOAT,
+    ngayBatDau DATE,
+    ngayKetThuc DATE,
+    trangThai VARCHAR(50)
+);
+
+
+
+CREATE TABLE SanPham (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    danhMuc_id INT NOT NULL,
+    khuyenMai_id INT,
+    tenSanPham NVARCHAR(100),
+    moTaSanPham TEXT,
+    gia FLOAT,
+    soLuongTon INT,
+    hinhAnh VARCHAR(255),
+    hinhAnhChiTiet LONGTEXT,
+    CONSTRAINT FK_SanPham_DanhMuc FOREIGN KEY (danhMuc_id) REFERENCES DanhMucSanPham(id),
+    CONSTRAINT FK_SanPham_KhuyenMai FOREIGN KEY (khuyenMai_id) REFERENCES KhuyenMai(id)
+);
+
+
+
+CREATE TABLE GioHang (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nguoiDung_id INT NOT NULL,
+    CONSTRAINT FK_GioHang_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id)
+);
+
+
+
+CREATE TABLE ChiTietGioHang (
+    gioHang_id INT NOT NULL,
+    sanPham_id INT NOT NULL,
+    soLuong INT,
+    gia FLOAT,
+    tongTien FLOAT,
+    PRIMARY KEY (gioHang_id, sanPham_id),
+    CONSTRAINT FK_ChiTietGioHang_GioHang FOREIGN KEY (gioHang_id) REFERENCES GioHang(id),
+    CONSTRAINT FK_ChiTietGioHang_SanPham FOREIGN KEY (sanPham_id) REFERENCES SanPham(id)
+);
+
+
+
+CREATE TABLE YeuThich (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nguoiDung_id INT NOT NULL,
+    sanPham_id INT NOT NULL,
+    CONSTRAINT FK_YeuThich_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id),
+    CONSTRAINT FK_YeuThich_SanPham FOREIGN KEY (sanPham_id) REFERENCES SanPham(id)
+);
+
+
+
+CREATE TABLE DonHang (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nguoiDung_id INT NOT NULL,
+    maVanDon VARCHAR(10),
+    CONSTRAINT FK_DonHang_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id)
+);
+
+
+
+CREATE TABLE ChiTietDonHang (
+    donHang_id INT NOT NULL,
+    sanPham_id INT NOT NULL,
+    soLuong INT,
+    gia FLOAT,
+    tongTien FLOAT,
+    ghiChu TEXT,
+    ngayTao DATE,
+    PRIMARY KEY (donHang_id, sanPham_id),
+    CONSTRAINT FK_ChiTietDonHang_DonHang FOREIGN KEY (donHang_id) REFERENCES DonHang(id),
+    CONSTRAINT FK_ChiTietDonHang_SanPham FOREIGN KEY (sanPham_id) REFERENCES SanPham(id)
+);
+
+
+CREATE TABLE YeuCauHoTro (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nguoiDung_id INT NOT NULL,
+    tieuDe NVARCHAR(255),
+    noiDung TEXT,
+    ngayTao DATETIME,
+    trangThai VARCHAR(50),
+    CONSTRAINT FK_YeuCauHoTro_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id)
+);
+
+
+CREATE TABLE NhanVienHoTro (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nguoiDung_id INT NOT NULL,
+    trangThaiLamViec NVARCHAR(50),
+    CONSTRAINT FK_NhanVienHoTro_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id)
+);
+
+
+CREATE TABLE PhanHoiYeuCau (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    yeuCauHoTro_id INT NOT NULL,
+    nguoiDung_id INT NOT NULL,
+    nhanVienHoTro_id INT NOT NULL,
+    noiDung TEXT,
+    ngayPhanHoi DATETIME,
+    CONSTRAINT FK_PhanHoiYeuCau_YeuCauHoTro FOREIGN KEY (yeuCauHoTro_id) REFERENCES YeuCauHoTro(id),
+    CONSTRAINT FK_PhanHoiYeuCau_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id),
+    CONSTRAINT FK_PhanHoiYeuCau_NhanVienHoTro FOREIGN KEY (nhanVienHoTro_id) REFERENCES NhanVienHoTro(id)
+);
+
+
+CREATE TABLE DanhGiaSanPham (
+    nguoiDung_id INT NOT NULL,
+    sanPham_id INT NOT NULL,
+    soSao FLOAT,
+    nhanXet TEXT,
+    ngayTao DATE,
+    PRIMARY KEY (nguoiDung_id, sanPham_id),
+    CONSTRAINT FK_DanhGiaSanPham_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id),
+    CONSTRAINT FK_DanhGiaSanPham_SanPham FOREIGN KEY (sanPham_id) REFERENCES SanPham(id)
+);
+
+
+CREATE TABLE TrangThaiDonHang (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tenTrangThai NVARCHAR(50)
+);
+
+
+CREATE TABLE ThongTinVanChuyen (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    donHang_id INT NOT NULL,
+    trangThaiDonHang_id INT NOT NULL,
+    hoTenNguoiNhan NVARCHAR(100),
+    soDienThoaiNhanHang VARCHAR(11),
+    maVanDon VARCHAR(10),
+    diaChiGiaoNhan NVARCHAR(200),
+    phiVanChuyen FLOAT,
+    ngayGiaoDuKien DATE,
+    CONSTRAINT FK_ThongTinVanChuyen_DonHang FOREIGN KEY (donHang_id) REFERENCES DonHang(id),
+    CONSTRAINT FK_ThongTinVanChuyen_TrangThaiDonHang FOREIGN KEY (trangThaiDonHang_id) REFERENCES TrangThaiDonHang(id)
+);
+
+
+CREATE TABLE TrangThaiThanhToan (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tenTrangThai NVARCHAR(50)
+);
+
+
+CREATE TABLE ThongTinThanhToan (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    donHang_id INT NOT NULL,
+    trangThaiThanhToan_id INT NOT NULL,
+    phuongThucThanhToan NVARCHAR(50),
+    soTien FLOAT,
+    ngayThanhToan DATETIME,
+    maGiaoDich VARCHAR(10),
+    CONSTRAINT FK_ThongTinThanhToan_DonHang FOREIGN KEY (donHang_id) REFERENCES DonHang(id),
+    CONSTRAINT FK_ThongTinThanhToan_TrangThaiThanhToan FOREIGN KEY (trangThaiThanhToan_id) REFERENCES TrangThaiThanhToan(id)
+);
+
+
+CREATE TABLE LichSuHoatDong (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nguoiDung_id INT NOT NULL,
+    hanhDong NVARCHAR(255),
+    moTa TEXT,
+    thoiGian DATETIME,
+    diaChiIP VARCHAR(20),
+    CONSTRAINT FK_LichSuHoatDong_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id)
+);
+
+
+CREATE TABLE QuanTriVien (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nguoiDung_id INT NOT NULL,
+    CONSTRAINT FK_QuanTriVien_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id)
+);
+
+
+
+CREATE TABLE Quyen (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tenQuyen NVARCHAR(50),
+    moTa NVARCHAR(200)
+);
+
+
+CREATE TABLE VaiTro (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tenVaiTro NVARCHAR(50),
+    moTa NVARCHAR(200)
+);
+
+
+CREATE TABLE PhanQuyen (
+    vaiTro_id INT NOT NULL,
+    quyen_id INT NOT NULL,
+    trangThai NVARCHAR(50),
+    PRIMARY KEY (vaiTro_id, quyen_id),
+    CONSTRAINT FK_PhanQuyen_VaiTro FOREIGN KEY (vaiTro_id) REFERENCES VaiTro(id),
+    CONSTRAINT FK_PhanQuyen_Quyen FOREIGN KEY (quyen_id) REFERENCES Quyen(id)
+);
+
+
+CREATE TABLE ChiTietVaiTro (
+    nguoiDung_id INT NOT NULL,
+    vaiTro_id INT NOT NULL,
+    ngayGan DATE,
+    PRIMARY KEY (nguoiDung_id, vaiTro_id),
+    CONSTRAINT FK_ChiTietVaiTro_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id),
+    CONSTRAINT FK_ChiTietVaiTro_VaiTro FOREIGN KEY (vaiTro_id) REFERENCES VaiTro(id)
+);
+
+
+CREATE TABLE TaiKhoan (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nguoiDung_id INT NOT NULL,
+    tenDangNhap VARCHAR(200),
+    matKhau VARCHAR(255),
+    email VARCHAR(200),
+    soDienThoai VARCHAR(11),
+    trangThai NVARCHAR(50),
+    ngayTao DATETIME,
+    lanDangNhapCuoi DATETIME,
+    CONSTRAINT FK_TaiKhoan_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id)
+);
+
+
+CREATE TABLE ThongBao (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nguoiDung_id INT NOT NULL,
+    tieuDe NVARCHAR(200),
+    noiDung TEXT,
+    ngayTao DATETIME,
+    CONSTRAINT FK_ThongBao_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id)
+);
+
+CREATE TABLE BaoCaoThongKe (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    quanTriVien_id INT NOT NULL,
+    tieuDe TEXT,
+    noiDung TEXT,
+    thoiGianBaoCao DATETIME,
+    CONSTRAINT FK_BaoCaoThongKe_QuanTriVien FOREIGN KEY (quanTriVien_id) REFERENCES QuanTriVien(id)
+);
+
+
+-- Thêm dữ liệu vào bảng VaiTro
+INSERT INTO VaiTro (tenVaiTro, moTa) VALUES 
+(N'Quản trị viên', N'Quản lý hệ thống'),
+(N'Nhân viên', N'Nhân viên hỗ trợ khách hàng'),
+(N'Khách hàng', N'Người mua hàng trên hệ thống');
+
+-- Thêm dữ liệu vào bảng Quyen
+INSERT INTO Quyen (tenQuyen, moTa) VALUES 
+(N'Quản lý sản phẩm', N'Có quyền thêm, sửa, xóa sản phẩm'),
+(N'Quản lý đơn hàng', N'Có quyền xử lý đơn hàng'),
+(N'Quản lý tài khoản', N'Có quyền quản lý tài khoản người dùng'),
+(N'Báo cáo thống kê', N'Có quyền xem báo cáo thống kê');
+
+-- Thêm dữ liệu vào bảng DanhMucSanPham
+INSERT INTO DanhMucSanPham (tenDanhMuc, moTa) VALUES 
+(N'Labubu', N'Các sản phẩm đồ chơi labubu'),
+(N'Lego', N'Các sản phẩm đồ chơi lego'),
+(N'BabyThree', N'Các sản phẩm đồ chơi babythree'),
+(N'Mô Hình', N'Các sản phẩm mô hình');
+
+-- Thêm dữ liệu vào bảng TrangThaiDonHang
+INSERT INTO TrangThaiDonHang (tenTrangThai) VALUES 
+(N'Chờ xác nhận'),
+(N'Đang xử lý'),
+(N'Đang giao hàng'),
+(N'Đã giao'),
+(N'Đã hủy');
+
+-- Thêm dữ liệu vào bảng TrangThaiThanhToan
+INSERT INTO TrangThaiThanhToan (tenTrangThai) VALUES 
+(N'Chưa thanh toán'),
+(N'Đã thanh toán'),
+(N'Đang xử lý'),
+(N'Hoàn tiền');
+
+select * from vaitro;
+select * from quyen;
+select * from TrangThaiDonHang;
+select * from TrangThaiThanhToan;
+select * from DanhMucSanPham;
+
+SELECT id, tenDanhMuc, moTa FROM DanhMucSanPham;
+select * from SanPham;
+
+delete from SanPham where id=2;

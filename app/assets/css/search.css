@@ -1,0 +1,117 @@
+/********************************** 
+  Search Overlay (slide-down)
+**********************************/
+.search-overlay {
+  position: fixed;      /* Luôn dính lên đầu màn hình */
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  padding: 40px 0;      /* Tạo khoảng trống trên/dưới */
+  transform: translateY(-100%); /* Ẩn ở trên */
+  transition: transform 0.3s ease;
+  z-index: 999;        /* Đảm bảo nằm trên header */
+}
+
+/* Khi thêm class .active => trượt xuống */
+.search-overlay.active {
+  transform: translateY(0);
+}
+
+
+.search-overlay-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Tùy chỉnh khung search-box */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.search-box input {
+  padding: 15px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px 0 0 4px;
+  width: 500px;   /* Hoặc tuỳ chỉnh */
+  max-width: 100%;
+}
+.search-box button {
+  padding: 8px 15px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  background-color: #20B2AA;
+  color: #fff;
+  border-radius: 0 4px 4px 0;
+}
+.search-box img {
+  width: 30px;
+  height: 30px;
+}
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 997;
+}
+
+.overlay.active {
+  display: block;
+}
+/* Responsive cho mobile */
+@media (max-width: 768px) {
+  .search-overlay {
+    padding: 42px 10px; /* Giảm padding cho mobile */
+  }
+  /* Ẩn logo và icons */
+  .search-overlay-content .logo {
+    display: none;
+  }
+  .search-overlay-content .icons {
+    display: none;
+  }
+  .search-overlay-content {
+    display: flex;
+    flex-direction: column; /* Sắp xếp theo cột */
+    align-items: center;    /* Căn giữa theo chiều ngang */
+    justify-content: center; /* Căn giữa theo chiều dọc */
+  }
+  /* Giới hạn chiều rộng của ô tìm kiếm để input dài hơn */
+  .search-box {
+    width: 100%;
+    max-width: 600px; /* Tăng max-width cho khung tìm kiếm */
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 0 auto;
+  }
+  .search-box input {
+    width: 100%;  /* Input chiếm toàn bộ chiều rộng của .search-box */
+    padding: 15px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+  }
+  .search-box button {
+    padding: 8px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    background-color: #20B2AA;
+    color: #fff;
+    border-radius: 0 4px 4px 0;
+  }
+  .search-box img {
+    width: 30px;
+    height: 30px;
+  }
+}

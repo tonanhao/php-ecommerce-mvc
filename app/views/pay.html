@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayHouse - Website</title>
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script> -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/footer.css">
+    <link rel="stylesheet" href="../assets/css/search.css">
+    <link rel="stylesheet" href="../assets/css/login.css">
+    <link rel="stylesheet" href="../assets/css/home-main-1.css">
+    <link rel="stylesheet" href="../assets/css/home-main-2.css">
+    <link rel="stylesheet" href="../assets/css/home-main-3.css">
+    <link rel="stylesheet" href="../assets/css/colections.css">
+    <link rel="stylesheet" href="../assets/css/contact.css">
+    <link rel="stylesheet" href="../assets/css/pay.css">
+    <link rel="stylesheet" href="../assets/css/introduce.css">
+    <link rel="stylesheet" href="../assets/css/cart.css">
+    <link rel="stylesheet" href="../assets/css/product-details.css">
+    <link rel="stylesheet" href="../assets/css/check-order.css">
+    <link rel="stylesheet" href="../assets/css/wishlist.css">
+</head>
+
+<body>
+    <div class="announcement">
+        WEBSITE CHÍNH THỨC CỦA PLAYHOUSE
+        <button class="close-btn" onclick="this.parentElement.style.display='none'">&times;</button>
+    </div>
+    <!-- Header -->
+    <header class="pc-header">
+        <div class="container">
+            <div class="header-top">
+                <!-- Mobile Menu Button -->
+                <div class="mobile-menu-btn" id="mobileMenuBtn">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+                <div class="logo">
+                    <a href="index.html"><img src="../assets/images/Logo_PlayHouse.gif" alt="PlayHouse Logo"></a>
+                </div>
+                <nav class="navbar">
+                    <div class="navbar-content">
+                        <div class="nav-links">
+                            <div class="navbar-link"><a href="index.html">Trang chủ</a></div>
+                            <div class="navbar-link"><a href="introduce.html">Giới thiệu</a></div>
+                            <div class="nav-item">
+                                <a href="colections.html" class="product-link">
+                                    <svg class="lightning-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                                    </svg>
+                                    Sản phẩm
+                                    <img src="../assets/images/down-icon.png" alt="icon-down">
+                                </a>
+                                <div class="dropdown-menu">
+                                    <a href="#" class="dropdown-item">bb3</a>
+                                    <a href="#" class="dropdown-item">labubu</a>
+                                    <a href="#" class="dropdown-item">lego</a>
+                                    <a href="#" class="dropdown-item">origami</a>
+                                    <a href="#" class="dropdown-item">mô hình</a>
+                                    <a href="#" class="dropdown-item">lol tuân</a>
+                                </div>
+                            </div>
+                            <div class="navbar-link"><a href="contact.html">Liên hệ</a></div>
+                            <div class="navbar-link"><a href="check-order.html">Kiểm tra đơn hàng</a></div>
+                        </div>
+                    </div>
+                </nav>
+                <nav class="icons">
+                    <button class="icon-btn btn-search" id="toggleSearch" title="Tìm kiếm">
+                        <img src="../assets/images/search.png" alt="Search">
+                    </button>
+                    <button class="icon-btn" id="userBtnHeader" title="Tài khoản">
+                        <img src="../assets/images/user.png" alt="User">
+                    </button>
+                    <button class="icon-btn" title="Yêu thích">
+                        <a href="wishlist.html"><img src="../assets/images/heart.png" alt="Heart"></a>
+                        <span class="badge">1</span>
+                    </button>
+                    <button class="icon-btn" title="Giỏ hàng">
+                        <a href="cart.html"><img src="../assets/images/shopcart.png" alt="Cart"></a>
+                        <span class="badge">0</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <!-- Overlay for mobile menu -->
+    <div class="mobileOverlay" id="mobileOverlay"></div>
+    <!-- Mobile Navigation Menu - Side Drawer Style -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <img src="../assets/images/white-user-toggle.png" alt="User">
+            <div class="account-info" id="mobileAccountInfo">
+                <h3>Tài khoản</h3>
+                <p>Đăng nhập</p>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="index.html"><i class="material-icons">home</i> Trang chủ</a>
+            <a href="introduce.html"><i class="material-icons">info</i>Giới thiệu</a>
+            <div class="nav-item">
+                <a href="colections.html" class="product-link" id="mobileProductLink">
+                    <i class="material-icons">shopping_bag</i>Sản phẩm
+                    <span class="arrow">›</span>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="#" class="dropdown-item">Đồ chơi mô hình</a>
+                    <a href="#" class="dropdown-item">Gấu bông</a>
+                    <a href="#" class="dropdown-item">Phụ kiện</a>
+                    <a href="#" class="dropdown-item">Đồ trang trí</a>
+                    <a href="#" class="dropdown-item">Quà tặng</a>
+                    <a href="#" class="dropdown-item">Sản phẩm mới</a>
+                </div>
+            </div>
+            <a href="contact.html"><i class="material-icons">headset_mic</i>Liên hệ</a>
+            <a href="check-order.html"><i class="material-icons">local_shipping</i>Kiểm tra đơn hàng</a>
+        </div>
+    </div>
+    <!-- Khối Tìm Kiếm Ẩn (Slide-down) -->
+    <div class="overlay" id="overlay"></div>
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-overlay-content container">
+            <!-- Logo bên trái (nếu bạn muốn lặp lại logo) -->
+            <div class="logo">
+                <a href="index.html"><img src="../assets/images/Logo_PlayHouse.gif" alt="PlayHouse Logo"></a>
+            </div>
+
+            <!-- Ô nhập search ở giữa -->
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="" />
+                <button><img src="../assets/images/search-white.png" alt="Search"></button>
+            </div>
+
+            <!-- Icon bên phải (nếu cần) -->
+            <div class="icons">
+                <button class="icon-btn btn-search" id="toggleSearch" title="Tìm kiếm">
+                    <img src="../assets/images/search.png" alt="Search">
+                </button>
+                <button class="icon-btn" id="userBtnOverlay" title="Tài khoản">
+                    <img src="../assets/images/user.png" alt="User">
+                </button>
+                <button class="icon-btn" title="Yêu thích">
+                    <a href="wishlist.html"><img src="../assets/images/heart.png" alt="Heart"></a>
+                    <span class="badge">1</span>
+                </button>
+                <button class="icon-btn" title="Giỏ hàng">
+                    <a href="cart.html"><img src="../assets/images/shopcart.png" alt="Cart"></a>
+                    <span class="badge">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Login/Register -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-container">
+            <button class="close-modal" id="closeAuthModal">&times;</button>
+
+            <!-- Navigation Tabs -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Đăng nhập</button>
+                <button class="auth-tab" data-tab="register">Đăng ký</button>
+            </div>
+
+            <!-- Login Form -->
+            <div class="auth-form active" id="loginForm">
+                <h2>Đăng nhập</h2>
+                <form>
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="Nhập email của bạn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Mật khẩu</label>
+                        <div class="password-input">
+                            <input type="password" id="loginPassword" placeholder="Nhập mật khẩu" required>
+                            <button type="button" class="toggle-password">
+                                <i class="material-icons">visibility_off</i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <div class="remember-me">
+                            <input type="checkbox" id="rememberMe">
+                            <label for="rememberMe">Ghi nhớ đăng nhập</label>
+                        </div>
+                        <button type="button" id="forgotPasswordBtn">Quên mật khẩu?</button>
+                    </div>
+                    <button type="submit" class="auth-btn">Đăng nhập</button>
+                </form>
+                <div class="social-login">
+                    <p>Hoặc đăng nhập với</p>
+                    <div class="social-buttons">
+                        <button class="social-btn facebook">
+                            <i class="material-icons">facebook</i>
+                            Facebook
+                        </button>
+                        <button class="social-btn google">
+                            <img src="../assets/images/logo-gg.png" alt="Google">
+                            Google
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div class="auth-form" id="registerForm">
+                <h2>Đăng ký</h2>
+                <form>
+                    <div class="form-group">
+                        <label for="registerName">Họ <span class="required">*</span></label>
+                        <input type="text" id="registerName" placeholder="Họ" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerName">Tên <span class="required">*</span></label>
+                        <input type="text" id="registerName" placeholder="Tên" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPhone">Số điện thoại <span class="required">*</span></label>
+                        <input type="tel" id="registerPhone" placeholder="Số điện thoại" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email <span class="required">*</span></label>
+                        <input type="email" id="registerEmail" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Mật khẩu <span class="required">*</span></label>
+                        <div class="password-input">
+                            <input type="password" id="registerPassword" placeholder="Mật khẩu" required>
+                            <button type="button" class="toggle-password">
+                                <i class="material-icons">visibility_off</i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <div class="remember-me">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <label for="agreeTerms">Tôi đồng ý với <a href="#">Điều khoản dịch vụ</a> và <a
+                                    href="#">Chính sách bảo mật</a></label>
+                        </div>
+                    </div>
+                    <button type="submit" class="auth-btn">Đăng ký</button>
+                </form>
+                <div class="social-login">
+                    <p>Hoặc đăng ký với</p>
+                    <div class="social-buttons">
+                        <button class="social-btn facebook">
+                            <i class="material-icons">facebook</i>
+                            Facebook
+                        </button>
+                        <button class="social-btn google">
+                            <img src="../assets/images/logo-gg.png" alt="Google">
+                            Google
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forgot Password Form -->
+            <div class="auth-form" id="forgotPasswordForm">
+                <h2>Quên mật khẩu</h2>
+                <!-- <p></p> -->
+                <form>
+                    <div class="form-group">
+                        <label for="forgotEmail">Vui lòng nhập email đã đăng ký để đặt lại mật khẩu. <span
+                                class="required">*</span></label>
+                        <input type="email" id="forgotEmail" placeholder="Nhập email của bạn" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Gửi yêu cầu</button>
+                    <button type="button" class="back-to-login">Quay lại đăng nhập</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <main>
+        <div class="container">
+            <div class="pay-hero-section">
+                <div class="back-to-cart-section">
+                    <a href="cart.html" class="pay-cancel-button"><i class="material-icons">arrow_back_ios_new</i> <strong>Quay lại giỏ hàng</strong></a>
+                </div>
+                <div class="pay-container_first ">
+                    <h1>Thanh toán đơn hàng</h1>
+                </div>
+            </div>
+            <form action="">
+                <div class="pay-section">
+                    <!-- pay Form -->
+                    <div class="pay-form">
+                        <h2 class="pay-title">Thông tin nhận hàng</h2>
+                        <div id="payForm" class="pay-form-container">
+                            <div class="pay-form-group">
+                                <label for="name" class="pay-form-label">Họ và tên <span class="required">*</span></label>
+                                <input type="text" id="name" name="name" placeholder="Nhập họ và tên người nhận"
+                                    required class="pay-form-input">
+                            </div>
+                            <div class="pay-form-group">
+                                <label for="address" class="pay-form-label">Địa chỉ <span class="required">*</span></label>
+                                <input type="text" id="address" name="address" placeholder="Nhập địa chỉ nhận hàng"
+                                    required class="pay-form-input">
+                            </div>
+                            <div class="pay-form-group pay-form-row">
+                                <div class="pay-form-col">
+                                    <label for="phone" class="pay-form-label">Số điện thoại <span
+                                            class="required">*</span></label>
+                                    <input type="tel" id="phone" name="phone" placeholder="Nhập số điện thoại nhận hàng"
+                                        class="pay-form-input">
+                                </div>
+                            </div>
+                            <div class="pay-form-group">
+                                <label for="message" class="pay-form-label">Ghi chú đơn hàng</label>
+                                <textarea id="message" name="message" rows="5"
+                                    placeholder="Nhập nội dung ghi chú cho shop..." required
+                                    class="pay-form-textarea"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pay-info">
+                        <h2 class="pay-title">Thông Tin đơn hàng</h2>
+                        <div class="pay-item">
+                            <div class="pay-details">
+                                <div class="item">
+                                    <div class="item-info">
+                                        <div class="item-image">
+                                            <img src="../assets/images/sanpham/labubu/sanpham-labubu-1.jpg" alt="sanpham-labubu-1">
+                                        </div>
+                                        <div class="item-details">
+                                            LABUBU × PRONOUNCE - WINGS OF FORTUNE
+                                            <div class="quantity">x 1</div>
+                                        </div>
+                                    </div>
+                                    <div class="item-price">500,000 đ</div>
+                                </div>
+
+                                <div class="item">
+                                    <div class="item-info">
+                                        <div class="item-image">
+                                            <img src="../assets/images/sanpham/labubu/sanpham-labubu-2.jpg" alt="sanpham-labubu-2">
+                                        </div>
+                                        <div class="item-details">
+                                            LABUBU - Good Luck To You
+                                            <div class="quantity">x 1</div>
+                                        </div>
+                                    </div>
+                                    <div class="item-price">200,000 đ</div>
+                                </div>
+                                <div class="item">
+                                    <div class="item-info">
+                                        <div class="item-image">
+                                            <img src="../assets/images/sanpham/labubu/sanpham-labubu-3.jpg" alt="sanpham-labubu-3">
+                                        </div>
+                                        <div class="item-details">
+                                            Labubu Chinese New Year China
+                                            <div class="quantity">x 1</div>
+                                        </div>
+                                    </div>
+                                    <div class="item-price">100,000 đ</div>
+                                </div>
+
+                                <div class="item">
+                                    <div class="item-info">
+                                        <div class="item-image">
+                                            <img src="../assets/images/sanpham/babythree/sanpham-babythree-1.jpg" alt="sanpham-babythree-1">
+                                        </div>
+                                        <div class="item-details">
+                                            Baby Three 12 Con Giáp Zodiac Chinese
+                                            <div class="quantity">x 1</div>
+                                        </div>
+                                    </div>
+                                    <div class="item-price">400,000 đ</div>
+                                </div>
+                                <div class="coupon-box">
+                                    <input type="text" id="couponInput" placeholder="Nhập mã giảm giá" />
+                                    <button type="submit" class="btn-coupon">Áp dụng</button>
+                                </div>
+                                <div class="total-temp-row">
+                                    <div>Tạm tính</div>
+                                    <div>1,200,000 đ</div>
+                                </div>
+                                <div class="shipping-row">
+                                    <div>Phí vận chuyển</div>
+                                    <div>30,000 đ</div>
+                                </div>
+                                <div class="coupon-row">
+                                    <div>Mã giảm giá</div>
+                                    <div>0 đ</div>
+                                </div>
+
+                                <div class="total-row">
+                                    <div>Tổng</div>
+                                    <div>1,230,000 đ</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pay-hours">
+                            <h6 class="pay-subtitle">Phương thức thanh toán: <span class="required">*</span></h6>
+                            <div class="payMethod-row">
+                                <div class="pay-col">
+                                    <input type="radio" id="pay-method-1" name="pay-method" value="offline" checked>
+                                    <label for="pay-method-1">Thanh toán khi nhận hàng</label>
+                                </div>
+                                <div class="pay-col">
+                                    <input type="radio" id="pay-method-2" name="pay-method" value="online">
+                                    <label for="pay-method-2">Thanh toán trực tuyến (momo, zalopay,...)</label>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="confirm.html" class="pay-submit-button">Đặt hàng</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-bottom-nav">
+        <div class="nav-items">
+            <a href="index.html" class="nav-item active" id="mobileHomeBtn">
+                <i class="material-icons">home</i>
+                <span>Trang chủ</span>
+            </a>
+            <a href="colections.html" class="nav-item" id="mobileCategoryBtn">
+                <i class="material-icons">category</i>
+                <span>Danh mục</span>
+            </a>
+            <a href="cart.html" class="nav-item" id="mobileCartBtn">
+                <i class="material-icons">shopping_cart</i>
+                <span>Giỏ hàng</span>
+            </a>
+            <a href="wishlist.html" class="nav-item" id="mobileFavoriteBtn">
+                <i class="material-icons">favorite</i>
+                <span>Yêu thích</span>
+            </a>
+            <a href="#" class="nav-item" id="mobileAccountBtn">
+                <i class="material-icons">person</i>
+                <span>Tài khoản</span>
+            </a>
+        </div>
+    </div>
+    <footer>
+        <div class="footer-content container">
+            <div class="footer-section">
+                <h3>Về Chúng Tôi</h3>
+                <ul>
+                    <li><a href="#">Giới Thiệu</a></li>
+                    <li><a href="#">Tin Tức</a></li>
+                    <li><a href="#">Tuyển Dụng</a></li>
+                    <li><a href="#">Liên Hệ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Hỗ Trợ Khách Hàng</h3>
+                <ul>
+                    <li><a href="#">Hướng Dẫn Mua Hàng</a></li>
+                    <li><a href="#">Chính Sách Đổi Trả</a></li>
+                    <li><a href="#">Chính Sách Bảo Hành</a></li>
+                    <li><a href="#">Phương Thức Thanh Toán</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Kết Nối Với Chúng Tôi</h3>
+                <div class="social-links">
+                    <a href="#"><i class="material-icons">facebook</i></a>
+                    <a href="#"><i class="material-icons">tiktok</i></a>
+                </div>
+                <p>Hotline: 1900 xxxx</p>
+                <p>Email: support@example.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>© 2025 PlayHouse - Team4 🤦‍♂️. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="../assets/js/search.js"></script>
+    <script src="../assets/js/login.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/home-main-1.js"></script>
+    <script src="../assets/js/home-main-2.js"></script>
+    <script src="../assets/js/colections.js"></script>
+    <script src="../assets/js/category-colections.js"></script>
+    <script src="../assets/js/cart.js"></script>
+    <script src="../assets/js/product-details.js"></script>
+    <script src="../assets/js/check-order.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlayHouseAdmin</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/admin/admin.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- Include Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <img src="../assets/images/LogoAdmin_PlayHouse.svg" alt="logoAdmin">
+      </div>
+      <div class="nav-menu">
+        <div class="nav-item active" data-tab="dashboard">
+          <i class="fas fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </div>
+        <div class="nav-item" data-tab="products">
+          <i class="fas fa-box"></i>
+          <span>Products</span>
+        </div>
+        <div class="nav-item" data-tab="orders">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Orders</span>
+        </div>
+        <div class="nav-item" data-tab="users">
+          <i class="fas fa-users"></i>
+          <span>Users</span>
+        </div>
+        <div class="nav-item" data-tab="banner">
+          <i class="fas fa-images"></i>
+          <span>Banner</span>
+        </div>
+      </div>
+      <h6>© PlayHouseAdmin_Nhom4</h6>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="header" id="headeradmin">
+        <button class="toggle-sidebar" id="toggleSidebar">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="user-info">
+          <span>Admin User</span>
+          <i class="fas fa-user-circle"></i>
+        </div>
+      </div>
+      <!-- Dashboard Tab -->
+      <div class="tab-content active" id="dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Tổng doanh thu</h3>
+            <span class="value">$12,345</span>
+            <span class="change">+12%</span>
+          </div>
+          <div class="stat-card">
+            <h3>Số sản phẩm</h3>
+            <span class="value">25</span>
+            <span class="change">+5%</span>
+          </div>
+          <div class="stat-card">
+            <h3>Tổng đơn hàng</h3>
+            <span class="value">156</span>
+            <span class="change">+2%</span>
+          </div>
+          <div class="stat-card">
+            <h3>Số khách hàng</h3>
+            <span class="value">1,234</span>
+            <span class="change">+8%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Tab -->
+      <div class="tab-content" id="products">
+        <button class="add-btn" id="openFormBtn">Thêm mới</button>
+
+        <div class="overlay" id="overlay"></div>
+
+        <div class="add-product-form" id="addProductFormContainer">
+          <h3>Add New Product</h3>
+          <form id="addProductForm">
+            <input type="text" id="productName" placeholder="Product Name" required>
+            <input type="text" id="description" placeholder="Description" required>
+
+            <!-- Chọn ảnh từ thư mục -->
+            <input type="file" id="imageFile" accept="image/*">
+            <img id="previewImage" class="hidden" alt="Image Preview">
+            <!-- Chọn nhiều ảnh từ thư mục -->
+            <input type="file" id="imageFile" accept="image/*">
+            <img id="previewImage" class="hidden" alt="Image Preview">
+
+            <input type="text" id="productCategory" placeholder="Category" required>
+            <input type="number" id="productPrice" placeholder="Price" required>
+            <input type="number" id="productStock" placeholder="Stock" required>
+
+            <button type="submit" class="action-btn btn-edit">Add Product</button>
+          </form>
+        </div>
+        <div class="data-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Product Id</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Image</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#1</td>
+                <td>LEGO City</td>
+                <td>Building Toys</td>
+                <td><img src="../uploads/1736830295287.jpg" alt="Product Image"></td>
+                <td>$29.99</td>
+                <td>24</td>
+                <td>
+                  <button class="action-btn btn-edit">Edit</button>
+                  <button class="action-btn btn-delete">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <td>#2</td>
+                <td>LEGO City</td>
+                <td>Building Toys</td>
+                <td><img src="../uploads/1736830295287.jpg" alt="Product Image"></td>
+                <td>$29.99</td>
+                <td>24</td>
+                <td>
+                  <button class="action-btn btn-edit">Edit</button>
+                  <button class="action-btn btn-delete">Delete</button>
+                </td>
+              </tr>
+              <!-- More product rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Orders Tab -->
+      <div class="tab-content" id="orders">
+        <div class="update-order-form">
+          <h3>Update Order Status</h3>
+          <form id="updateOrderForm">
+            <input type="text" id="orderId" placeholder="Order ID" required>
+            <select id="orderStatus" required>
+              <option value="Pending">Pending</option>
+              <option value="Completed">Completed</option>
+            </select>
+            <button type="submit" class="action-btn btn-edit">Update Status</button>
+          </form>
+        </div>
+        <div class="data-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#12345</td>
+                <td>John Doe</td>
+                <td>2024-02-19</td>
+                <td><span class="status-badge status-pending">Pending</span></td>
+                <td>$99.99</td>
+                <td>
+                  <button class="action-btn btn-edit">Edit</button>
+                  <button class="action-btn btn-delete">Delete</button>
+                </td>
+              </tr>
+              <!-- More order rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Users Tab -->
+      <div class="tab-content" id="users">
+        <div class="data-table">
+          <table>
+            <thead>
+              <tr>
+                <th>User Id</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Join Date</th>
+                <th>Orders</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#1</td>
+                <td>John Doe</td>
+                <td>jane@example.com</td>
+                <td>2024-01-15</td>
+                <td>5</td>
+                <td>
+                  <button class="action-btn btn-view">View Profile</button>
+                </td>
+              </tr>
+              <!-- More user rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tab-content" id="banner">
+        <div class="data-table">
+          <table>
+            <thead>
+              <tr>
+                <th>banner Id</th>
+                <th>Image</th>
+                <th>title</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#1</td>
+                <td><img src="../uploads/1736830295287.jpg" alt="banner Image"></td>
+                <td>Labubu moi nhat 2025</td>
+                <td>
+                  <button class="action-btn btn-edit">Edit</button>
+                  <button class="action-btn btn-delete">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+    const sidebar = document.getElementById("sidebar");
+    const toggleSidebarBtn = document.getElementById("toggleSidebar");
+    const navItems = document.querySelectorAll(".nav-item");
+    const tabContents = document.querySelectorAll(".tab-content");
+    const addProductFormContainer = document.getElementById("addProductFormContainer");
+    const overlay = document.getElementById("overlay");
+    const openFormBtn = document.getElementById("openFormBtn");
+    const addProductForm = document.getElementById("addProductForm");
+    const imageFileInputs = document.querySelectorAll("input[type='file']");
+    const previewImages = document.querySelectorAll("#previewImage");
+    
+    // Toggle sidebar
+    toggleSidebarBtn.addEventListener("click", function () {
+        sidebar.classList.toggle("collapsed");
+    });
+    
+    // Tab navigation
+    navItems.forEach(item => {
+        item.addEventListener("click", function () {
+            document.querySelector(".nav-item.active").classList.remove("active");
+            item.classList.add("active");
+            const tab = item.getAttribute("data-tab");
+            tabContents.forEach(content => {
+                content.classList.toggle("active", content.id === tab);
+            });
+        });
+    });
+    
+    // Open & close add product form
+    openFormBtn.addEventListener("click", function () {
+        addProductFormContainer.classList.add("active");
+        overlay.classList.add("active");
+    });
+    
+    overlay.addEventListener("click", function () {
+        addProductFormContainer.classList.remove("active");
+        overlay.classList.remove("active");
+    });
+    
+    // Image preview
+    imageFileInputs.forEach((input, index) => {
+        input.addEventListener("change", function () {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    previewImages[index].src = e.target.result;
+                    previewImages[index].classList.remove("hidden");
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    });
+    
+    // Handle add product form submission
+    addProductForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        alert("Sản phẩm đã được thêm thành công!");
+        addProductForm.reset();
+        previewImages.forEach(img => img.classList.add("hidden"));
+        addProductFormContainer.classList.remove("active");
+        overlay.classList.remove("active");
+    });
+    
+    // Handle order status update
+    document.getElementById("updateOrderForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        alert("Trạng thái đơn hàng đã được cập nhật!");
+    });
+});
+</script>
+</body>
+
+</html>
