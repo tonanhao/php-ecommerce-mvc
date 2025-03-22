@@ -1,7 +1,7 @@
 <?php
 session_start();
 require_once 'app/models/ProductModel.php';
-
+require_once 'app/models/UserModel.php';
 // Lấy URL và xử lý
 $url = $_GET['url'] ?? '';
 $url = rtrim($url, '/');

@@ -239,7 +239,10 @@ CREATE TABLE ChiTietVaiTro (
     CONSTRAINT FK_ChiTietVaiTro_VaiTro FOREIGN KEY (vaiTro_id) REFERENCES VaiTro(id)
 );
 
-
+CREATE TABLE TrangThaiTK(
+	id INT auto_increment primary key,
+    tenTrangThai nvarchar(50)
+);
 CREATE TABLE TaiKhoan (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nguoiDung_id INT NOT NULL,
@@ -247,10 +250,11 @@ CREATE TABLE TaiKhoan (
     matKhau VARCHAR(255),
     email VARCHAR(200),
     soDienThoai VARCHAR(11),
-    trangThai NVARCHAR(50),
+    trangThaiTK_id INT NOT NULL,
     ngayTao DATETIME,
     lanDangNhapCuoi DATETIME,
-    CONSTRAINT FK_TaiKhoan_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id)
+    CONSTRAINT FK_TaiKhoan_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id),
+    CONSTRAINT FK_TaiKhoan_TrangThaiTK FOREIGN KEY (trangThaiTK_id) REFERENCES TrangThaiTK(id)
 );
 
 
@@ -308,13 +312,22 @@ INSERT INTO TrangThaiThanhToan (tenTrangThai) VALUES
 (N'Đang xử lý'),
 (N'Hoàn tiền');
 
+INSERT INTO TrangThaiTK (tenTrangThai) VALUES 
+(N'Đang hoạt động'),
+(N'Bị Khoá');
+
 select * from vaitro;
 select * from quyen;
 select * from TrangThaiDonHang;
 select * from TrangThaiThanhToan;
 select * from DanhMucSanPham;
+select * from TrangThaiTK;
 
 SELECT id, tenDanhMuc, moTa FROM DanhMucSanPham;
 select * from SanPham;
 
 delete from SanPham where id=2;
+
+select * from nguoidung;
+select * from taikhoan;
+select * from chitietvaitro;

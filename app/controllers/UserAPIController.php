@@ -1,0 +1,417 @@
+<?php
+require_once 'app/models/UserModel.php';
+require_once 'app/config/PlayHouseDBTest.php';
+require_once 'app/helper/Response.php';
+require_once 'app/helper/Authorization.php';
+
+class UserAPIController
+{
+    private $userModel;
+    private $auth;
+    private $response;
+
+    public function __construct()
+    {
+        // Database connection
+        $database = new Database();
+        $db = $database->getConnection();
+        
+        // Initialize model
+        $this->userModel = new UserModel($db);
+        
+        // Initialize auth helper
+        $this->auth = new Authorization();
+        
+        // Initialize response helper
+        $this->response = new Response();
+    }
+
+    // Xử lý đăng ký tài khoản
+    public function register()
+    {
+        // Kiểm tra phương thức request
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->response->sendError('Phương thức không được hỗ trợ', 405);
+            return;
+        }
+        
+        // Lấy dữ liệu từ request
+        $data = json_decode(file_get_contents("php://input"));
+        
+        // Kiểm tra dữ liệu bắt buộc
+        if (
+            empty($data->hoTen) || 
+            empty($data->ngaySinh) || 
+            empty($data->diaChi) || 
+            empty($data->tenDangNhap) || 
+            empty($data->matKhau) || 
+            empty($data->email) || 
+            empty($data->soDienThoai)
+        ) {
+            $this->response->sendError('Vui lòng điền đầy đủ thông tin', 400);
+            return;
+        }
+        
+        // Xử lý đăng ký
+        $result = $this->userModel->register(
+            $data->hoTen, 
+            $data->ngaySinh, 
+            $data->diaChi, 
+            $data->tenDangNhap, 
+            $data->matKhau, 
+            $data->email, 
+            $data->soDienThoai, 
+            isset($data->vaiTro_id) ? $data->vaiTro_id : 3, // Mặc định là khách hàng (ID: 3)
+            isset($data->anhDaiDien) ? $data->anhDaiDien : null
+        );
+        
+        if ($result['success']) {
+            // Tạo token đăng nhập
+            $token = $this->auth->generateToken($result['id']);
+            
+            $this->response->sendSuccess([
+                'message' => 'Đăng ký thành công',
+                'user_id' => $result['id'],
+                'token' => $token
+            ]);
+        } else {
+            $this->response->sendError($result['message'], 400);
+        }
+    }
+
+    // Xử lý đăng nhập
+    public function login()
+    {
+        // Kiểm tra phương thức request
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->response->sendError('Phương thức không được hỗ trợ', 405);
+            return;
+        }
+        
+        // Lấy dữ liệu từ request
+        $data = json_decode(file_get_contents("php://input"));
+        
+        // Kiểm tra dữ liệu đăng nhập
+        if (empty($data->tenDangNhap) || empty($data->matKhau)) {
+            $this->response->sendError('Vui lòng nhập tên đăng nhập và mật khẩu', 400);
+            return;
+        }
+        
+        // Xử lý đăng nhập
+        $result = $this->userModel->login($data->tenDangNhap, $data->matKhau);
+        
+        if ($result['success']) {
+            // Tạo token đăng nhập
+            $token = $this->auth->generateToken($result['user_id']);
+            
+            $this->response->sendSuccess([
+                'message' => 'Đăng nhập thành công',
+                'user_id' => $result['user_id'],
+                'nguoiDung_id' => $result['nguoiDung_id'],
+                'role' => $result['role'],
+                'token' => $token
+            ]);
+        } else {
+            $this->response->sendError($result['message'], 401);
+        }
+    }
+
+    // Lấy thông tin người dùng
+    public function getUserProfile()
+    {
+        // Kiểm tra phương thức request
+        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+            $this->response->sendError('Phương thức không được hỗ trợ', 405);
+            return;
+        }
+        
+        // Kiểm tra xác thực
+        $userId = $this->auth->validateToken();
+        if (!$userId) {
+            $this->response->sendError('Không có quyền truy cập', 401);
+            return;
+        }
+        
+        // Lấy thông tin người dùng
+        $user = $this->userModel->getUserById($userId);
+        
+        if ($user) {
+            // Bỏ trường mật khẩu trước khi trả về
+            unset($user->matKhau);
+            
+            $this->response->sendSuccess($user);
+        } else {
+            $this->response->sendError('Không tìm thấy thông tin người dùng', 404);
+        }
+    }
+
+    // Cập nhật thông tin cá nhân
+    public function updateProfile()
+    {
+        // Kiểm tra phương thức request
+        if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
+            $this->response->sendError('Phương thức không được hỗ trợ', 405);
+            return;
+        }
+        
+        // Kiểm tra xác thực
+        $userId = $this->auth->validateToken();
+        if (!$userId) {
+            $this->response->sendError('Không có quyền truy cập', 401);
+            return;
+        }
+        
+        // Lấy dữ liệu từ request
+        $data = json_decode(file_get_contents("php://input"));
+        
+        // Lấy thông tin người dùng hiện tại
+        $currentUser = $this->userModel->getUserById($userId);
+        
+        if (!$currentUser) {
+            $this->response->sendError('Không tìm thấy thông tin người dùng', 404);
+            return;
+        }
+        
+        // Cập nhật thông tin người dùng
+        $updateUserResult = $this->userModel->updateUserInfo(
+            $currentUser->nguoiDung_id,
+            isset($data->hoTen) ? $data->hoTen : $currentUser->hoTen,
+            isset($data->ngaySinh) ? $data->ngaySinh : $currentUser->ngaySinh,
+            isset($data->diaChi) ? $data->diaChi : $currentUser->diaChi,
+            isset($data->anhDaiDien) ? $data->anhDaiDien : null
+        );
+        
+        // Cập nhật thông tin tài khoản
+        $updateAccountResult = $this->userModel->updateAccountInfo(
+            $userId,
+            isset($data->email) ? $data->email : $currentUser->email,
+            isset($data->soDienThoai) ? $data->soDienThoai : $currentUser->soDienThoai
+        );
+        
+        if ($updateUserResult && $updateAccountResult) {
+            $this->response->sendSuccess(['message' => 'Cập nhật thông tin thành công']);
+        } else {
+            $this->response->sendError('Cập nhật thông tin thất bại', 500);
+        }
+    }
+
+    // Đổi mật khẩu
+    public function changePassword()
+    {
+        // Kiểm tra phương thức request
+        if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
+            $this->response->sendError('Phương thức không được hỗ trợ', 405);
+            return;
+        }
+        
+        // Kiểm tra xác thực
+        $userId = $this->auth->validateToken();
+        if (!$userId) {
+            $this->response->sendError('Không có quyền truy cập', 401);
+            return;
+        }
+        
+        // Lấy dữ liệu từ request
+        $data = json_decode(file_get_contents("php://input"));
+        
+        // Kiểm tra dữ liệu đầu vào
+        if (empty($data->oldPassword) || empty($data->newPassword)) {
+            $this->response->sendError('Vui lòng nhập đầy đủ mật khẩu cũ và mật khẩu mới', 400);
+            return;
+        }
+        
+        // Xử lý đổi mật khẩu
+        $result = $this->userModel->changePassword($userId, $data->oldPassword, $data->newPassword);
+        
+        if ($result['success']) {
+            $this->response->sendSuccess(['message' => $result['message']]);
+        } else {
+            $this->response->sendError($result['message'], 400);
+        }
+    }
+
+    // ----- Các chức năng quản trị -----
+
+    // Lấy danh sách người dùng (chỉ Admin)
+    public function getAllUsers()
+    {
+        // Kiểm tra phương thức request
+        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+            $this->response->sendError('Phương thức không được hỗ trợ', 405);
+            return;
+        }
+        
+        // Kiểm tra xác thực và quyền Admin
+        $userId = $this->auth->validateToken();
+        if (!$userId || !$this->auth->isAdmin($userId)) {
+            $this->response->sendError('Không có quyền truy cập', 403);
+            return;
+        }
+        
+        // Lấy danh sách người dùng
+        $users = $this->userModel->getUsers();
+        
+        $this->response->sendSuccess($users);
+    }
+
+    // Lấy thông tin người dùng theo ID (Admin hoặc chính người dùng đó)
+    public function getUserById($id)
+    {
+        // Kiểm tra phương thức request
+        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+            $this->response->sendError('Phương thức không được hỗ trợ', 405);
+            return;
+        }
+        
+        // Kiểm tra xác thực
+        $currentUserId = $this->auth->validateToken();
+        if (!$currentUserId) {
+            $this->response->sendError('Không có quyền truy cập', 401);
+            return;
+        }
+        
+        // Chỉ Admin hoặc chính người dùng đó mới có quyền xem thông tin
+        $isAdmin = $this->auth->isAdmin($currentUserId);
+        $userInfo = $this->userModel->getUserById($currentUserId);
+        
+        if (!$isAdmin && $id != $currentUserId) {
+            $this->response->sendError('Không có quyền truy cập thông tin của người dùng khác', 403);
+            return;
+        }
+        
+        // Lấy thông tin người dùng theo ID
+        $user = $this->userModel->getUserById($id);
+        
+        if ($user) {
+            // Bỏ trường mật khẩu trước khi trả về
+            unset($user->matKhau);
+            
+            $this->response->sendSuccess($user);
+        } else {
+            $this->response->sendError('Không tìm thấy thông tin người dùng', 404);
+        }
+    }
+
+    // Thay đổi trạng thái tài khoản (chỉ Admin)
+    public function updateAccountStatus($id)
+    {
+        // Kiểm tra phương thức request
+        if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
+            $this->response->sendError('Phương thức không được hỗ trợ', 405);
+            return;
+        }
+        
+        // Kiểm tra xác thực và quyền Admin
+        $userId = $this->auth->validateToken();
+        if (!$userId || !$this->auth->isAdmin($userId)) {
+            $this->response->sendError('Không có quyền truy cập', 403);
+            return;
+        }
+        
+        // Lấy dữ liệu từ request
+        $data = json_decode(file_get_contents("php://input"));
+        
+        // Kiểm tra dữ liệu đầu vào
+        if (!isset($data->trangThaiTK_id)) {
+            $this->response->sendError('Vui lòng chọn trạng thái tài khoản', 400);
+            return;
+        }
+        
+        // Cập nhật trạng thái tài khoản
+        $result = $this->userModel->updateAccountStatus($id, $data->trangThaiTK_id);
+        
+        if ($result) {
+            $statusText = $data->trangThaiTK_id == 1 ? 'kích hoạt' : 'khoá';
+            $this->response->sendSuccess(['message' => "Đã $statusText tài khoản thành công"]);
+        } else {
+            $this->response->sendError('Cập nhật trạng thái tài khoản thất bại', 500);
+        }
+    }
+
+    // Thay đổi vai trò người dùng (chỉ Admin)
+    public function updateUserRole($id)
+    {
+        // Kiểm tra phương thức request
+        if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
+            $this->response->sendError('Phương thức không được hỗ trợ', 405);
+            return;
+        }
+        
+        // Kiểm tra xác thực và quyền Admin
+        $userId = $this->auth->validateToken();
+        if (!$userId || !$this->auth->isAdmin($userId)) {
+            $this->response->sendError('Không có quyền truy cập', 403);
+            return;
+        }
+        
+        // Lấy dữ liệu từ request
+        $data = json_decode(file_get_contents("php://input"));
+        
+        // Kiểm tra dữ liệu đầu vào
+        if (!isset($data->vaiTro_id)) {
+            $this->response->sendError('Vui lòng chọn vai trò', 400);
+            return;
+        }
+        
+        // Lấy thông tin người dùng hiện tại
+        $user = $this->userModel->getUserById($id);
+        
+        if (!$user) {
+            $this->response->sendError('Không tìm thấy thông tin người dùng', 404);
+            return;
+        }
+        
+        // Cập nhật vai trò người dùng
+        $result = $this->userModel->updateUserRole($user->nguoiDung_id, $data->vaiTro_id);
+        
+        if ($result) {
+            $this->response->sendSuccess(['message' => 'Cập nhật vai trò thành công']);
+        } else {
+            $this->response->sendError('Cập nhật vai trò thất bại', 500);
+        }
+    }
+
+    // Lấy danh sách vai trò
+    public function getAllRoles()
+    {
+        // Kiểm tra phương thức request
+        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+            $this->response->sendError('Phương thức không được hỗ trợ', 405);
+            return;
+        }
+        
+        // Kiểm tra xác thực và quyền Admin
+        $userId = $this->auth->validateToken();
+        if (!$userId || !$this->auth->isAdmin($userId)) {
+            $this->response->sendError('Không có quyền truy cập', 403);
+            return;
+        }
+        
+        // Lấy danh sách vai trò
+        $roles = $this->userModel->getAllRoles();
+        
+        $this->response->sendSuccess($roles);
+    }
+
+    // Lấy danh sách trạng thái tài khoản
+    public function getAllAccountStatuses()
+    {
+        // Kiểm tra phương thức request
+        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+            $this->response->sendError('Phương thức không được hỗ trợ', 405);
+            return;
+        }
+        
+        // Kiểm tra xác thực và quyền Admin
+        $userId = $this->auth->validateToken();
+        if (!$userId || !$this->auth->isAdmin($userId)) {
+            $this->response->sendError('Không có quyền truy cập', 403);
+            return;
+        }
+        
+        // Lấy danh sách trạng thái tài khoản
+        $statuses = $this->userModel->getAllAccountStatuses();
+        
+        $this->response->sendSuccess($statuses);
+    }
+}

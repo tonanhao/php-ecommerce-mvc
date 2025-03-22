@@ -1,4 +1,5 @@
 <?php
+/* Sửa lỗi trong file listProducts.php */
 include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
 ?>
 
@@ -13,25 +14,26 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
                     </a>
                 </div>
                 <div class="card-body">
-                    <!-- Hiển thị thông báo dùng toastr -->
                     <?php if (isset($_SESSION['success_message'])): ?>
-                        <script>
-                            $(document).ready(function(){
-                                toastr.success("<?= $_SESSION['success_message'] ?>");
-                            });
-                        </script>
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <?= $_SESSION['success_message'] ?>
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="display: none;">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
                         <?php unset($_SESSION['success_message']); ?>
                     <?php endif; ?>
-
+                    
                     <?php if (isset($_SESSION['error_message'])): ?>
-                        <script>
-                            $(document).ready(function(){
-                                toastr.error("<?= $_SESSION['error_message'] ?>");
-                            });
-                        </script>
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <?= $_SESSION['error_message'] ?>
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="display: none;">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
                         <?php unset($_SESSION['error_message']); ?>
                     <?php endif; ?>
-
+                    
                     <div class="table-responsive">
                         <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                             <thead>
@@ -49,6 +51,7 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
                                 <?php foreach ($products as $product): ?>
                                 <tr style="text-align: center;vertical-align: middle;">
                                     <td>#<?= $product['id'] ?></td>
+                                    
                                     <td>
                                         <img src="<?= $product['hinhAnh'] ?? 'app/uploads/products/default.png' ?>" 
                                              alt="<?= $product['tenSanPham'] ?>" 
@@ -58,7 +61,7 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
                                     <td style="text-align: left;"><?= $product['tenSanPham'] ?></td>
                                     <td style="text-align: right;"><?= number_format($product['gia'], 0, ',', '.') ?> VNĐ</td>
                                     <td>
-                                        <?php echo htmlspecialchars($product['category_name'], ENT_QUOTES, 'UTF-8'); ?>
+                                    <?php echo htmlspecialchars($product['category_name'], ENT_QUOTES, 'UTF-8'); ?>
                                     </td>
                                     <td><?= $product['soLuongTon'] ?></td>
                                     <td>
@@ -85,6 +88,37 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
 </div>
 
 <script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all alert elements
+    var alerts = document.querySelectorAll('.alert');
+    
+    // Function to close an alert
+    function closeAlert(alert) {
+        // Remove the show class to start the fade out
+        alert.classList.remove('show');
+        
+        // After the fade animation completes, hide the element
+        setTimeout(function() {
+            alert.style.display = 'none';
+        }, 150);
+    }
+    
+    // Set up manual close buttons
+    var closeButtons = document.querySelectorAll('.alert .close');
+    closeButtons.forEach(function(button) {
+        button.addEventListener('click', function() {
+            var alert = this.closest('.alert');
+            closeAlert(alert);
+        });
+    });
+    
+    // Auto-close alerts after 2 seconds
+    alerts.forEach(function(alert) {
+        setTimeout(function() {
+            closeAlert(alert);
+        }, 1500); // 2000 milliseconds = 2 seconds
+    });
+});
 function confirmDelete(id) {
     if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')) {
         window.location.href = '/DA_ADMIN_TEST/Product/deleteProduct/' + id;
