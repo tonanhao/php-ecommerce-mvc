@@ -152,7 +152,7 @@ class ProductController
                         $imagePathToRemove = $hinhAnhChiTiet[$indexToRemove];
 
                         // Xoá file trên server
-                        $physicalPath = 'C:/laragon/www' . $imagePathToRemove;
+                        $physicalPath = $_SERVER['DOCUMENT_ROOT']  . $imagePathToRemove;
                         if (file_exists($physicalPath) && strpos($imagePathToRemove, 'default') === false) {
                             unlink($physicalPath);
                         }
@@ -223,99 +223,195 @@ class ProductController
         }
     }
 
-    // Hàm upload một ảnh
-    private function uploadImage($file)
-    {
-        // Thư mục lưu file vật lý
-        $physicalDir = 'C:/laragon/www/DA_Admin_test/app/uploads/products/';
+    // // Hàm upload một ảnh
+    // private function uploadImage($file)
+    // {
+    //     // Thư mục lưu file vật lý
+    //     $physicalDir = 'C:/laragon/www/DA_Admin_test/app/uploads/products/';///
 
-        // Thư mục (URL) để hiển thị trên trình duyệt
-        $webDir = '/DA_Admin_test/app/uploads/products/';
+    //     // Thư mục (URL) để hiển thị trên trình duyệt
+    //     $webDir = '/DA_Admin_test/app/uploads/products/';
 
-        // Tạo thư mục nếu chưa có
-        if (!is_dir($physicalDir)) {
-            mkdir($physicalDir, 0777, true);
+    //     // Tạo thư mục nếu chưa có
+    //     if (!is_dir($physicalDir)) {
+    //         mkdir($physicalDir, 0777, true);
+    //     }
+
+    //     // Tạo tên file
+    //     $fileName = time() . '_' . basename($file["name"]);
+    //     $physicalPath = $physicalDir . $fileName;  // đường dẫn vật lý: C:/laragon/www/DA_ADMIN_test/uploads/products/abc.jpg
+    //     $webPath = $webDir . $fileName;       // đường dẫn web: /DA_ADMIN_TEST/uploads/products/abc.jpg
+
+    //     // Kiểm tra file ảnh
+    //     $check = getimagesize($file["tmp_name"]);
+    //     if ($check === false) {
+    //         throw new Exception("File không phải là hình ảnh.");
+    //     }
+
+    //     // Kiểm tra kích thước file
+    //     if ($file["size"] > 10 * 1024 * 1024) {
+    //         throw new Exception("Hình ảnh có kích thước quá lớn.");
+    //     }
+
+    //     // Chỉ cho phép 1 số định dạng
+    //     $imageFileType = strtolower(pathinfo($physicalPath, PATHINFO_EXTENSION));
+    //     if (!in_array($imageFileType, ["jpg", "jpeg", "png", "gif"])) {
+    //         throw new Exception("Chỉ cho phép các định dạng JPG, JPEG, PNG và GIF.");
+    //     }
+
+    //     // Lưu file
+    //     if (!move_uploaded_file($file["tmp_name"], $physicalPath)) {
+    //         throw new Exception("Có lỗi xảy ra khi tải lên hình ảnh.");
+    //     }
+
+    //     // Trả về đường dẫn web (để lưu DB / hiển thị)
+    //     return $webPath;
+    // }
+
+
+    // // Hàm upload nhiều ảnh
+    // private function uploadMultipleImages($fieldName)
+    // {
+    //     $uploadedFiles = [];
+    //     $files = $_FILES[$fieldName];
+
+    //     // Thư mục vật lý
+    //     $physicalDir = 'C:/laragon/www/DA_Admin_test/app/uploads/products/';///
+    //     // Thư mục web
+    //     $webDir = '/DA_Admin_test/app/uploads/products/';
+
+    //     if (!is_dir($physicalDir)) {
+    //         mkdir($physicalDir, 0777, true);
+    //     }
+
+    //     for ($i = 0; $i < count($files['name']); $i++) {
+    //         if ($files['error'][$i] !== UPLOAD_ERR_OK || empty($files['name'][$i])) {
+    //             continue;
+    //         }
+
+    //         // Tạo tên file
+    //         $fileName = time() . '_' . mt_rand(1000, 9999) . '_' . basename($files['name'][$i]);
+    //         $physicalPath = $physicalDir . $fileName;
+    //         $webPath = $webDir . $fileName;
+
+    //         $check = getimagesize($files['tmp_name'][$i]);
+    //         if ($check === false) {
+    //             continue;
+    //         }
+
+    //         if ($files['size'][$i] > 10 * 1024 * 1024) {
+    //             continue;
+    //         }
+
+    //         $imageFileType = strtolower(pathinfo($physicalPath, PATHINFO_EXTENSION));
+    //         if (!in_array($imageFileType, ['jpg', 'jpeg', 'png', 'gif'])) {
+    //             continue;
+    //         }
+
+    //         if (move_uploaded_file($files['tmp_name'][$i], $physicalPath)) {
+    //             // Thêm đường dẫn web
+    //             $uploadedFiles[] = $webPath;
+    //         }
+    //     }
+
+    //     return $uploadedFiles;
+    // }
+
+// Hàm upload một ảnh
+// Hàm upload 1 ảnh
+// Hàm upload một ảnh
+private function uploadImage($file)
+{
+    // Đường dẫn vật lý dựa trên document root
+    $physicalDir = $_SERVER['DOCUMENT_ROOT'] . '/DA_ADMIN_test/app/uploads/products/';
+    // Đường dẫn (URL) để hiển thị trên trình duyệt
+    $webDir = '/DA_ADMIN_test/app/uploads/products/';
+
+    // Tạo thư mục nếu chưa có
+    if (!is_dir($physicalDir)) {
+        mkdir($physicalDir, 0777, true);
+    }
+
+    // Tạo tên file với timestamp để tránh trùng lặp
+    $fileName = time() . '_' . basename($file["name"]);
+    $physicalPath = $physicalDir . $fileName;
+    $webPath = $webDir . $fileName;
+
+    // Kiểm tra file ảnh
+    $check = getimagesize($file["tmp_name"]);
+    if ($check === false) {
+        throw new Exception("File không phải là hình ảnh.");
+    }
+
+    // Kiểm tra kích thước file (giới hạn 10 MB)
+    if ($file["size"] > 10 * 1024 * 1024) {
+        throw new Exception("Hình ảnh có kích thước quá lớn.");
+    }
+
+    // Chỉ cho phép các định dạng JPG, JPEG, PNG và GIF
+    $imageFileType = strtolower(pathinfo($physicalPath, PATHINFO_EXTENSION));
+    if (!in_array($imageFileType, ["jpg", "jpeg", "png", "gif"])) {
+        throw new Exception("Chỉ cho phép các định dạng JPG, JPEG, PNG và GIF.");
+    }
+
+    // Lưu file vào thư mục đích
+    if (!move_uploaded_file($file["tmp_name"], $physicalPath)) {
+        throw new Exception("Có lỗi xảy ra khi tải lên hình ảnh.");
+    }
+
+    // Trả về đường dẫn web để lưu vào CSDL / hiển thị
+    return $webPath;
+}
+
+// Hàm upload nhiều ảnh
+private function uploadMultipleImages($fieldName)
+{
+    $uploadedFiles = [];
+    $files = $_FILES[$fieldName];
+
+    // Đường dẫn vật lý dựa trên document root
+    $physicalDir = $_SERVER['DOCUMENT_ROOT'] . '/DA_ADMIN_test/app/uploads/products/';
+    // Đường dẫn (URL) để hiển thị trên trình duyệt
+    $webDir = '/DA_ADMIN_test/app/uploads/products/';
+
+    if (!is_dir($physicalDir)) {
+        mkdir($physicalDir, 0777, true);
+    }
+
+    for ($i = 0; $i < count($files['name']); $i++) {
+        if ($files['error'][$i] !== UPLOAD_ERR_OK || empty($files['name'][$i])) {
+            continue;
         }
 
-        // Tạo tên file
-        $fileName = time() . '_' . basename($file["name"]);
-        $physicalPath = $physicalDir . $fileName;  // đường dẫn vật lý: C:/laragon/www/DA_ADMIN_test/uploads/products/abc.jpg
-        $webPath = $webDir . $fileName;       // đường dẫn web: /DA_ADMIN_TEST/uploads/products/abc.jpg
+        // Tạo tên file với timestamp và số ngẫu nhiên để tránh trùng lặp
+        $fileName = time() . '_' . mt_rand(1000, 9999) . '_' . basename($files['name'][$i]);
+        $physicalPath = $physicalDir . $fileName;
+        $webPath = $webDir . $fileName;
 
-        // Kiểm tra file ảnh
-        $check = getimagesize($file["tmp_name"]);
+        $check = getimagesize($files['tmp_name'][$i]);
         if ($check === false) {
-            throw new Exception("File không phải là hình ảnh.");
+            continue;
         }
 
-        // Kiểm tra kích thước file
-        if ($file["size"] > 10 * 1024 * 1024) {
-            throw new Exception("Hình ảnh có kích thước quá lớn.");
+        if ($files['size'][$i] > 10 * 1024 * 1024) {
+            continue;
         }
 
-        // Chỉ cho phép 1 số định dạng
         $imageFileType = strtolower(pathinfo($physicalPath, PATHINFO_EXTENSION));
-        if (!in_array($imageFileType, ["jpg", "jpeg", "png", "gif"])) {
-            throw new Exception("Chỉ cho phép các định dạng JPG, JPEG, PNG và GIF.");
+        if (!in_array($imageFileType, ['jpg', 'jpeg', 'png', 'gif'])) {
+            continue;
         }
 
-        // Lưu file
-        if (!move_uploaded_file($file["tmp_name"], $physicalPath)) {
-            throw new Exception("Có lỗi xảy ra khi tải lên hình ảnh.");
+        if (move_uploaded_file($files['tmp_name'][$i], $physicalPath)) {
+            // Thêm đường dẫn web vào mảng kết quả
+            $uploadedFiles[] = $webPath;
         }
-
-        // Trả về đường dẫn web (để lưu DB / hiển thị)
-        return $webPath;
     }
 
+    return $uploadedFiles;
+}
 
-    // Hàm upload nhiều ảnh
-    private function uploadMultipleImages($fieldName)
-    {
-        $uploadedFiles = [];
-        $files = $_FILES[$fieldName];
 
-        // Thư mục vật lý
-        $physicalDir = 'C:/laragon/www/DA_Admin_test/app/uploads/products/';
-        // Thư mục web
-        $webDir = '/DA_Admin_test/app/uploads/products/';
-
-        if (!is_dir($physicalDir)) {
-            mkdir($physicalDir, 0777, true);
-        }
-
-        for ($i = 0; $i < count($files['name']); $i++) {
-            if ($files['error'][$i] !== UPLOAD_ERR_OK || empty($files['name'][$i])) {
-                continue;
-            }
-
-            // Tạo tên file
-            $fileName = time() . '_' . mt_rand(1000, 9999) . '_' . basename($files['name'][$i]);
-            $physicalPath = $physicalDir . $fileName;
-            $webPath = $webDir . $fileName;
-
-            $check = getimagesize($files['tmp_name'][$i]);
-            if ($check === false) {
-                continue;
-            }
-
-            if ($files['size'][$i] > 10 * 1024 * 1024) {
-                continue;
-            }
-
-            $imageFileType = strtolower(pathinfo($physicalPath, PATHINFO_EXTENSION));
-            if (!in_array($imageFileType, ['jpg', 'jpeg', 'png', 'gif'])) {
-                continue;
-            }
-
-            if (move_uploaded_file($files['tmp_name'][$i], $physicalPath)) {
-                // Thêm đường dẫn web
-                $uploadedFiles[] = $webPath;
-            }
-        }
-
-        return $uploadedFiles;
-    }
 
 
     // Hàm đặt thông báo lỗi
