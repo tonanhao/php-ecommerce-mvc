@@ -48,26 +48,33 @@ class UserController
             // Xử lý ảnh đại diện nếu có
             $anhDaiDien = null;
             if (isset($_FILES['anhDaiDien']) && $_FILES['anhDaiDien']['error'] == 0) {
-                $targetDir = "app/uploads/users/";
-
+                // Sử dụng đường dẫn tuyệt đối để lưu file (đảm bảo thư mục đã tồn tại và có quyền ghi)
+                $targetDir = $_SERVER['DOCUMENT_ROOT'] . '/DA_ADMIN_TEST/app/uploads/users/';
                 // Create directory if it doesn't exist
                 if (!file_exists($targetDir)) {
                     mkdir($targetDir, 0777, true);
                 }
-
+                // Đường dẫn hiển thị ảnh là đường dẫn tương đối từ web root
+                $relativeDir = '/DA_ADMIN_TEST/app/uploads/users/';
                 $fileName = basename($_FILES["anhDaiDien"]["name"]);
                 $targetFilePath = $targetDir . $fileName;
                 $fileType = pathinfo($targetFilePath, PATHINFO_EXTENSION);
 
-                // Kiểm tra loại file
+                // Kiểm tra loại file cho phép
                 $allowTypes = array('jpg', 'png', 'jpeg', 'gif');
-                if (in_array($fileType, $allowTypes)) {
+                if (in_array(strtolower($fileType), $allowTypes)) {
                     // Upload file
                     if (move_uploaded_file($_FILES["anhDaiDien"]["tmp_name"], $targetFilePath)) {
-                        $anhDaiDien = $targetFilePath;
+                        // Lưu đường dẫn tương đối để hiển thị ảnh
+                        $anhDaiDien = $relativeDir . $fileName;
+                    } else {
+                        $errors[] = "Không thể upload ảnh.";
                     }
+                } else {
+                    $errors[] = "Chỉ cho phép upload các định dạng JPG, PNG, JPEG, GIF.";
                 }
             }
+
 
             $errors = [];
 
@@ -89,7 +96,11 @@ class UserController
             } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $errors[] = "Email không hợp lệ.";
             }
-
+            if (empty($soDienThoai)) {
+                $errors[] = "Số điện thoại không được để trống.";
+            } elseif (strlen($soDienThoai) != 10) {
+                $errors[] = "Số điện thoại phải gồm 10 chữ số.";
+            }
             if (empty($errors)) {
                 $result = $this->userModel->register($hoTen, $ngaySinh, $diaChi, $tenDangNhap, $matKhau, $email, $soDienThoai, $vaiTro_id, $anhDaiDien);
 
@@ -126,18 +137,26 @@ class UserController
             // Xử lý ảnh đại diện nếu có
             $anhDaiDien = null;
             if (isset($_FILES['anhDaiDien']) && $_FILES['anhDaiDien']['error'] == 0) {
-                $targetDir = "/DA_Admin_test/app/uploads/users/";
+                // Sử dụng đường dẫn tuyệt đối để lưu file (đảm bảo thư mục đã tồn tại và có quyền ghi)
+                $targetDir = $_SERVER['DOCUMENT_ROOT'] . '/DA_ADMIN_TEST/app/uploads/users/';
+                // Đường dẫn hiển thị ảnh là đường dẫn tương đối từ web root
+                $relativeDir = '/DA_ADMIN_TEST/app/uploads/users/';
                 $fileName = basename($_FILES["anhDaiDien"]["name"]);
                 $targetFilePath = $targetDir . $fileName;
                 $fileType = pathinfo($targetFilePath, PATHINFO_EXTENSION);
 
-                // Kiểm tra loại file
+                // Kiểm tra loại file cho phép
                 $allowTypes = array('jpg', 'png', 'jpeg', 'gif');
-                if (in_array($fileType, $allowTypes)) {
+                if (in_array(strtolower($fileType), $allowTypes)) {
                     // Upload file
                     if (move_uploaded_file($_FILES["anhDaiDien"]["tmp_name"], $targetFilePath)) {
-                        $anhDaiDien = $targetFilePath;
+                        // Lưu đường dẫn tương đối để hiển thị ảnh
+                        $anhDaiDien = $relativeDir . $fileName;
+                    } else {
+                        $errors[] = "Không thể upload ảnh.";
                     }
+                } else {
+                    $errors[] = "Chỉ cho phép upload các định dạng JPG, PNG, JPEG, GIF.";
                 }
             }
 
@@ -161,7 +180,11 @@ class UserController
             } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $errors[] = "Email không hợp lệ.";
             }
-
+            if (empty($soDienThoai)) {
+                $errors[] = "Số điện thoại không được để trống.";
+            } elseif (strlen($soDienThoai) != 10) {
+                $errors[] = "Số điện thoại phải gồm 10 chữ số.";
+            }
             if (empty($errors)) {
                 $result = $this->userModel->register($hoTen, $ngaySinh, $diaChi, $tenDangNhap, $matKhau, $email, $soDienThoai, $vaiTro_id, $anhDaiDien);
 
@@ -261,7 +284,11 @@ class UserController
             } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $errors[] = "Email không hợp lệ.";
             }
-
+            if (empty($soDienThoai)) {
+                $errors[] = "Số điện thoại không được để trống.";
+            } elseif (strlen($soDienThoai) != 10) {
+                $errors[] = "Số điện thoại phải gồm 10 chữ số.";
+            }
             if (empty($errors)) {
                 // Cập nhật thông tin người dùng
                 $updateUser = $this->userModel->updateUserInfo($nguoiDung_id, $hoTen, $ngaySinh, $diaChi, $anhDaiDien);
@@ -292,10 +319,11 @@ class UserController
     }
 
     // Xử lý đổi mật khẩu người dùng
-    public function changePassword()
+// Trong UserController.php
+    public function changePassword($id = null)
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $id = $_POST['id'] ?? '';
+            $id = (int) ($_POST['id'] ?? 0);
             $matKhauCu = $_POST['matKhauCu'] ?? '';
             $matKhauMoi = $_POST['matKhauMoi'] ?? '';
             $xacNhanMatKhau = $_POST['xacNhanMatKhau'] ?? '';
@@ -317,20 +345,23 @@ class UserController
                 $result = $this->userModel->changePassword($id, $matKhauCu, $matKhauMoi);
 
                 if ($result['success']) {
-                    echo "<script>alert('Đổi mật khẩu thành công!'); window.location.href='/DA_ADMIN_TEST/User';</script>";
+                    $_SESSION['success_message'] = $result['message'];
+                    header('Location: /DA_ADMIN_TEST/User');
                     exit;
                 } else {
                     $errors[] = $result['message'] ?? "Lỗi khi đổi mật khẩu.";
                 }
             }
 
-            // Nếu có lỗi, load lại trang với danh sách lỗi
+            // Nếu có lỗi, load lại form đổi mật khẩu với thông tin người dùng và danh sách lỗi
             $user = $this->userModel->getUserById($id);
             include 'app/admin/user/changePassword.php';
         } else {
-            $id = $_GET['id'] ?? 0;
+            // Nếu tham số $id được truyền từ URL, dùng luôn
+            if ($id === null) {
+                $id = (int) ($_GET['id'] ?? 0);
+            }
             $user = $this->userModel->getUserById($id);
-
             if ($user) {
                 include 'app/admin/user/changePassword.php';
             } else {
@@ -338,6 +369,7 @@ class UserController
             }
         }
     }
+
 
     // Xử lý khoá/mở khoá tài khoản
     public function toggleAccountStatus($id, $status)
@@ -420,4 +452,20 @@ class UserController
             }
         }
     }
+    // Thêm phương thức deleteUser vào UserController
+    public function deleteUser($id)
+    {
+        // Gọi hàm deleteUser trong model với id tài khoản cần xoá
+        $result = $this->userModel->deleteUser($id);
+
+        if ($result['success']) {
+            // Nếu xoá thành công, chuyển hướng về trang danh sách người dùng
+            header('Location: /DA_ADMIN_TEST/User');
+            exit;
+        } else {
+            // Nếu xoá thất bại, hiển thị thông báo lỗi và chuyển hướng về trang danh sách người dùng
+            echo "<script>alert('{$result['message']}'); window.location.href='/DA_ADMIN_TEST/User';</script>";
+        }
+    }
+
 }

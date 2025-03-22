@@ -489,4 +489,54 @@ class UserModel
             return [];
         }
     }
+    // Xoá tài khoản, người dùng và vai trò liên quan theo id của bảng TaiKhoan
+public function deleteUser($accountId)
+{
+    try {
+        // Lấy thông tin nguoiDung_id từ bảng TaiKhoan theo id tài khoản
+        $query = "SELECT nguoiDung_id FROM " . $this->table_name . " WHERE id = :id";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':id', $accountId, PDO::PARAM_INT);
+        $stmt->execute();
+        $result = $stmt->fetch(PDO::FETCH_OBJ);
+
+        if (!$result) {
+            return ['success' => false, 'message' => 'Tài khoản không tồn tại'];
+        }
+
+        $nguoiDungId = $result->nguoiDung_id;
+
+        // Bắt đầu transaction để đảm bảo tính toàn vẹn dữ liệu
+        $this->conn->beginTransaction();
+
+        // Xoá vai trò liên quan trong bảng ChiTietVaiTro
+        $queryRole = "DELETE FROM " . $this->role_table . " WHERE nguoiDung_id = :nguoiDung_id";
+        $stmtRole = $this->conn->prepare($queryRole);
+        $stmtRole->bindParam(':nguoiDung_id', $nguoiDungId, PDO::PARAM_INT);
+        $stmtRole->execute();
+
+        // Xoá tài khoản trong bảng TaiKhoan
+        $queryAccount = "DELETE FROM " . $this->table_name . " WHERE id = :id";
+        $stmtAccount = $this->conn->prepare($queryAccount);
+        $stmtAccount->bindParam(':id', $accountId, PDO::PARAM_INT);
+        $stmtAccount->execute();
+
+        // Xoá thông tin người dùng trong bảng NguoiDung
+        $queryUser = "DELETE FROM " . $this->user_table . " WHERE id = :id";
+        $stmtUser = $this->conn->prepare($queryUser);
+        $stmtUser->bindParam(':id', $nguoiDungId, PDO::PARAM_INT);
+        $stmtUser->execute();
+
+        // Commit transaction nếu tất cả các thao tác thành công
+        $this->conn->commit();
+
+        return ['success' => true, 'message' => 'Xoá tài khoản thành công'];
+    } catch (PDOException $e) {
+        // Roll back nếu có lỗi xảy ra
+        $this->conn->rollBack();
+        error_log("Database error: " . $e->getMessage());
+        return ['success' => false, 'message' => 'Xoá tài khoản thất bại'];
+    }
+}
+
 }
