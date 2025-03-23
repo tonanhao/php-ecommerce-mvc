@@ -105,7 +105,7 @@ class UserController
                 $result = $this->userModel->register($hoTen, $ngaySinh, $diaChi, $tenDangNhap, $matKhau, $email, $soDienThoai, $vaiTro_id, $anhDaiDien);
 
                 if ($result['success']) {
-                    header('Location: /DA_ADMIN_TEST/User');
+                    header('Location: /DA_ADMIN_TEST/Admin/User');
                     exit;
                 } else {
                     $errors[] = $result['message'] ?? "Lỗi khi đăng ký tài khoản.";
@@ -189,7 +189,7 @@ class UserController
                 $result = $this->userModel->register($hoTen, $ngaySinh, $diaChi, $tenDangNhap, $matKhau, $email, $soDienThoai, $vaiTro_id, $anhDaiDien);
 
                 if ($result['success']) {
-                    header('Location: /DA_ADMIN_TEST/User');
+                    header('Location: /DA_ADMIN_TEST/Admin/User');
                     exit;
                 } else {
                     $errors[] = $result['message'] ?? "Lỗi khi thêm người dùng.";
@@ -210,7 +210,7 @@ class UserController
         if ($user) {
             include 'app/admin/user/showUsers.php';
         } else {
-            echo "<script>alert('Không tìm thấy người dùng!'); window.location.href='/DA_ADMIN_TEST/User';</script>";
+            echo "<script>alert('Không tìm thấy người dùng!'); window.location.href='/DA_ADMIN_TEST/Admin/User';</script>";
         }
     }
 
@@ -224,7 +224,7 @@ class UserController
         if ($user) {
             include 'app/admin/user/editUsers.php';
         } else {
-            echo "<script>alert('Không tìm thấy người dùng!'); window.location.href='/DA_ADMIN_TEST/User';</script>";
+            echo "<script>alert('Không tìm thấy người dùng!'); window.location.href='/DA_ADMIN_TEST/Admin/User';</script>";
         }
     }
 
@@ -303,7 +303,7 @@ class UserController
                 $updateRole = $this->userModel->updateUserRole($nguoiDung_id, $vaiTro_id);
 
                 if ($updateUser && $updateAccount) {
-                    header('Location: /DA_ADMIN_TEST/User');
+                    header('Location: /DA_ADMIN_TEST/Admin/User');
                     exit;
                 } else {
                     $errors[] = "Lỗi khi cập nhật thông tin người dùng.";
@@ -312,6 +312,12 @@ class UserController
 
             // Nếu có lỗi, load lại trang với danh sách lỗi
             $user = $this->userModel->getUserById($id);
+            if (!$user) {
+                // Không tìm thấy user
+                echo "<script>alert('Không tìm thấy người dùng!'); window.location.href='/DA_ADMIN_TEST/Admin/User';</script>";
+                return;
+            }
+            
             $roles = $this->userModel->getAllRoles();
             $accountStatuses = $this->userModel->getAllAccountStatuses();
             include 'app/admin/user/editUsers.php';
@@ -346,7 +352,7 @@ class UserController
 
                 if ($result['success']) {
                     $_SESSION['success_message'] = $result['message'];
-                    header('Location: /DA_ADMIN_TEST/User');
+                    header('Location: /DA_ADMIN_TEST/Admin/User');
                     exit;
                 } else {
                     $errors[] = $result['message'] ?? "Lỗi khi đổi mật khẩu.";
@@ -365,7 +371,7 @@ class UserController
             if ($user) {
                 include 'app/admin/user/changePassword.php';
             } else {
-                echo "<script>alert('Không tìm thấy người dùng!'); window.location.href='/DA_ADMIN_TEST/User';</script>";
+                echo "<script>alert('Không tìm thấy người dùng!'); window.location.href='/DA_ADMIN_TEST/Admin/User';</script>";
             }
         }
     }
@@ -377,10 +383,10 @@ class UserController
         $newStatus = ($status == 1) ? 2 : 1; // 1: Hoạt động, 2: Khoá
 
         if ($this->userModel->updateAccountStatus($id, $newStatus)) {
-            header('Location: /DA_ADMIN_TEST/User');
+            header('Location: /DA_ADMIN_TEST/Admin/User');
             exit;
         } else {
-            echo "<script>alert('Không thể thay đổi trạng thái tài khoản!'); window.location.href='/DA_ADMIN_TEST/User';</script>";
+            echo "<script>alert('Không thể thay đổi trạng thái tài khoản!'); window.location.href='/DA_ADMIN_TEST/Admin/User';</script>";
         }
     }
 
@@ -407,7 +413,7 @@ class UserController
                     $_SESSION['role'] = $result['role'];
 
                     // Chuyển hướng đến trang chủ hoặc trang dashboard
-                    header('Location: /DA_ADMIN_TEST/Dashboard');
+                    header('Location: /DA_ADMIN_TEST/Admin/Dashboard');
                     exit;
                 } else {
                     $errors[] = $result['message'] ?? "Đăng nhập thất bại.";
@@ -430,7 +436,7 @@ class UserController
         session_destroy();
 
         // Chuyển hướng đến trang đăng nhập
-        header('Location: /DA_ADMIN_TEST/User/login');
+        header('Location: /DA_ADMIN_TEST/Admin/User/login');
         exit;
     }
 
@@ -443,12 +449,12 @@ class UserController
 
             if (!empty($nguoiDung_id) && $points > 0) {
                 if ($this->userModel->increasePoints($nguoiDung_id, $points)) {
-                    echo "<script>alert('Cập nhật điểm tích luỹ thành công!'); window.location.href='/DA_ADMIN_TEST/User/viewUser/" . $nguoiDung_id . "';</script>";
+                    echo "<script>alert('Cập nhật điểm tích luỹ thành công!'); window.location.href='/DA_ADMIN_TEST/Admin/User/viewUser/" . $nguoiDung_id . "';</script>";
                 } else {
-                    echo "<script>alert('Lỗi khi cập nhật điểm tích luỹ!'); window.location.href='/DA_ADMIN_TEST/User/viewUser/" . $nguoiDung_id . "';</script>";
+                    echo "<script>alert('Lỗi khi cập nhật điểm tích luỹ!'); window.location.href='/DA_ADMIN_TEST/Admin/User/viewUser/" . $nguoiDung_id . "';</script>";
                 }
             } else {
-                echo "<script>alert('Dữ liệu không hợp lệ!'); window.location.href='/DA_ADMIN_TEST/User';</script>";
+                echo "<script>alert('Dữ liệu không hợp lệ!'); window.location.href='/DA_ADMIN_TEST/Admin/User';</script>";
             }
         }
     }
@@ -460,11 +466,11 @@ class UserController
 
         if ($result['success']) {
             // Nếu xoá thành công, chuyển hướng về trang danh sách người dùng
-            header('Location: /DA_ADMIN_TEST/User');
+            header('Location: /DA_ADMIN_TEST/Admin/User');
             exit;
         } else {
             // Nếu xoá thất bại, hiển thị thông báo lỗi và chuyển hướng về trang danh sách người dùng
-            echo "<script>alert('{$result['message']}'); window.location.href='/DA_ADMIN_TEST/User';</script>";
+            echo "<script>alert('{$result['message']}'); window.location.href='/DA_ADMIN_TEST/Admin/User';</script>";
         }
     }
 

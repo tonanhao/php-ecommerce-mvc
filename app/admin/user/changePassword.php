@@ -20,7 +20,7 @@
                         </div>
                     <?php endif; ?>
 
-                    <form action="/DA_ADMIN_TEST/User/changePassword" method="post">
+                    <form action="/DA_ADMIN_TEST/Admin/User/changePassword" method="post">
                         <!-- Ẩn id của tài khoản để xử lý đổi mật khẩu -->
                         <input type="hidden" name="id" value="<?= $user->id ?>">
 
@@ -41,7 +41,7 @@
 
                         <div class="d-flex justify-content-between">
                             <button type="submit" class="btn btn-primary">Đổi mật khẩu</button>
-                            <a href="/DA_ADMIN_TEST/User" class="btn btn-secondary">Quay lại</a>
+                            <a href="/DA_ADMIN_TEST/Admin/User" class="btn btn-secondary">Quay lại</a>
                         </div>
                     </form>
                 </div>

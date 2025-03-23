@@ -9,7 +9,7 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
             <div class="card shadow mb-4">
                 <div class="card-header py-3 d-flex justify-content-between align-items-center">
                     <h6 class="m-0 font-weight-bold text-primary">Danh sách danh mục sản phẩm</h6>
-                    <a href="/DA_ADMIN_TEST/Category/addCategory" class="btn btn-primary">
+                    <a href="/DA_ADMIN_TEST/Admin/Category/addCategory" class="btn btn-primary">
                         <i class="fas fa-plus-circle"></i> Thêm danh mục sản phẩm
                     </a>
                 </div>
@@ -51,7 +51,7 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
                                     <td><?= htmlspecialchars($category->tenDanhMuc); ?></td>
                                     <td><?= htmlspecialchars($category->moTa); ?></td>
                                     <td>
-                                        <a href="/DA_ADMIN_TEST/Category/editCategory/<?= $category->id ?>" class="btn btn-warning btn-sm">
+                                        <a href="/DA_ADMIN_TEST/Admin/Category/editCategory/<?= $category->id ?>" class="btn btn-warning btn-sm">
                                             <i class="fas fa-edit"></i>
                                         </a>
                                         <a href="javascript:void(0);" class="btn btn-danger btn-sm" 
@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // Hàm xác nhận xóa danh mục sản phẩm
 function confirmDelete(id) {
     if (confirm('Bạn có chắc chắn muốn xóa danh mục sản phẩm này?')) {
-        window.location.href = '/DA_ADMIN_TEST/Category/deleteCategory/' + id;
+        window.location.href = '/DA_ADMIN_TEST/Admin/Category/deleteCategory/' + id;
     }
 }
 

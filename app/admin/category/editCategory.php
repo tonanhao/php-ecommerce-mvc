@@ -6,7 +6,7 @@
             <div class="card shadow mb-4">
                 <div class="card-header py-3 d-flex justify-content-between align-items-center">
                     <h6 class="m-0 font-weight-bold text-primary">Chỉnh sửa danh mục sản phẩm</h6>
-                    <a href="/DA_ADMIN_TEST/Category" class="btn btn-secondary">
+                    <a href="/DA_ADMIN_TEST/Admin/Category" class="btn btn-secondary">
                         <i class="fas fa-arrow-left"></i> Quay lại
                     </a>
                 </div>
@@ -21,7 +21,7 @@
                         <?php unset($_SESSION['error_message']); ?>
                     <?php endif; ?>
                     
-                    <form action="/DA_ADMIN_TEST/Category/updateCategory" method="POST" enctype="multipart/form-data">
+                    <form action="/DA_ADMIN_TEST/Admin/Category/updateCategory" method="POST" enctype="multipart/form-data">
                         <input type="hidden" name="id" value="<?php echo $category->id; ?>">
                         
                         <div class="row">
@@ -43,7 +43,7 @@
                             <button type="submit" class="btn btn-primary">
                                 <i class="fas fa-save"></i> Lưu thay đổi
                             </button>
-                            <a href="/DA_ADMIN_TEST/Category" class="btn btn-secondary">
+                            <a href="/DA_ADMIN_TEST/Admin/Category" class="btn btn-secondary">
                                 <i class="fas fa-times"></i> Hủy
                             </a>
                         </div>

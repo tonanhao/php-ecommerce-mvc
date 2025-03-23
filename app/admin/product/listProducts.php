@@ -9,7 +9,7 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
             <div class="card shadow mb-4">
                 <div class="card-header py-3 d-flex justify-content-between align-items-center">
                     <h6 class="m-0 font-weight-bold text-primary">Danh sách sản phẩm</h6>
-                    <a href="/DA_ADMIN_TEST/Product/addProduct" class="btn btn-primary">
+                    <a href="/DA_ADMIN_TEST/Admin/Product/addProduct" class="btn btn-primary">
                         <i class="fas fa-plus-circle"></i> Thêm sản phẩm
                     </a>
                 </div>
@@ -65,10 +65,10 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
                                     </td>
                                     <td><?= $product['soLuongTon'] ?></td>
                                     <td>
-                                        <a href="/DA_ADMIN_TEST/Product/showProduct/<?= $product['id'] ?>" class="btn btn-info btn-sm">
+                                        <a href="/DA_ADMIN_TEST/Admin/Product/showProduct/<?= $product['id'] ?>" class="btn btn-info btn-sm">
                                             <i class="fas fa-eye"></i>
                                         </a>
-                                        <a href="/DA_ADMIN_TEST/Product/editProduct/<?= $product['id'] ?>" class="btn btn-warning btn-sm">
+                                        <a href="/DA_ADMIN_TEST/Admin/Product/editProduct/<?= $product['id'] ?>" class="btn btn-warning btn-sm">
                                             <i class="fas fa-edit"></i>
                                         </a>
                                         <a href="javascript:void(0);" class="btn btn-danger btn-sm" 
@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 function confirmDelete(id) {
     if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')) {
-        window.location.href = '/DA_ADMIN_TEST/Product/deleteProduct/' + id;
+        window.location.href = '/DA_ADMIN_TEST/Admin/Product/deleteProduct/' + id;
     }
 }
 

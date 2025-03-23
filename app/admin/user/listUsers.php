@@ -9,7 +9,7 @@ include 'app/views/admin/headerAdmin.php';
                 <!-- Header của card -->
                 <div class="card-header py-3 d-flex justify-content-between align-items-center">
                     <h6 class="m-0 font-weight-bold text-primary">Quản lý người dùng</h6>
-                    <a href="/DA_ADMIN_TEST/User/addUser" class="btn btn-primary">
+                    <a href="/DA_ADMIN_TEST/Admin/User/addUser" class="btn btn-primary">
                         <i class="fas fa-plus-circle"></i> Thêm người dùng
                     </a>
                 </div>
@@ -114,27 +114,27 @@ include 'app/views/admin/headerAdmin.php';
                                         </td>
                                         <td><?= $user->diemTichLuy ?></td>
                                         <td>
-                                            <a href="/DA_ADMIN_TEST/User/viewUser/<?= $user->id ?>"
+                                            <a href="/DA_ADMIN_TEST/Admin/User/viewUser/<?= $user->id ?>"
                                                 class="btn btn-sm btn-info" title="Xem chi tiết">
                                                 <i class="fas fa-eye"></i>
                                             </a>
-                                            <a href="/DA_ADMIN_TEST/User/editUser/<?= $user->id ?>"
+                                            <a href="/DA_ADMIN_TEST/Admin/User/editUser/<?= $user->id ?>"
                                                 class="btn btn-sm btn-primary" title="Chỉnh sửa">
                                                 <i class="fas fa-edit"></i>
                                             </a>
-                                            <a href="/DA_ADMIN_TEST/User/deleteUser/<?= $user->id ?>"
+                                            <a href="/DA_ADMIN_TEST/Admin/User/deleteUser/<?= $user->id ?>"
                                                 class="btn btn-sm btn-danger" title="Xoá tài khoản người dùng"
                                                 onclick="return confirm('Bạn có chắc muốn xoá tài khoản người dùng này?')">
                                                 <i class="fas fa-trash"></i>
                                             </a>
                                             <?php if ($user->trangThaiTK == 1): ?>
-                                                <a href="/DA_ADMIN_TEST/User/toggleAccountStatus/<?= $user->id ?>/1"
+                                                <a href="/DA_ADMIN_TEST/Admin/User/toggleAccountStatus/<?= $user->id ?>/1"
                                                     class="btn btn-sm btn-warning" title="Khoá tài khoản"
                                                     onclick="return confirm('Bạn có chắc muốn khoá tài khoản này?')">
                                                     <i class="fas fa-lock"></i>
                                                 </a>
                                             <?php else: ?>
-                                                <a href="/DA_ADMIN_TEST/User/toggleAccountStatus/<?= $user->id ?>/2"
+                                                <a href="/DA_ADMIN_TEST/Admin/User/toggleAccountStatus/<?= $user->id ?>/2"
                                                     class="btn btn-sm btn-success" title="Mở khoá tài khoản"
                                                     onclick="return confirm('Bạn có chắc muốn mở khoá tài khoản này?')">
                                                     <i class="fas fa-unlock"></i>

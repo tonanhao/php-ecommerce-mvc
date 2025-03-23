@@ -37,12 +37,12 @@
           <i class="fas fa-chart-pie"></i>
           <span>Dashboard</span>
         </div>
-        <a href="/DA_ADMIN_TEST/Product"
+        <a href="/DA_ADMIN_TEST/Admin/Product"
           class="nav-item <?= (strpos($currentPath, 'Product') !== false) ? 'active' : '' ?>" data-tab="products">
           <i class="fas fa-box"></i>
           <span>Products</span>
         </a>
-        <a href="/DA_ADMIN_TEST/Category"
+        <a href="/DA_ADMIN_TEST/Admin/Category"
           class="nav-item <?= (strpos($currentPath, 'Category') !== false) ? 'active' : '' ?>" data-tab="categorys">
           <i class="fas fa-layer-group"></i>
           <span>Categorys</span>
@@ -51,7 +51,7 @@
           <i class="fas fa-shopping-cart"></i>
           <span>Orders</span>
         </div>
-        <a href="/DA_ADMIN_TEST/User" class="nav-item <?= (strpos($currentPath, 'User') !== false) ? 'active' : '' ?>"
+        <a href="/DA_ADMIN_TEST/Admin/User" class="nav-item <?= (strpos($currentPath, 'User') !== false) ? 'active' : '' ?>"
           data-tab="users">
           <i class="fas fa-users"></i>
           <span>Users</span>

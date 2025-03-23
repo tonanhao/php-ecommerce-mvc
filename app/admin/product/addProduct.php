@@ -7,7 +7,7 @@
             <div class="card shadow mb-4">
                 <div class="card-header py-3 d-flex justify-content-between align-items-center">
                     <h6 class="m-0 font-weight-bold">Thêm sản phẩm mới</h6>
-                    <a href="/DA_ADMIN_TEST/Product" class="btn btn-secondary btn-sm">
+                    <a href="/DA_ADMIN_TEST/Admin/Product" class="btn btn-secondary btn-sm">
                         <i class="fas fa-arrow-left me-1"></i> Quay lại
                     </a>
                 </div>
@@ -22,7 +22,7 @@
                         </div>
                     <?php endif; ?>
 
-                    <form action="/DA_ADMIN_TEST/Product/saveProduct" method="POST" enctype="multipart/form-data">
+                    <form action="/DA_ADMIN_TEST/Admin/Product/saveProduct" method="POST" enctype="multipart/form-data">
                         <div class="row">
                             <div class="col-md-8">
                                 <div class="form-group">
@@ -111,7 +111,7 @@
                         </div>
 
                         <div class="mt-4 d-flex justify-content-end">
-                            <a href="/DA_ADMIN_TEST/Product" class="btn btn-secondary me-2">
+                            <a href="/DA_ADMIN_TEST/Admin/Product" class="btn btn-secondary me-2">
                                 <i class="fas fa-times"></i> Hủy
                             </a>
                             <button type="submit" class="btn btn-primary">

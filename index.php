@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 require_once 'app/models/ProductModel.php';
@@ -8,36 +9,50 @@ $url = rtrim($url, '/');
 $url = filter_var($url, FILTER_SANITIZE_URL);
 $url = explode('/', $url);
 
-// Kiểm tra phần đầu tiên của URL để xác định controller
-$controllerName = isset($url[0]) && $url[0] != '' 
-    ? ucfirst($url[0]) . 'Controller' 
-    : 'ProductController';
+// Nếu dự án của bạn nằm trong thư mục con, cần RewriteBase trong .htaccess:
+// RewriteBase /DA_ADMIN_TEST/
 
-// Kiểm tra phần thứ hai của URL để xác định action
-$action = isset($url[1]) && $url[1] != '' 
-    ? $url[1] 
-    : 'index';
+// Kiểm tra xem URL có bắt đầu bằng 'Admin' hay không
+if (isset($url[0]) && strtolower($url[0]) === 'admin') {
+    // Nếu có, loại bỏ phần 'Admin' khỏi mảng URL
+    array_shift($url);
+    // Xác định controller: phần tử đầu tiên của URL sẽ xác định tên controller
+    $controllerName = isset($url[0]) && $url[0] != '' 
+        ? ucfirst($url[0]) . 'Controller' 
+        : 'ProductController';
+    // Xác định action: phần tử thứ 2 nếu có, nếu không mặc định 'index'
+    $action = isset($url[1]) && $url[1] != '' ? $url[1] : 'index';
+    // Đường dẫn đến controller trong thư mục admin
+    $controllerPath = 'app/controllers/admin/' . $controllerName . '.php';
+} else {
+    // Đối với phần website thông thường
+    if (isset($url[0]) && strtolower($url[0]) === 'san-pham') {
+        // Gõ /san-pham => gọi ProductController::index()
+        $controllerName = 'ProductController';
+        $action = 'index';
+        $controllerPath = 'app/controllers/ProductController.php';
+    } else {
+        // Giữ nguyên logic cũ
+        $controllerName = isset($url[0]) && $url[0] != '' 
+            ? ucfirst($url[0]) . 'Controller'
+            : 'HomeController';
 
-// Kiểm tra xem controller và action có tồn tại không
-if (!file_exists('app/controllers/' . $controllerName . '.php')) {
-    // Xử lý không tìm thấy controller
+        $action = isset($url[1]) && $url[1] != '' ? $url[1] : 'index';
+        $controllerPath = 'app/controllers/' . $controllerName . '.php';
+    }
+}
+
+// Sau đó load file, tạo controller, gọi action như cũ
+if (!file_exists($controllerPath)) {
     die('Controller not found');
 }
-
-require_once 'app/controllers/' . $controllerName . '.php';
-
-// Khởi tạo controller và kiểm tra action
+require_once $controllerPath;
 $controller = new $controllerName();
+
 if (!method_exists($controller, $action)) {
-    // Xử lý không tìm thấy action
     die('Action not found');
 }
-
-// Gọi action với các tham số còn lại (nếu có)
 call_user_func_array([$controller, $action], array_slice($url, 2));
-?>
-
-
 
 
 

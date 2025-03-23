@@ -10,7 +10,7 @@ include 'app/views/admin/headerAdmin.php';
                 <!-- Header của card -->
                 <div class="card-header py-3 d-flex justify-content-between align-items-center">
                     <h6 class="m-0 font-weight-bold text-primary">Thêm người dùng mới</h6>
-                    <a href="/DA_ADMIN_TEST/User" class="btn btn-sm btn-outline-secondary">
+                    <a href="/DA_ADMIN_TEST/Admin/User" class="btn btn-sm btn-outline-secondary">
                         <i class="fas fa-arrow-left"></i> Quay lại
                     </a>
                 </div>
@@ -30,7 +30,7 @@ include 'app/views/admin/headerAdmin.php';
                     <?php endif; ?>
 
                     <!-- Form đăng ký người dùng -->
-                    <form action="/DA_ADMIN_TEST/User/register" method="POST" enctype="multipart/form-data">
+                    <form action="/DA_ADMIN_TEST/Admin/User/register" method="POST" enctype="multipart/form-data">
                         <div class="row mb-4">
                             <!-- Thông tin cá nhân -->
                             <div class="col-md-6">

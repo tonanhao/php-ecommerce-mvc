@@ -5,23 +5,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PlayHouse - Website</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
     <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script> -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="stylesheet" href="../assets/css/footer.css">
-    <link rel="stylesheet" href="../assets/css/search.css">
-    <link rel="stylesheet" href="../assets/css/login.css">
-    <link rel="stylesheet" href="../assets/css/home-main-1.css">
-    <link rel="stylesheet" href="../assets/css/home-main-2.css">
-    <link rel="stylesheet" href="../assets/css/home-main-3.css">
-    <link rel="stylesheet" href="../assets/css/colections.css">
-    <link rel="stylesheet" href="../assets/css/contact.css">
-    <link rel="stylesheet" href="../assets/css/pay.css">
-    <link rel="stylesheet" href="../assets/css/introduce.css">
-    <link rel="stylesheet" href="../assets/css/cart.css">
-    <link rel="stylesheet" href="../assets/css/product-details.css">
-    <link rel="stylesheet" href="../assets/css/check-order.css">
-    <link rel="stylesheet" href="../assets/css/wishlist.css">
+    <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/style.css">
+    <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/footer.css">
+    <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/search.css">
+    <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/login.css">
+    <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/home-main-1.css">
+    <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/home-main-2.css">
+    <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/home-main-3.css">
+    <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/colections.css">
+    <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/contact.css">
+    <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/pay.css">
+    <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/introduce.css">
+    <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/cart.css">
+    <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/product-details.css">
+    <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/check-order.css">
+    <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/wishlist.css">
 </head>
 
 <body>
@@ -40,7 +42,7 @@
                     <div class="bar"></div>
                 </div>
                 <div class="logo">
-                    <a href="index.html"><img src="../assets/images/Logo_PlayHouse.gif" alt="PlayHouse Logo"></a>
+                    <a href="index.html"><img src="/DA_ADMIN_TEST/app/assets/images/Logo_PlayHouse.gif" alt="PlayHouse Logo"></a>
                 </div>
                 <nav class="navbar">
                     <div class="navbar-content">
@@ -55,7 +57,7 @@
                                         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                                     </svg>
                                     Sản phẩm
-                                    <img src="../assets/images/down-icon.png" alt="icon-down">
+                                    <img src="/DA_ADMIN_TEST/app/assets/images/down-icon.png" alt="icon-down">
                                 </a>
                                 <div class="dropdown-menu">
                                     <a href="#" class="dropdown-item">bb3</a>
@@ -73,17 +75,17 @@
                 </nav>
                 <nav class="icons">
                     <button class="icon-btn btn-search" id="toggleSearch" title="Tìm kiếm">
-                        <img src="../assets/images/search.png" alt="Search">
+                        <img src="/DA_ADMIN_TEST/app/assets/images/search.png" alt="Search">
                     </button>
                     <button class="icon-btn" id="userBtnHeader" title="Tài khoản">
-                        <img src="../assets/images/user.png" alt="User">
+                        <img src="/DA_ADMIN_TEST/app/assets/images/user.png" alt="User">
                     </button>
                     <button class="icon-btn" title="Yêu thích">
-                        <a href="wishlist.html"><img src="../assets/images/heart.png" alt="Heart"></a>
+                        <a href="wishlist.html"><img src="/DA_ADMIN_TEST/app/assets/images/heart.png" alt="Heart"></a>
                         <span class="badge">1</span>
                     </button>
                     <button class="icon-btn" title="Giỏ hàng">
-                        <a href="cart.html"><img src="../assets/images/shopcart.png" alt="Cart"></a>
+                        <a href="cart.html"><img src="/DA_ADMIN_TEST/app/assets/images/shopcart.png" alt="Cart"></a>
                         <span class="badge">0</span>
                     </button>
                 </nav>
@@ -95,7 +97,7 @@
     <!-- Mobile Navigation Menu - Side Drawer Style -->
     <div class="mobile-nav" id="mobileNav">
         <div class="mobile-nav-header">
-            <img src="../assets/images/white-user-toggle.png" alt="User">
+            <img src="/DA_ADMIN_TEST/app/assets/images/white-user-toggle.png" alt="User">
             <div class="account-info" id="mobileAccountInfo">
                 <h3>Tài khoản</h3>
                 <p>Đăng nhập</p>
@@ -128,29 +130,29 @@
         <div class="search-overlay-content container">
             <!-- Logo bên trái (nếu bạn muốn lặp lại logo) -->
             <div class="logo">
-                <a href="index.html"><img src="../assets/images/Logo_PlayHouse.gif" alt="PlayHouse Logo"></a>
+                <a href="index.html"><img src="/DA_ADMIN_TEST/app/assets/images/Logo_PlayHouse.gif" alt="PlayHouse Logo"></a>
             </div>
 
             <!-- Ô nhập search ở giữa -->
             <div class="search-box">
                 <input type="text" id="searchInput" placeholder="" />
-                <button><img src="../assets/images/search-white.png" alt="Search"></button>
+                <button><img src="/DA_ADMIN_TEST/app/assets/images/search-white.png" alt="Search"></button>
             </div>
 
             <!-- Icon bên phải (nếu cần) -->
             <div class="icons">
                 <button class="icon-btn btn-search" id="toggleSearch" title="Tìm kiếm">
-                    <img src="../assets/images/search.png" alt="Search">
+                    <img src="/DA_ADMIN_TEST/app/assets/images/search.png" alt="Search">
                 </button>
                 <button class="icon-btn" id="userBtnOverlay" title="Tài khoản">
-                    <img src="../assets/images/user.png" alt="User">
+                    <img src="/DA_ADMIN_TEST/app/assets/images/user.png" alt="User">
                 </button>
                 <button class="icon-btn" title="Yêu thích">
-                    <a href="wishlist.html"><img src="../assets/images/heart.png" alt="Heart"></a>
+                    <a href="wishlist.html"><img src="/DA_ADMIN_TEST/app/assets/images/heart.png" alt="Heart"></a>
                     <span class="badge">1</span>
                 </button>
                 <button class="icon-btn" title="Giỏ hàng">
-                    <a href="cart.html"><img src="../assets/images/shopcart.png" alt="Cart"></a>
+                    <a href="cart.html"><img src="/DA_ADMIN_TEST/app/assets/images/shopcart.png" alt="Cart"></a>
                     <span class="badge">0</span>
                 </button>
             </div>
@@ -201,7 +203,7 @@
                             Facebook
                         </button>
                         <button class="social-btn google">
-                            <img src="../assets/images/logo-gg.png" alt="Google">
+                            <img src="/DA_ADMIN_TEST/app/assets/images/logo-gg.png" alt="Google">
                             Google
                         </button>
                     </div>
@@ -254,7 +256,7 @@
                             Facebook
                         </button>
                         <button class="social-btn google">
-                            <img src="../assets/images/logo-gg.png" alt="Google">
+                            <img src="/DA_ADMIN_TEST/app/assets/images/logo-gg.png" alt="Google">
                             Google
                         </button>
                     </div>
@@ -277,102 +279,3 @@
             </div>
         </div>
     </div>
-    <div class="breadcrumb">
-        <div class="container">
-            <ul>
-                <li><a href="index.html">Trang chủ</a></li>
-                <li>Yêu thích</li>
-                <li></li>
-            </ul>
-        </div>
-    </div>
-    <main>
-        <div class="container">
-            <div class="wish-page-title">
-                <h1>Wishlist</h1>
-            </div>
-            <div class="wish-contain_three">
-                <section class="wish-featured-products">
-                    <div class="container">
-                        <div class="products-grid" id="productsGrid">
-                            <!-- Các thẻ sản phẩm sẽ được tạo bằng JS -->
-                        </div>
-                    </div>
-                </section>                
-            </div>
-            <div class="toast_container"></div>
-        </div>
-    </main>
-    <!-- Mobile Bottom Navigation -->
-    <div class="mobile-bottom-nav">
-        <div class="nav-items">
-            <a href="index.html" class="nav-item active" id="mobileHomeBtn">
-                <i class="material-icons">home</i>
-                <span>Trang chủ</span>
-            </a>
-            <a href="colections.html" class="nav-item" id="mobileCategoryBtn">
-                <i class="material-icons">category</i>
-                <span>Danh mục</span>
-            </a>
-            <a href="cart.html" class="nav-item" id="mobileCartBtn">
-                <i class="material-icons">shopping_cart</i>
-                <span>Giỏ hàng</span>
-            </a>
-            <a href="wishlist.html" class="nav-item" id="mobileFavoriteBtn">
-                <i class="material-icons">favorite</i>
-                <span>Yêu thích</span>
-            </a>
-            <a href="#" class="nav-item" id="mobileAccountBtn">
-                <i class="material-icons">person</i>
-                <span>Tài khoản</span>
-            </a>
-        </div>
-    </div>
-
-    <footer>
-        <div class="container footer-content">
-            <div class="footer-section">
-                <h3>Về Chúng Tôi</h3>
-                <ul>
-                    <li><a href="#">Giới Thiệu</a></li>
-                    <li><a href="#">Tin Tức</a></li>
-                    <li><a href="#">Tuyển Dụng</a></li>
-                    <li><a href="#">Liên Hệ</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h3>Hỗ Trợ Khách Hàng</h3>
-                <ul>
-                    <li><a href="#">Hướng Dẫn Mua Hàng</a></li>
-                    <li><a href="#">Chính Sách Đổi Trả</a></li>
-                    <li><a href="#">Chính Sách Bảo Hành</a></li>
-                    <li><a href="#">Phương Thức Thanh Toán</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <h3>Kết Nối Với Chúng Tôi</h3>
-                <div class="social-links">
-                    <a href="#"><i class="material-icons">facebook</i></a>
-                    <a href="#"><i class="material-icons">tiktok</i></a>
-                </div>
-                <p>Hotline: 1900 xxxx</p>
-                <p>Email: support@example.com</p>
-            </div>
-        </div>
-        <div class="container footer-bottom">
-            <p>© 2025 PlayHouse - Team4 🤦‍♂️. All rights reserved.</p>
-        </div>
-        <script src="../assets/js/search.js"></script>
-        <script src="../assets/js/login.js"></script>
-        <script src="../assets/js/main.js"></script>
-        <script src="../assets/js/home-main-1.js"></script>
-        <script src="../assets/js/home-main-2.js"></script>
-        <script src="../assets/js/colections.js"></script>
-        <script src="../assets/js/category-colections.js"></script>
-        <script src="../assets/js/cart.js"></script>
-        <script src="../assets/js/product-details.js"></script>
-        <script src="../assets/js/check-order.js"></script>
-    </footer>
-</body>
-
-</html>

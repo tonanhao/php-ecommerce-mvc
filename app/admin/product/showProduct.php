@@ -7,10 +7,10 @@
                 <div class="card-header py-3 d-flex justify-content-between align-items-center">
                     <h6 class="m-0 font-weight-bold text-primary">Chi tiết sản phẩm</h6>
                     <div>
-                        <a href="/DA_ADMIN_TEST/Product/editProduct/<?= $product['id'] ?>" class="btn btn-warning">
+                        <a href="/DA_ADMIN_TEST/Admin/Product/editProduct/<?= $product['id'] ?>" class="btn btn-warning">
                             <i class="fas fa-edit"></i> Chỉnh sửa
                         </a>
-                        <a href="/DA_ADMIN_TEST/Product" class="btn btn-secondary">
+                        <a href="/DA_ADMIN_TEST/Admin/Product" class="btn btn-secondary">
                             <i class="fas fa-arrow-left"></i> Quay lại
                         </a>
                     </div>

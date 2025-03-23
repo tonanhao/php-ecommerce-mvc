@@ -45,7 +45,7 @@ class CategoryController
                 $result = $this->categoryModel->addCategory($tenDanhMuc, $moTa);
 
                 if ($result) {
-                    header('Location: /DA_ADMIN_TEST/Category');
+                    header('Location: /DA_ADMIN_TEST/Admin/Category');
                 } else {
                     $errors[] = "Lỗi khi thêm danh mục.";
                 }
@@ -85,7 +85,7 @@ class CategoryController
                 $update = $this->categoryModel->updateCategory($id, $tenDanhMuc, $moTa);
 
                 if ($update) {
-                    header('Location: /DA_ADMIN_TEST/Category');
+                    header('Location: /DA_ADMIN_TEST/Admin/Category');
                 } else {
                     $errors[] = "Lỗi khi cập nhật danh mục.";
                 }
@@ -98,7 +98,7 @@ class CategoryController
     public function deleteCategory($id)
     {
         if ($this->categoryModel->deleteCategory($id)) {
-            header('Location: /DA_ADMIN_TEST/Category');
+            header('Location: /DA_ADMIN_TEST/Admin/Category');
         } else {
             echo "<script>alert('Không thể xóa danh mục. Có thể danh mục này đang được sử dụng!'); window.location.href='/DA_ADMIN_TEST/Category/listCategory';</script>";
         }

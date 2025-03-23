@@ -1,5 +1,22 @@
 <?php
 include 'app/views/admin/headerAdmin.php';
+
+// Ensure $user is initialized
+if (!isset($user) || !is_object($user)) {
+    $user = (object) [
+        'id' => '',
+        'nguoiDung_id' => '',
+        'hoTen' => '',
+        'ngaySinh' => '',
+        'diaChi' => '',
+        'anhDaiDien' => '',
+        'tenDangNhap' => '',
+        'email' => '',
+        'soDienThoai' => '',
+        'vaiTro_id' => '',
+        'trangThaiTK_id' => ''
+    ];
+}
 ?>
 <div class="container-fluid px-0">
     <div class="row">
@@ -9,7 +26,7 @@ include 'app/views/admin/headerAdmin.php';
                 <!-- Header của card -->
                 <div class="card-header py-3 d-flex justify-content-between align-items-center">
                     <h6 class="m-0 font-weight-bold text-primary">Chỉnh sửa thông tin người dùng</h6>
-                    <a href="/DA_ADMIN_TEST/User" class="btn btn-sm btn-outline-secondary">
+                    <a href="/DA_ADMIN_TEST/Admin/User" class="btn btn-sm btn-outline-secondary">
                         <i class="fas fa-arrow-left"></i> Quay lại
                     </a>
                 </div>
@@ -29,10 +46,9 @@ include 'app/views/admin/headerAdmin.php';
                     <?php endif; ?>
 
                     <!-- Form chỉnh sửa thông tin người dùng -->
-                    <form action="/DA_ADMIN_TEST/User/updateUser" method="POST" enctype="multipart/form-data">
-                        <input type="hidden" name="id" value="<?= $user->id ?>">
-                        <input type="hidden" name="nguoiDung_id" value="<?= $user->nguoiDung_id ?>">
-
+                    <form action="/DA_ADMIN_TEST/Admin/User/updateUser" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="id" value="<?= $user->id ?>">
+                    <input type="hidden" name="nguoiDung_id" value="<?= $user->nguoiDung_id ?>">
                         <div class="row mb-4">
                             <!-- Thông tin cá nhân -->
                             <div class="col-md-6">
@@ -99,7 +115,7 @@ include 'app/views/admin/headerAdmin.php';
                         </div>
 
                         <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                            <a href="/DA_ADMIN_TEST/User/changePassword/<?= $user->id ?>" class="btn btn-warning me-md-2">
+                            <a href="/DA_ADMIN_TEST/Admin/User/changePassword/<?= $user->id ?>" class="btn btn-warning me-md-2">
                                 <i class="fas fa-key"></i> Đổi mật khẩu
                             </a>
                             <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
