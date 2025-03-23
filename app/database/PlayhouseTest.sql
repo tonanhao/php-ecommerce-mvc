@@ -331,3 +331,17 @@ delete from SanPham where id=2;
 select * from nguoidung;
 select * from taikhoan;
 select * from chitietvaitro;
+
+
+insert into GioHang (nguoiDung_id) values 
+(1);
+insert into ChiTietGioHang (gioHang_id,sanPham_id,soLuong,gia,tongTien) values 
+(1,3,1,350000,350000),
+(1,4,1,1200000,1200000),
+(1,5,1,790000,790000),
+(1,7,1,450000,450000);
+
+select * from ChiTietGioHang;
+select * from ThongTinVanChuyen;
+select * from ThongTinThanhToan;
+select * from DonHang;

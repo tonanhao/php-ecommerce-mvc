@@ -28,6 +28,139 @@
         .product-info>h4{
             display: none;
         }
+
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #45a049;
+            --accent-color: #f8f8f8;
+            --text-color: #333;
+            --border-color: #ddd;
+        }
+        .order-confirmation {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin: 40px auto;
+            text-align: center;
+        }
+        
+        .confirmation-header {
+            margin-bottom: 30px;
+        }
+        
+        .confirmation-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .confirmation-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: white;
+        }
+        
+        .confirmation-header>h1 {
+            color: var(--primary-color);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        /* .order-details {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: var(--accent-color);
+            border-radius: 8px;
+            text-align: left;
+        }
+        
+        .order-id {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--text-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        } */
+        
+        .thank-you-message {
+            margin: 20px 0;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .next-steps {
+            margin: 30px 0;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+        
+        .animation-container {
+            height: 100px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        @media (max-width: 768px) {
+            
+            .order-confirmation {
+                padding: 20px;
+                margin: 20px auto;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .confirmation-header>h1 {
+                font-size: 24px;
+            }
+        }
     </style>
 </head>
 
