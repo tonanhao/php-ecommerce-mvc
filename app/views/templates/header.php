@@ -24,6 +24,11 @@
     <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/product-details.css">
     <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/check-order.css">
     <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/wishlist.css">
+    <style>
+        .product-info>h4{
+            display: none;
+        }
+    </style>
 </head>
 
 <body>
@@ -48,9 +53,9 @@
                     <div class="navbar-content">
                         <div class="nav-links">
                             <div class="navbar-link"><a href="index.html">Trang chủ</a></div>
-                            <div class="navbar-link"><a href="introduce.html">Giới thiệu</a></div>
+                            <div class="navbar-link"><a href="/DA_ADMIN_TEST/gioi-thieu">Giới thiệu</a></div>
                             <div class="nav-item">
-                                <a href="colections.html" class="product-link">
+                                <a href="/DA_ADMIN_TEST/san-pham" class="product-link">
                                     <svg class="lightning-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                         stroke-linejoin="round">
@@ -107,7 +112,7 @@
             <a href="index.html"><i class="material-icons">home</i> Trang chủ</a>
             <a href="introduce.html"><i class="material-icons">info</i>Giới thiệu</a>
             <div class="nav-item">
-                <a href="colections.html" class="product-link" id="mobileProductLink">
+                <a href="/DA_ADMIN_TEST/san-pham" class="product-link" id="mobileProductLink">
                     <i class="material-icons">shopping_bag</i>Sản phẩm
                     <span class="arrow">›</span>
                 </a>

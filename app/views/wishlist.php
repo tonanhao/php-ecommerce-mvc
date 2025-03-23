@@ -12,7 +12,7 @@ include 'app/views/templates/header.php';
     </div>
     <main>
         <div class="container">
-            <div class="wish-page-title">
+            <div class="wish-page-title-he">
                 <h1>Wishlist</h1>
             </div>
             <div class="wish-contain_three">

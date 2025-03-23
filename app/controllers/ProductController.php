@@ -7,7 +7,9 @@ require_once('app/models/CategoryModel.php');
 
 
 class ProductController
-{    private $productModel;
+{
+    private $productModel;
+    private $categoryModel;
 
     public function __construct()
     {
@@ -25,4 +27,20 @@ class ProductController
         // Render view, truyền biến $products
         include 'app/views/colections.php';
     }
+    // Phương thức lọc sản phẩm theo danh mục
+    public function filterByCategory() {
+        // Lấy tham số lọc từ URL, mặc định là 'all'
+        $category = isset($_GET['category']) ? $_GET['category'] : 'all';
+
+        // Lấy danh sách sản phẩm theo danh mục
+        $products = $this->productModel->getProductsByCategory($category);
+
+        // (Tùy chọn) Lấy danh sách tất cả danh mục nếu cần hiển thị ở sidebar
+        $categories = $this->categoryModel->getCategories();
+
+        // Gọi view và truyền dữ liệu cần thiết
+        // Ví dụ, file view ở "app/views/products/index.php" chứa mã HTML và JS của bạn
+        include 'app/views/colections.php';
+    }
+
 }

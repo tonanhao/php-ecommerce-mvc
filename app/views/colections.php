@@ -12,7 +12,7 @@
 <main>
     <div class="container">
         <div class="page-header">
-            <h1 class="page-title">Tất cả sản phẩm</h1>
+            <h1 class="page-title-collection">Tất cả sản phẩm</h1>
             <div class="sorting">
                 <label for="sort-select">Sắp xếp:</label>
                 <select id="sort-select">
@@ -50,7 +50,7 @@
                     </div>
                     <div class="col">
                         <input type="radio" id="mohinh" name="danh-muc-sanpham" value="list-mohinh">
-                        <label for="mohinh">Mô hình</label>
+                        <label for="mohinh">Mô Hình</label>
                     </div>
                 </div>
             </aside>
@@ -63,9 +63,7 @@
                     </div>
                 </div>
                 <div class="pagination">
-                    <button>&laquo;</button>
                     <!-- Các nút trang được tạo động -->
-                    <button>&raquo;</button>
                 </div>
             </section>
         </div>
@@ -83,8 +81,16 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentPage = 1;
     let allProducts = [];
     let filteredProducts = [];
-    
-    // Khởi tạo sản phẩm từ dữ liệu được truyền từ controller (nên được render dưới dạng JSON trong view)
+
+    // Mapping giữa giá trị radio và tên danh mục trong cơ sở dữ liệu
+    const categoryMapping = {
+        'labubu': 'Labubu',
+        'babythree': 'BabyThree',
+        'lego': 'Lego',
+        'mohinh': 'Mô Hình'
+    };
+
+    // Khởi tạo sản phẩm từ dữ liệu ban đầu (nếu có)
     function initializeProducts(products) {
         allProducts = products;
         filteredProducts = [...products];
@@ -108,7 +114,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         
         const img = document.createElement('img');
-        // Giả sử product.images.main = đường dẫn ảnh
         img.src = product.images ? product.images.main : 'app/uploads/products/default.png';
         img.alt = product.tenSanPham;
         imageContainer.appendChild(img);
@@ -116,7 +121,6 @@ document.addEventListener('DOMContentLoaded', function() {
         const overlay = document.createElement('div');
         overlay.className = 'overlay-buttons';
         
-        // Nút thêm vào giỏ hàng
         const btnCart = document.createElement('button');
         btnCart.setAttribute('aria-label', 'Thêm vào giỏ hàng');
         btnCart.innerHTML = `
@@ -133,7 +137,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         overlay.appendChild(btnCart);
         
-        // Nút thêm vào danh sách yêu thích
         const btnWishlist = document.createElement('button');
         btnWishlist.setAttribute('aria-label', 'Yêu thích');
         btnWishlist.innerHTML = `
@@ -148,7 +151,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         overlay.appendChild(btnWishlist);
         
-        // Nút xem chi tiết
         const linkView = document.createElement('a');
         linkView.href = `/san-pham/chi-tiet/${product.id}`;
         linkView.setAttribute('aria-label', 'Xem chi tiết');
@@ -170,6 +172,11 @@ document.addEventListener('DOMContentLoaded', function() {
         const nameEl = document.createElement('h3');
         nameEl.textContent = product.tenSanPham;
         info.appendChild(nameEl);
+        
+        // Hiển thị tên danh mục thay vì id
+        const cate = document.createElement('h4');
+        cate.textContent = product.category_name;
+        info.appendChild(cate);
         
         const priceEl = document.createElement('div');
         if (product.originalPrice) {
@@ -204,7 +211,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     function handleAddToCart(productId) {
-        // Tùy chỉnh lại URL /api/cart/add nếu bạn muốn
         fetch('/api/cart/add', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -310,10 +316,15 @@ document.addEventListener('DOMContentLoaded', function() {
         paginationContainer.appendChild(nextButton);
     }
     
+    // Hàm lọc sản phẩm theo danh mục
     function filterByCategory(categoryId) {
-        filteredProducts = (categoryId === 'all') 
-            ? [...allProducts] 
-            : allProducts.filter(product => product.danhMuc_id == categoryId);
+        if (categoryId === 'all') {
+            filteredProducts = [...allProducts];
+        } else {
+            // Sử dụng mapping để so sánh với product.category_name
+            const expectedCategory = categoryMapping[categoryId];
+            filteredProducts = allProducts.filter(product => product.category_name === expectedCategory);
+        }
         currentPage = 1;
         applyCurrentSort();
         updateDisplay();
@@ -340,6 +351,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
+    // Đăng ký sự kiện cho sắp xếp và lọc danh mục (chỉ đăng ký 1 lần cho radio)
     if (sortSelect) {
         sortSelect.addEventListener('change', () => {
             applyCurrentSort();
@@ -350,17 +362,19 @@ document.addEventListener('DOMContentLoaded', function() {
     
     categoryRadios.forEach(radio => {
         radio.addEventListener('change', (e) => {
-            filterByCategory(e.target.value.replace('list-', ''));
+            // Loại bỏ tiền tố 'list-' để lấy giá trị (ví dụ: "list-lego" → "lego")
+            const categoryId = e.target.value.replace('list-', '');
+            filterByCategory(categoryId);
         });
     });
     
-    // Lấy dữ liệu từ PHP (controller) sang JS
+    // Lấy dữ liệu từ PHP (controller) sang JS nếu có (ban đầu load trang)
     <?php if(isset($products) && !empty($products)): ?>
     const initialProducts = <?php echo json_encode($products); ?>;
     initializeProducts(initialProducts);
     <?php endif; ?>
     
-    // Cho phép gọi ngoài
+    // Cho phép gọi ngoài nếu cần
     window.ProductManager = {
         initializeProducts,
         filterByCategory,

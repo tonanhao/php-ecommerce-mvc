@@ -11,7 +11,12 @@ $url = explode('/', $url);
 
 // Nếu dự án của bạn nằm trong thư mục con, cần RewriteBase trong .htaccess:
 // RewriteBase /DA_ADMIN_TEST/
-
+// Xử lý trang giới thiệu không có controller riêng
+if (isset($url[0]) && strtolower($url[0]) === 'gioi-thieu') {
+    // Bạn có thể require trực tiếp view của trang giới thiệu
+    require_once 'app/views/introduce.php';
+    exit;
+}
 // Kiểm tra xem URL có bắt đầu bằng 'Admin' hay không
 if (isset($url[0]) && strtolower($url[0]) === 'admin') {
     // Nếu có, loại bỏ phần 'Admin' khỏi mảng URL
@@ -53,7 +58,6 @@ if (!method_exists($controller, $action)) {
     die('Action not found');
 }
 call_user_func_array([$controller, $action], array_slice($url, 2));
-
 
 
 

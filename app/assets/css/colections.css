@@ -13,7 +13,7 @@
     margin-top: 20px;
   }
   
-  .page-title {
+  .page-title-collection {
     font-size: 28px;
     font-weight: bold;
     color: #20B2AA;
@@ -367,7 +367,6 @@ aside p {
     flex-direction: column;
     gap: 12px;
 }
-
 .col {
     display: flex;
     align-items: center;

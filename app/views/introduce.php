@@ -24,10 +24,10 @@ include 'app/views/templates/header.php';
                         <h2>Đối tác của chúng tôi</h2>
                     </div>
                     <div class="partner-img">
-                        <div><img src="../assets/images/doitac-logo.png" alt="logo-lego"></div>
-                        <div><img src="../assets/images/doitac-logo-2.png" alt="logo-popmart"></div>
-                        <div><img src="../assets/images/doitac-logo-3.jpg" alt="logo-babythree"></div>
-                        <div><img src="../assets/images/doitac-logo-4.png" alt="logo-bandai"></div>                    
+                        <div><img src="/DA_ADMIN_TEST/app/assets/images/doitac-logo.png" alt="logo-lego"></div>
+                        <div><img src="/DA_ADMIN_TEST/app/assets/images/doitac-logo-2.png" alt="logo-popmart"></div>
+                        <div><img src="/DA_ADMIN_TEST/app/assets/images/doitac-logo-3.jpg" alt="logo-babythree"></div>
+                        <div><img src="/DA_ADMIN_TEST/app/assets/images/doitac-logo-4.png" alt="logo-bandai"></div>                    
                     </div>
                 </div>
             </section>

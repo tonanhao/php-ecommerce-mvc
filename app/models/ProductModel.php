@@ -224,18 +224,25 @@ class ProductModel
     public function getProductsByCategory($categoryId)
     {
         try {
-            $query = "SELECT p.id, p.tenSanPham, p.moTaSanPham, p.gia, p.soLuongTon, p.hinhAnh, p.hinhAnhChiTiet, c.tenDanhMuc as category_name
-                      FROM " . $this->table . " p
-                      LEFT JOIN DanhMucSanPham c ON p.danhMuc_id = c.id
-                      WHERE p.danhMuc_id = :categoryId
-                      ORDER BY p.id DESC";
+            if ($categoryId === 'all') {
+                $query = "SELECT p.id, p.tenSanPham, p.moTaSanPham, p.gia, p.soLuongTon, p.hinhAnh, p.hinhAnhChiTiet, c.tenDanhMuc as category_name
+                          FROM " . $this->table . " p
+                          LEFT JOIN DanhMucSanPham c ON p.danhMuc_id = c.id
+                          ORDER BY p.id DESC";
+                $stmt = $this->conn->prepare($query);
+            } else {
+                $query = "SELECT p.id, p.tenSanPham, p.moTaSanPham, p.gia, p.soLuongTon, p.hinhAnh, p.hinhAnhChiTiet, c.tenDanhMuc as category_name
+                          FROM " . $this->table . " p
+                          LEFT JOIN DanhMucSanPham c ON p.danhMuc_id = c.id
+                          WHERE p.danhMuc_id = :categoryId
+                          ORDER BY p.id DESC";
+                $stmt = $this->conn->prepare($query);
+                $stmt->bindParam(':categoryId', $categoryId);
+            }
             
-            $stmt = $this->conn->prepare($query);
-            $stmt->bindParam(':categoryId', $categoryId);
             $stmt->execute();
-            
             $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
-            
+    
             // Xử lý thông tin ảnh
             foreach ($products as &$product) {
                 $product['images'] = [
@@ -243,12 +250,14 @@ class ProductModel
                     'additional' => json_decode($product['hinhAnhChiTiet'] ?? '[]', true)
                 ];
             }
-            
+    
             return $products;
         } catch (PDOException $e) {
             error_log("Database error: " . $e->getMessage());
             return [];
         }
     }
+    
+
 }
 ?>
