@@ -22,7 +22,8 @@ class ProductModel
                         p.hinhAnh, 
                         p.hinhAnhChiTiet, 
                         c.tenDanhMuc as category_name,
-                        b.tenTag as badge_name
+                        b.tenTag as badge_name,
+                        b.mauHienThi as badgeColor
                         -- p.khuyenMai_id
                       FROM " . $this->table . " p
                       LEFT JOIN DanhMucSanPham c ON p.danhMuc_id = c.id
@@ -64,7 +65,8 @@ class ProductModel
                         p.hinhAnh, 
                         p.hinhAnhChiTiet, 
                         c.tenDanhMuc as category_name,
-                        b.tenTag as badge_name
+                        b.tenTag as badge_name,
+                        b.mauHienThi as badgeColor
                         -- p.khuyenMai_id
                       FROM " . $this->table . " p
                       LEFT JOIN DanhMucSanPham c ON p.danhMuc_id = c.id
@@ -97,7 +99,7 @@ class ProductModel
     public function getAllBadges()
     {
         try {
-            $query = "SELECT id, tenTag, moTa FROM Badges";
+            $query = "SELECT id, tenTag, mauHienThi, moTa FROM Badges";
             $stmt = $this->conn->prepare($query);
             $stmt->execute();
             return $stmt->fetchAll(PDO::FETCH_OBJ);
@@ -236,7 +238,8 @@ class ProductModel
                         p.hinhAnh, 
                         p.hinhAnhChiTiet, 
                         c.tenDanhMuc as category_name,
-                        b.tenTag as badge_name
+                        b.tenTag as badge_name,
+                        b.mauHienThi as badgeColor
                         -- p.khuyenMai_id
                       FROM " . $this->table . " p
                       LEFT JOIN DanhMucSanPham c ON p.danhMuc_id = c.id
@@ -291,7 +294,8 @@ class ProductModel
                             p.hinhAnh, 
                             p.hinhAnhChiTiet, 
                             c.tenDanhMuc as category_name,
-                            b.tenTag as badge_name
+                            b.tenTag as badge_name,
+                            b.mauHienThi as badgeColor
                             -- p.khuyenMai_id
                           FROM " . $this->table . " p
                           LEFT JOIN DanhMucSanPham c ON p.danhMuc_id = c.id
@@ -308,7 +312,8 @@ class ProductModel
                             p.hinhAnh, 
                             p.hinhAnhChiTiet, 
                             c.tenDanhMuc as category_name,
-                            b.tenTag as badge_name
+                            b.tenTag as badge_name,
+                            b.mauHienThi as badgeColor
                             -- p.khuyenMai_id
                           FROM " . $this->table . " p
                           LEFT JOIN DanhMucSanPham c ON p.danhMuc_id = c.id

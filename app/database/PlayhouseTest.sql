@@ -35,6 +35,7 @@ CREATE TABLE KhuyenMai (
 CREATE TABLE Badges (
 	id INT AUTO_INCREMENT PRIMARY KEY,
     tenTag VARCHAR(100),
+    mauHienThi VARCHAR(30),
     moTa NVARCHAR(255)
 );
 
@@ -283,14 +284,13 @@ CREATE TABLE BaoCaoThongKe (
     CONSTRAINT FK_BaoCaoThongKe_QuanTriVien FOREIGN KEY (quanTriVien_id) REFERENCES QuanTriVien(id)
 );
 
-INSERT INTO Badges (tenTag, moTa) VALUES 
-('null',N'Sản phẩm không có sự kiện'),
-('NEW',N'Sản phẩm mới'),
-('HOT',N'Sản phẩm được mua nhiều'),
-('SOLD OUT',N'Sản phẩm hết hàng'),
-('LIMITED VOLUME',N'Sản phẩm giới hạn');
+INSERT INTO Badges (tenTag, mauHienThi, moTa) VALUES 
+('NONE','#ffffff00',N'Sản phẩm không có sự kiện'),
+('NEW','#3490dc',N'Sản phẩm mới'),	
+('HOT','#e3342f',N'Sản phẩm được mua nhiều'),
+('SOLD OUT','#99979c',N'Sản phẩm hết hàng'),
+('LIMITED','#641c9e',N'Sản phẩm giới hạn');
 
-delete from Badges where id = 1;
 -- Thêm dữ liệu vào bảng VaiTro
 INSERT INTO VaiTro (tenVaiTro, moTa) VALUES 
 (N'Quản trị viên', N'Quản lý hệ thống'),
@@ -336,7 +336,7 @@ select * from TrangThaiDonHang;
 select * from TrangThaiThanhToan;
 select * from DanhMucSanPham;
 select * from TrangThaiTK;
-
+select * from Badges;
 SELECT id, tenDanhMuc, moTa FROM DanhMucSanPham;
 select * from SanPham;
 

@@ -24,6 +24,7 @@ class ProductController
     {
         // Lấy danh sách sản phẩm
         $products = $this->productModel->getProducts();
+        $badges = $this->productModel->getAllBadges();
         // Render view, truyền biến $products
         include 'app/views/colections.php';
     }

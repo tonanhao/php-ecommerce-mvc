@@ -105,11 +105,11 @@ document.addEventListener('DOMContentLoaded', function() {
         const imageContainer = document.createElement('div');
         imageContainer.className = 'image-container';
         
-        if (product.badges) {
+        if (product.badge_name!=='NONE') {
             const badgeSpan = document.createElement('span');
             badgeSpan.className = 'badges';
             badgeSpan.style.backgroundColor = product.badgeColor || '#38c172';
-            badgeSpan.textContent = product.badges;
+            badgeSpan.textContent = product.badge_name;
             imageContainer.appendChild(badgeSpan);
         }
         
