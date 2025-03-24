@@ -25,10 +25,12 @@
     <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/check-order.css">
     <link rel="stylesheet" href="/DA_Admin_test/app/assets/css/wishlist.css">
     <style>
-        .product-info>h4{
+        .product-info>h4 {
             display: none;
         }
-
+        .tet{
+            display: none;
+        }
         :root {
             --primary-color: #4CAF50;
             --secondary-color: #45a049;
@@ -36,6 +38,7 @@
             --text-color: #333;
             --border-color: #ddd;
         }
+
         .order-confirmation {
             background-color: white;
             border-radius: 8px;
@@ -44,11 +47,11 @@
             margin: 40px auto;
             text-align: center;
         }
-        
+
         .confirmation-header {
             margin-bottom: 30px;
         }
-        
+
         .confirmation-icon {
             width: 80px;
             height: 80px;
@@ -59,19 +62,19 @@
             justify-content: center;
             margin: 0 auto 20px;
         }
-        
+
         .confirmation-icon svg {
             width: 40px;
             height: 40px;
             fill: white;
         }
-        
+
         .confirmation-header>h1 {
             color: var(--primary-color);
             font-size: 28px;
             margin-bottom: 10px;
         }
-        
+
         /* .order-details {
             margin: 30px 0;
             padding: 20px;
@@ -88,24 +91,24 @@
             border-bottom: 1px solid var(--border-color);
             padding-bottom: 15px;
         } */
-        
+
         .thank-you-message {
             margin: 20px 0;
             font-size: 16px;
             line-height: 1.6;
         }
-        
+
         .next-steps {
             margin: 30px 0;
         }
-        
+
         .buttons {
             display: flex;
             gap: 15px;
             justify-content: center;
             margin-top: 30px;
         }
-        
+
         .btn {
             display: inline-block;
             padding: 12px 24px;
@@ -116,47 +119,47 @@
             cursor: pointer;
             transition: all 0.3s ease;
         }
-        
+
         .btn-primary {
             background-color: var(--primary-color);
             color: white;
             border: none;
         }
-        
+
         .btn-primary:hover {
             background-color: var(--secondary-color);
             transform: translateY(-2px);
         }
-        
+
         .btn-secondary {
             background-color: white;
             color: var(--primary-color);
             border: 2px solid var(--primary-color);
         }
-        
+
         .btn-secondary:hover {
             background-color: #f0f0f0;
             transform: translateY(-2px);
         }
-        
+
         .animation-container {
             height: 100px;
             margin: 20px 0;
             overflow: hidden;
         }
-        
+
         @media (max-width: 768px) {
-            
+
             .order-confirmation {
                 padding: 20px;
                 margin: 20px auto;
             }
-            
+
             .buttons {
                 flex-direction: column;
                 gap: 10px;
             }
-            
+
             .confirmation-header>h1 {
                 font-size: 24px;
             }
@@ -170,6 +173,16 @@
         <button class="close-btn" onclick="this.parentElement.style.display='none'">&times;</button>
     </div>
     <!-- Header -->
+    <!-- Header -->
+    <?php
+    // Include và lấy danh sách danh mục
+    require_once('app/config/PlayHouseDBTest.php');
+    require_once('app/models/CategoryModel.php');
+
+    $db = (new Database())->getConnection();
+    $categoryModel = new CategoryModel($db);
+    $categories = $categoryModel->getCategories();
+    ?>
     <header class="pc-header">
         <div class="container">
             <div class="header-top">
@@ -180,7 +193,8 @@
                     <div class="bar"></div>
                 </div>
                 <div class="logo">
-                    <a href="index.html"><img src="/DA_ADMIN_TEST/app/assets/images/Logo_PlayHouse.gif" alt="PlayHouse Logo"></a>
+                    <a href="index.html"><img src="/DA_ADMIN_TEST/app/assets/images/Logo_PlayHouse.gif"
+                            alt="PlayHouse Logo"></a>
                 </div>
                 <nav class="navbar">
                     <div class="navbar-content">
@@ -198,10 +212,12 @@
                                     <img src="/DA_ADMIN_TEST/app/assets/images/down-icon.png" alt="icon-down">
                                 </a>
                                 <div class="dropdown-menu">
-                                    <a href="#" class="dropdown-item">Labubu</a>
-                                    <a href="#" class="dropdown-item">BabyThree</a>
-                                    <a href="#" class="dropdown-item">Lego</a>
-                                    <a href="#" class="dropdown-item">Mô Hình</a>
+                                    <?php foreach ($categories as $category): ?>
+                                        <a href="/DA_ADMIN_TEST/san-pham?category=<?php echo $category->id; ?>"
+                                            class="dropdown-item">
+                                            <?php echo htmlspecialchars($category->tenDanhMuc); ?>
+                                        </a>
+                                    <?php endforeach; ?>
                                 </div>
                             </div>
                             <div class="navbar-link"><a href="contact.html">Liên hệ</a></div>
@@ -248,10 +264,11 @@
                     <span class="arrow">›</span>
                 </a>
                 <div class="dropdown-menu">
-                    <a href="#" class="dropdown-item">Labubu</a>
-                    <a href="#" class="dropdown-item">BabyThree</a>
-                    <a href="#" class="dropdown-item">Lego</a>
-                    <a href="#" class="dropdown-item">Mô Hình</a>
+                    <?php foreach ($categories as $category): ?>
+                        <a href="/DA_ADMIN_TEST/san-pham?category=<?php echo $category->id; ?>" class="dropdown-item">
+                            <?php echo htmlspecialchars($category->tenDanhMuc); ?>
+                        </a>
+                    <?php endforeach; ?>
                 </div>
             </div>
             <a href="contact.html"><i class="material-icons">headset_mic</i>Liên hệ</a>
@@ -264,7 +281,8 @@
         <div class="search-overlay-content container">
             <!-- Logo bên trái (nếu bạn muốn lặp lại logo) -->
             <div class="logo">
-                <a href="index.html"><img src="/DA_ADMIN_TEST/app/assets/images/Logo_PlayHouse.gif" alt="PlayHouse Logo"></a>
+                <a href="index.html"><img src="/DA_ADMIN_TEST/app/assets/images/Logo_PlayHouse.gif"
+                        alt="PlayHouse Logo"></a>
             </div>
 
             <!-- Ô nhập search ở giữa -->

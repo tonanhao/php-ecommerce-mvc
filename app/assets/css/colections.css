@@ -379,7 +379,7 @@ aside p {
 
 /* Custom radio buttons */
 .col input[type="radio"] {
-    display: none;
+    display: none !important;
 }
 
 .col label {
