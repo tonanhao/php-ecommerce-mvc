@@ -29,7 +29,7 @@ CREATE TABLE KhuyenMai (
     giaTriGiamGia FLOAT,
     ngayBatDau DATE,
     ngayKetThuc DATE,
-    trangThai VARCHAR(50)
+    trangThai NVARCHAR(50)
 );
 
 CREATE TABLE Badges (
@@ -331,8 +331,8 @@ INSERT INTO TrangThaiTK (tenTrangThai) VALUES
 (N'Bị Khoá');
 
 INSERT INTO KhuyenMai (maKhuyenMai, tenKhuyenMai, giaTriGiamGia, ngayBatDau, ngayKetThuc,trangThai) VALUES 
-('PLHKM20K',N'SuperSunday',20000,'2025-03-01','2025-09-30','Con Hoat Dong'),
-('PLHKM10K',N'SuperSunday2',10000,'2025-03-01','2025-09-30','Con Hoat Dong');
+('PLHKM20K',N'SuperSunday',20,'2025-03-01','2025-09-30',N'Hoạt động'),
+('PLHKM10K',N'SuperSunday2',10,'2025-03-01','2025-09-30',N'Hoạt động');
 
 select * from vaitro;
 select * from quyen;
@@ -354,7 +354,7 @@ select * from giohang;
 insert into GioHang (nguoiDung_id) values 
 (1);
 insert into ChiTietGioHang (gioHang_id,sanPham_id,soLuong,gia,tongTien) values 
-(2,1,2,350000,700000);
+(1,1,2,350000,700000);
 insert into ChiTietGioHang (gioHang_id,sanPham_id,soLuong,gia,tongTien) values 
 (2,1,2,350000,700000),
 (1,4,1,1200000,1200000),

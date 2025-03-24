@@ -89,7 +89,7 @@ include 'app/views/templates/header.php';
                             </div>
                             <?php endforeach; ?>
 
-                            <form action="/DA_ADMIN_TEST/gio-hang/thanh-toan/apply-promo" method="POST" class="coupon-form">
+                            <form action="/DA_ADMIN_TEST/gio-hang/thanh-toan/applyPromoCode" method="POST" class="coupon-form">
                                 <div class="coupon-box">
                                     <input type="text" id="couponInput" name="couponInput" placeholder="Nhập mã giảm giá" value="<?php echo $promoCode ?? ''; ?>" />
                                     <button type="submit" class="btn-coupon">Áp dụng</button>
@@ -134,4 +134,35 @@ include 'app/views/templates/header.php';
         </form>
     </div>
 </main>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var couponButton = document.querySelector('.btn-coupon');
+    if(couponButton) {
+        couponButton.addEventListener('click', function(e) {
+            e.preventDefault(); // Ngăn chặn submit form chính
+            
+            // Lấy giá trị mã giảm giá
+            var promoCode = document.getElementById('couponInput').value.trim();
+            
+            // Nếu không nhập mã giảm giá, chỉ reload trang để không làm ảnh hưởng đến form đặt hàng
+            if(promoCode === '') {
+                window.location.reload();
+                return;
+            }
+            
+            // Gửi request AJAX nếu có nhập mã giảm giá
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/DA_ADMIN_TEST/gio-hang/thanh-toan/applyPromoCode', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.onreadystatechange = function() {
+                if(xhr.readyState === 4) {
+                    window.location.reload();
+                }
+            };
+            xhr.send('couponInput=' + encodeURIComponent(promoCode));
+        });
+    }
+});
+</script>
+
 <?php include 'app/views/templates/footer.php'; ?>

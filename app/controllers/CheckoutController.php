@@ -70,15 +70,19 @@ class CheckoutController
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $promoCode = $_POST['couponInput'] ?? '';
 
-            if (!empty($promoCode)) {
-                $promotion = $this->checkoutModel->applyPromoCode($promoCode);
+            // Nếu không nhập mã giảm giá thì không thực hiện gì, chuyển về trang thanh toán
+            if (empty($promoCode)) {
+                header('Location: /DA_ADMIN_TEST/gio-hang/thanh-toan');
+                exit;
+            }
 
-                if ($promotion) {
-                    $_SESSION['promo_code'] = $promoCode;
-                    $_SESSION['success_message'] = "Áp dụng mã giảm giá thành công!";
-                } else {
-                    $_SESSION['error_message'] = "Mã giảm giá không hợp lệ hoặc đã hết hạn!";
-                }
+            $promotion = $this->checkoutModel->applyPromoCode($promoCode);
+
+            if ($promotion) {
+                $_SESSION['promo_code'] = $promoCode;
+                $_SESSION['success_message'] = "Áp dụng mã giảm giá thành công!";
+            } else {
+                $_SESSION['error_message'] = "Mã giảm giá không hợp lệ hoặc đã hết hạn!";
             }
 
             // Quay lại trang thanh toán
@@ -120,7 +124,16 @@ class CheckoutController
                 header('Location: /DA_ADMIN_TEST/gio-hang/thanh-toan');
                 exit;
             }
-
+            // Tính lại giảm giá (discount) ngay trong hàm đặt hàng
+            $discount = 0;
+            if (isset($_SESSION['promo_code'])) {
+                $promoCode = $_SESSION['promo_code'];
+                $promotion = $this->checkoutModel->applyPromoCode($promoCode);
+                if ($promotion) {
+                    $cartTotal = $this->checkoutModel->getCartTotal($userId);
+                    $discount = $cartTotal * ($promotion->giaTriGiamGia / 100);
+                }
+            }
             // Tạo mã vận đơn
             $shippingTrackingNumber = $this->checkoutModel->generateShippingCode();
 
@@ -131,7 +144,7 @@ class CheckoutController
                 // Lưu thông tin vận chuyển, truyền thêm mã vận đơn
                 $this->checkoutModel->saveShippingInfo($orderId, $receiverName, $phone, $address, $this->shippingFee, $note, $shippingTrackingNumber);
                 // Lưu thông tin thanh toán
-                $this->checkoutModel->savePaymentInfo($orderId, $paymentMethod, $this->shippingFee);
+                $this->checkoutModel->savePaymentInfo($orderId, $paymentMethod, $this->shippingFee, $discount);
 
 
                 // Xóa thông tin mã giảm giá trong session

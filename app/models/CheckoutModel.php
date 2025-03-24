@@ -185,13 +185,13 @@ class CheckoutModel
     
 
     // Lưu thông tin thanh toán
-    public function savePaymentInfo($orderId, $paymentMethod, $shippingFee)
+    public function savePaymentInfo($orderId, $paymentMethod, $shippingFee, $discount)
     {
         // Nếu thanh toán khi nhận hàng, trạng thái là "Chưa thanh toán" (ID = 1)
         // Nếu thanh toán trực tuyến, trạng thái là "Đang xử lý" (ID = 3)
         $statusId = ($paymentMethod == 'offline') ? 1 : 3;
         // Cộng phí vận chuyển vào tổng tiền sản phẩm
-        $amount = $this->getOrderTotal($orderId) + $shippingFee;
+        $amount = $this->getOrderTotal($orderId) + $shippingFee - $discount;
         $date = ($paymentMethod == 'online') ? date('Y-m-d H:i:s') : null;
         $transactionCode = ($paymentMethod == 'online') ? $this->generateTransactionCode() : null;
         
