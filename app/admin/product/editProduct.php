@@ -70,6 +70,16 @@
                                         <?php endforeach; ?>
                                     </select>
                                 </div>
+                                <div class="form-group">
+                                    <label for="badges_id" class="form-label">Badges</label>
+                                    <select id="badges_id" name="badges_id" class="form-control" required>
+                                        <?php foreach ($badges as $badge): ?>
+                                            <option value="<?php echo $badge->id; ?>">
+                                                <?php echo htmlspecialchars($badge->tenTag, ENT_QUOTES, 'UTF-8'); ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
                             </div>
                             
                             <div class="col-md-4">

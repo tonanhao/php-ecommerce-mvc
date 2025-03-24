@@ -16,7 +16,8 @@ CREATE TABLE NguoiDung (
 CREATE TABLE DanhMucSanPham (
     id INT AUTO_INCREMENT PRIMARY KEY,
     tenDanhMuc NVARCHAR(100),
-    moTa NVARCHAR(255)
+    moTa NVARCHAR(255),
+    anhDanhMuc VARCHAR(255)
 );
 
 
@@ -31,12 +32,17 @@ CREATE TABLE KhuyenMai (
     trangThai VARCHAR(50)
 );
 
-
+CREATE TABLE Badges (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    tenTag VARCHAR(100),
+    moTa NVARCHAR(255)
+);
 
 CREATE TABLE SanPham (
     id INT AUTO_INCREMENT PRIMARY KEY,
     danhMuc_id INT NOT NULL,
     khuyenMai_id INT,
+    badges_id INT,
     tenSanPham NVARCHAR(100),
     moTaSanPham TEXT,
     gia FLOAT,
@@ -44,6 +50,7 @@ CREATE TABLE SanPham (
     hinhAnh VARCHAR(255),
     hinhAnhChiTiet LONGTEXT,
     CONSTRAINT FK_SanPham_DanhMuc FOREIGN KEY (danhMuc_id) REFERENCES DanhMucSanPham(id),
+    CONSTRAINT FK_SanPham_Badges FOREIGN KEY (badges_id) REFERENCES Badges(id),
     CONSTRAINT FK_SanPham_KhuyenMai FOREIGN KEY (khuyenMai_id) REFERENCES KhuyenMai(id)
 );
 
@@ -276,7 +283,14 @@ CREATE TABLE BaoCaoThongKe (
     CONSTRAINT FK_BaoCaoThongKe_QuanTriVien FOREIGN KEY (quanTriVien_id) REFERENCES QuanTriVien(id)
 );
 
+INSERT INTO Badges (tenTag, moTa) VALUES 
+('null',N'Sản phẩm không có sự kiện'),
+('NEW',N'Sản phẩm mới'),
+('HOT',N'Sản phẩm được mua nhiều'),
+('SOLD OUT',N'Sản phẩm hết hàng'),
+('LIMITED VOLUME',N'Sản phẩm giới hạn');
 
+delete from Badges where id = 1;
 -- Thêm dữ liệu vào bảng VaiTro
 INSERT INTO VaiTro (tenVaiTro, moTa) VALUES 
 (N'Quản trị viên', N'Quản lý hệ thống'),

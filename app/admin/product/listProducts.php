@@ -46,6 +46,7 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
                                     <th>Giá</th>
                                     <th>Danh mục</th>
                                     <th>Số lượng tồn</th>
+                                    <th>Badges</th>
                                     <th>Thao tác</th>
                                 </tr>
                             </thead>
@@ -66,6 +67,9 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
                                             <?php echo htmlspecialchars($product['category_name'], ENT_QUOTES, 'UTF-8'); ?>
                                         </td>
                                         <td><?= $product['soLuongTon'] ?></td>
+                                        <td>
+                                            <span class="badge bg-info"><?php echo htmlspecialchars($product['badge_name'], ENT_QUOTES, 'UTF-8'); ?></span>
+                                        </td>
                                         <td>
                                             <a href="/DA_ADMIN_TEST/Admin/Product/showProduct/<?= $product['id'] ?>"
                                                 class="btn btn-info btn-sm">

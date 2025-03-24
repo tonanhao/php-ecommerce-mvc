@@ -43,6 +43,10 @@
                                         <th style="font-weight: 400;">Số lượng tồn:</th>
                                         <td style="font-weight: bold;"><?= $product['soLuongTon'] ?></td>
                                     </tr>
+                                    <tr>
+                                        <th style="font-weight: 400;">Badges:</th>
+                                        <td style="font-weight: bold;"><span class="badge bg-info"><?= $product['badge_name'] ?? 'Không có danh mục' ?></span></td>
+                                    </tr>
                                 </table>
                             </div>
                             

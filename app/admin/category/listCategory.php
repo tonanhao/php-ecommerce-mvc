@@ -39,6 +39,7 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
                             <thead>
                                 <tr>
                                     <th>ID</th>
+                                    <th>Hình ảnh</th>
                                     <th>Tên danh mục</th>
                                     <th>Mô tả</th>
                                     <th>Thao tác</th>
@@ -48,6 +49,15 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
                             <?php foreach ($categories as $category): ?>
                                 <tr style="text-align: center; vertical-align: middle;">
                                     <td>#<?= htmlspecialchars($category->id); ?></td>
+                                    <td>
+                                            <?php if (!empty($category->anhDanhMuc)): ?>
+                                                <img src="<?= $category->anhDanhMuc ?>" class="img-thumbnail"
+                                                    style="max-width: 50px; max-height: 50px;" alt="<?= $category->tenDanhMuc ?>">
+                                            <?php else: ?>
+                                                <img src="/DA_ADMIN_TEST/app/uploads/categories/default.png" class="img-thumbnail"
+                                                    style="max-width: 50px; max-height: 50px;" alt="Default Avatar">
+                                            <?php endif; ?>
+                                        </td>
                                     <td><?= htmlspecialchars($category->tenDanhMuc); ?></td>
                                     <td><?= htmlspecialchars($category->moTa); ?></td>
                                     <td>
