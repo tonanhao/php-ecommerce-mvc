@@ -330,6 +330,10 @@ INSERT INTO TrangThaiTK (tenTrangThai) VALUES
 (N'Đang hoạt động'),
 (N'Bị Khoá');
 
+INSERT INTO KhuyenMai (maKhuyenMai, tenKhuyenMai, giaTriGiamGia, ngayBatDau, ngayKetThuc,trangThai) VALUES 
+('PLHKM20K',N'SuperSunday',20000,'2025-03-01','2025-09-30','Con Hoat Dong'),
+('PLHKM10K',N'SuperSunday2',10000,'2025-03-01','2025-09-30','Con Hoat Dong');
+
 select * from vaitro;
 select * from quyen;
 select * from TrangThaiDonHang;
@@ -345,12 +349,14 @@ delete from SanPham where id=2;
 select * from nguoidung;
 select * from taikhoan;
 select * from chitietvaitro;
-
+select * from giohang;
 
 insert into GioHang (nguoiDung_id) values 
 (1);
 insert into ChiTietGioHang (gioHang_id,sanPham_id,soLuong,gia,tongTien) values 
-(1,3,1,350000,350000),
+(2,1,2,350000,700000);
+insert into ChiTietGioHang (gioHang_id,sanPham_id,soLuong,gia,tongTien) values 
+(2,1,2,350000,700000),
 (1,4,1,1200000,1200000),
 (1,5,1,790000,790000),
 (1,7,1,450000,450000);

@@ -198,12 +198,10 @@
                                     <img src="/DA_ADMIN_TEST/app/assets/images/down-icon.png" alt="icon-down">
                                 </a>
                                 <div class="dropdown-menu">
-                                    <a href="#" class="dropdown-item">bb3</a>
-                                    <a href="#" class="dropdown-item">labubu</a>
-                                    <a href="#" class="dropdown-item">lego</a>
-                                    <a href="#" class="dropdown-item">origami</a>
-                                    <a href="#" class="dropdown-item">mô hình</a>
-                                    <a href="#" class="dropdown-item">lol tuân</a>
+                                    <a href="#" class="dropdown-item">Labubu</a>
+                                    <a href="#" class="dropdown-item">BabyThree</a>
+                                    <a href="#" class="dropdown-item">Lego</a>
+                                    <a href="#" class="dropdown-item">Mô Hình</a>
                                 </div>
                             </div>
                             <div class="navbar-link"><a href="contact.html">Liên hệ</a></div>
@@ -250,12 +248,10 @@
                     <span class="arrow">›</span>
                 </a>
                 <div class="dropdown-menu">
-                    <a href="#" class="dropdown-item">Đồ chơi mô hình</a>
-                    <a href="#" class="dropdown-item">Gấu bông</a>
-                    <a href="#" class="dropdown-item">Phụ kiện</a>
-                    <a href="#" class="dropdown-item">Đồ trang trí</a>
-                    <a href="#" class="dropdown-item">Quà tặng</a>
-                    <a href="#" class="dropdown-item">Sản phẩm mới</a>
+                    <a href="#" class="dropdown-item">Labubu</a>
+                    <a href="#" class="dropdown-item">BabyThree</a>
+                    <a href="#" class="dropdown-item">Lego</a>
+                    <a href="#" class="dropdown-item">Mô Hình</a>
                 </div>
             </div>
             <a href="contact.html"><i class="material-icons">headset_mic</i>Liên hệ</a>
