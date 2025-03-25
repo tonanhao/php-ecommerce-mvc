@@ -309,7 +309,7 @@ INSERT INTO DanhMucSanPham (tenDanhMuc, moTa) VALUES
 (N'Labubu', N'Các sản phẩm đồ chơi labubu'),
 (N'Lego', N'Các sản phẩm đồ chơi lego'),
 (N'BabyThree', N'Các sản phẩm đồ chơi babythree'),
-(N'Mô Hình', N'Các sản phẩm mô hình');
+(N'Mô Hình Anime', N'Các sản phẩm mô hình anime');
 
 -- Thêm dữ liệu vào bảng TrangThaiDonHang
 INSERT INTO TrangThaiDonHang (tenTrangThai) VALUES 

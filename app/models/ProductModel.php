@@ -341,5 +341,7 @@ class ProductModel
             return [];
         }
     }
+
+    
 }
 ?>

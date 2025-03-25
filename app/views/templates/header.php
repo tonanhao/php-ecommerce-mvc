@@ -28,9 +28,11 @@
         .product-info>h4 {
             display: none;
         }
-        .tet{
+
+        .tet {
             display: none;
         }
+
         :root {
             --primary-color: #4CAF50;
             --secondary-color: #45a049;
@@ -173,7 +175,6 @@
         <button class="close-btn" onclick="this.parentElement.style.display='none'">&times;</button>
     </div>
     <!-- Header -->
-    <!-- Header -->
     <?php
     // Include và lấy danh sách danh mục
     require_once('app/config/PlayHouseDBTest.php');
@@ -196,6 +197,10 @@
                     <a href="index.html"><img src="/DA_ADMIN_TEST/app/assets/images/Logo_PlayHouse.gif"
                             alt="PlayHouse Logo"></a>
                 </div>
+                <?php
+                // Giả sử file slugify.php đã được include trước đó
+                require_once 'app/helper/slugify.php';
+                ?>
                 <nav class="navbar">
                     <div class="navbar-content">
                         <div class="nav-links">
@@ -213,7 +218,8 @@
                                 </a>
                                 <div class="dropdown-menu">
                                     <?php foreach ($categories as $category): ?>
-                                        <a href="/DA_ADMIN_TEST/san-pham?category=<?php echo $category->id; ?>"
+                                        <a href="/DA_ADMIN_TEST/san-pham/<?php echo slugify($category->tenDanhMuc); ?>"
+                                            data-category="<?php echo slugify($category->tenDanhMuc); ?>"
                                             class="dropdown-item">
                                             <?php echo htmlspecialchars($category->tenDanhMuc); ?>
                                         </a>

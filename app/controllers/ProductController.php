@@ -25,12 +25,13 @@ class ProductController
         // Lấy danh sách sản phẩm
         $products = $this->productModel->getProducts();
         $badges = $this->productModel->getAllBadges();
+        
         // Render view, truyền biến $products
         include 'app/views/colections.php';
     }
     // Phương thức lọc sản phẩm theo danh mục
     public function filterByCategory() {
-        // Lấy tham số lọc từ URL, mặc định là 'all'
+        // Lấy tham số lọc từ URL, mặc định là 'all'    
         $category = isset($_GET['category']) ? $_GET['category'] : 'all';
 
         // Lấy danh sách sản phẩm theo danh mục
@@ -43,5 +44,6 @@ class ProductController
         // Ví dụ, file view ở "app/views/products/index.php" chứa mã HTML và JS của bạn
         include 'app/views/colections.php';
     }
+    
 
 }
