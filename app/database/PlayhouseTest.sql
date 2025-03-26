@@ -1,7 +1,7 @@
+
+drop database playhousetest;
 create database PlayHouseTest;
 use PlayHouseTest;
-drop database playhousetest;
-
 CREATE TABLE NguoiDung (
     id INT AUTO_INCREMENT PRIMARY KEY,
     hoTen NVARCHAR(100),
@@ -81,12 +81,16 @@ CREATE TABLE ChiTietGioHang (
 CREATE TABLE YeuThich (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nguoiDung_id INT NOT NULL,
-    sanPham_id INT NOT NULL,
-    CONSTRAINT FK_YeuThich_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id),
-    CONSTRAINT FK_YeuThich_SanPham FOREIGN KEY (sanPham_id) REFERENCES SanPham(id)
+    CONSTRAINT FK_YeuThich_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id)
 );
 
-
+CREATE TABLE ChiTietYeuThich(
+	yeuThich_id INT NOT NULL,
+    sanPham_id INT NOT NULL,
+    PRIMARY KEY (yeuThich_id, sanPham_id),
+	CONSTRAINT FK_ChiTietYeuThich_YeuThich FOREIGN KEY (yeuThich_id) REFERENCES YeuThich(id),
+    CONSTRAINT FK_ChiTietYeuThich_SanPham FOREIGN KEY (sanPham_id) REFERENCES SanPham(id)
+);
 
 CREATE TABLE DonHang (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -356,7 +360,7 @@ insert into GioHang (nguoiDung_id) values
 insert into ChiTietGioHang (gioHang_id,sanPham_id,soLuong,gia,tongTien) values 
 (1,1,2,350000,700000);
 insert into ChiTietGioHang (gioHang_id,sanPham_id,soLuong,gia,tongTien) values 
-(2,1,2,350000,700000),
+(1,1,2,350000,700000),
 (1,4,1,1200000,1200000),
 (1,5,1,790000,790000),
 (1,7,1,450000,450000);
