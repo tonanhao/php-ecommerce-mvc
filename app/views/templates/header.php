@@ -29,6 +29,120 @@
             display: none;
         }
 
+        .contain-colections {
+            display: grid;
+            grid-template-columns: 20% 80%;
+            margin-bottom: 40px;
+            gap: 20px;
+        }
+
+        .col {
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            text-wrap: nowrap;
+        }
+
+        /* CSS3 cho sidebar */
+        aside {
+            border-radius: 8px;
+            padding: 10px;
+            width: 200px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        aside p {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .category-row {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+
+        .col:hover {
+            transform: translateX(5px);
+        }
+
+        /* Custom radio buttons */
+        .col input[type="checkbox"] {
+            display: none !important;
+        }
+
+        .col label {
+            position: relative;
+            padding-left: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            color: #555;
+            transition: color 0.3s ease;
+        }
+
+        .col label::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            border: 2px solid #ddd;
+            border-radius: 20%;
+            transition: all 0.3s ease;
+        }
+
+        .col input[type="checkbox"]:checked+label {
+            color: #20B2AA;
+            font-weight: 600;
+        }
+
+        .col input[type="checkbox"]:checked+label::before {
+            border-color: #20B2AA;
+            background-color: #fff;
+        }
+
+        .col input[type="checkbox"]:checked+label::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 10px;
+            height: 10px;
+            border-radius: 20%;
+            background-color: #20B2AA;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            aside {
+                width: 100%;
+            }
+
+            .category-row {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .col {
+                width: calc(50% - 5px);
+            }
+
+            .pagination button {
+                width: 35px;
+                height: 35px;
+                font-size: 12px;
+            }
+        }
+
         .tet {
             display: none;
         }
@@ -249,6 +363,27 @@
                 </nav>
             </div>
         </div>
+        <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Khi click vào product-link, hệ thống chuyển hướng đến trang sản phẩm với category=all.
+            const productLink = document.querySelector('.product-link');
+            if (productLink) {
+                productLink.addEventListener('click', function (e) {
+                    // e.preventDefault(); // Nếu bạn muốn dựa vào href thì không cần preventDefault
+                    window.location.href = productLink.getAttribute('href');
+                });
+            }
+            // Xử lý sự kiện cho các dropdown-item nếu muốn thay đổi hành vi (nếu không, href sẽ tự chuyển hướng)
+            const dropdownItems = document.querySelectorAll('.dropdown-menu a.dropdown-item');
+            dropdownItems.forEach(item => {
+                item.addEventListener('click', function (e) {
+                    // e.preventDefault(); // Nếu dùng preventDefault thì chuyển hướng qua JS:
+                    window.location.href = this.getAttribute('href');
+                });
+            });
+        });
+    </script>
+
     </header>
     <!-- Overlay for mobile menu -->
     <div class="mobileOverlay" id="mobileOverlay"></div>

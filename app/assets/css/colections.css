@@ -63,12 +63,7 @@
     grid-template-columns: 5% 90%;
     gap: 5px;
   } */
-.contain-colections {
-        display: grid;
-        grid-template-columns: 15% 85%;
-        margin-bottom: 40px;
-        gap: 20px;
-    }
+
   .contain-colections .products-grid {
     display: grid;
     gap: 1rem; /* Giảm khoảng cách trên mobile */
@@ -327,7 +322,7 @@
     margin-top: 8px; /* Giảm margin trên mobile */
     border-radius: 8px;
     opacity: 0;
-    animation: fadeInOut 3s forwards;
+    animation: fadeInOut 3s forwards; 
   }
   
   @media (min-width: 768px) { /* iPad và lớn hơn */
@@ -367,18 +362,14 @@ aside p {
     flex-direction: column;
     gap: 12px;
 }
-.col {
-    display: flex;
-    align-items: center;
-    transition: all 0.3s ease;
-}
+
 
 .col:hover {
     transform: translateX(5px);
 }
 
 /* Custom radio buttons */
-.col input[type="radio"] {
+.col input[type="checkbox"] {
     display: none !important;
 }
 
@@ -404,17 +395,17 @@ aside p {
     transition: all 0.3s ease;
 }
 
-.col input[type="radio"]:checked + label {
+.col input[type="checkbox"]:checked + label {
     color: #20B2AA;
     font-weight: 600;
 }
 
-.col input[type="radio"]:checked + label::before {
+.col input[type="checkbox"]:checked + label::before {
     border-color: #20B2AA;
     background-color: #fff;
 }
 
-.col input[type="radio"]:checked + label::after {
+.col input[type="checkbox"]:checked + label::after {
     content: '';
     position: absolute;
     left: 5px;
