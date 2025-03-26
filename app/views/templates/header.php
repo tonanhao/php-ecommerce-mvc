@@ -308,7 +308,7 @@
                     <div class="bar"></div>
                 </div>
                 <div class="logo">
-                    <a href="index.html"><img src="/DA_ADMIN_TEST/app/assets/images/Logo_PlayHouse.gif"
+                    <a href="/DA_ADMIN_TEST/trang-chu"><img src="/DA_ADMIN_TEST/app/assets/images/Logo_PlayHouse.gif"
                             alt="PlayHouse Logo"></a>
                 </div>
                 <?php
@@ -318,10 +318,10 @@
                 <nav class="navbar">
                     <div class="navbar-content">
                         <div class="nav-links">
-                            <div class="navbar-link"><a href="index.html">Trang chủ</a></div>
+                            <div class="navbar-link"><a href="/DA_ADMIN_TEST/trang-chu">Trang chủ</a></div>
                             <div class="navbar-link"><a href="/DA_ADMIN_TEST/gioi-thieu">Giới thiệu</a></div>
                             <div class="nav-item">
-                                <a href="/DA_ADMIN_TEST/san-pham" class="product-link">
+                                <a href="/DA_ADMIN_TEST/san-pham?category=all" class="product-link">
                                     <svg class="lightning-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                         stroke-linejoin="round">
@@ -332,7 +332,7 @@
                                 </a>
                                 <div class="dropdown-menu">
                                     <?php foreach ($categories as $category): ?>
-                                        <a href="/DA_ADMIN_TEST/san-pham/<?php echo slugify($category->tenDanhMuc); ?>"
+                                        <a href="/DA_ADMIN_TEST/san-pham?category=<?php echo slugify($category->tenDanhMuc); ?>"
                                             data-category="<?php echo slugify($category->tenDanhMuc); ?>"
                                             class="dropdown-item">
                                             <?php echo htmlspecialchars($category->tenDanhMuc); ?>
@@ -364,24 +364,24 @@
             </div>
         </div>
         <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            // Khi click vào product-link, hệ thống chuyển hướng đến trang sản phẩm với category=all.
-            const productLink = document.querySelector('.product-link');
-            if (productLink) {
-                productLink.addEventListener('click', function (e) {
-                    // e.preventDefault(); // Nếu bạn muốn dựa vào href thì không cần preventDefault
-                    window.location.href = productLink.getAttribute('href');
-                });
-            }
-            // Xử lý sự kiện cho các dropdown-item nếu muốn thay đổi hành vi (nếu không, href sẽ tự chuyển hướng)
-            const dropdownItems = document.querySelectorAll('.dropdown-menu a.dropdown-item');
-            dropdownItems.forEach(item => {
-                item.addEventListener('click', function (e) {
-                    // e.preventDefault(); // Nếu dùng preventDefault thì chuyển hướng qua JS:
-                    window.location.href = this.getAttribute('href');
-                });
-            });
+document.addEventListener('DOMContentLoaded', function () {
+    // Xử lý click cho product-link (nếu cần xử lý bổ sung)
+    const productLink = document.querySelector('.product-link');
+    if (productLink) {
+        productLink.addEventListener('click', function (e) {
+            // Không cần preventDefault nếu muốn dựa vào href tự chuyển hướng
+            window.location.href = productLink.getAttribute('href');
         });
+    }
+    // Xử lý cho dropdown-item (nếu muốn chuyển hướng qua JS)
+    const dropdownItems = document.querySelectorAll('.dropdown-menu a.dropdown-item');
+    dropdownItems.forEach(item => {
+        item.addEventListener('click', function (e) {
+            window.location.href = this.getAttribute('href');
+        });
+    });
+});
+
     </script>
 
     </header>
@@ -397,8 +397,8 @@
             </div>
         </div>
         <div class="nav-links">
-            <a href="index.html"><i class="material-icons">home</i> Trang chủ</a>
-            <a href="introduce.html"><i class="material-icons">info</i>Giới thiệu</a>
+            <a href="/DA_ADMIN_TEST/trang-chu"><i class="material-icons">home</i> Trang chủ</a>
+            <a href="/DA_ADMIN_TEST/gioi-thieu"><i class="material-icons">info</i>Giới thiệu</a>
             <div class="nav-item">
                 <a href="/DA_ADMIN_TEST/san-pham" class="product-link" id="mobileProductLink">
                     <i class="material-icons">shopping_bag</i>Sản phẩm
@@ -422,7 +422,7 @@
         <div class="search-overlay-content container">
             <!-- Logo bên trái (nếu bạn muốn lặp lại logo) -->
             <div class="logo">
-                <a href="index.html"><img src="/DA_ADMIN_TEST/app/assets/images/Logo_PlayHouse.gif"
+                <a href="/DA_ADMIN_TEST/trang-chu"><img src="/DA_ADMIN_TEST/app/assets/images/Logo_PlayHouse.gif"
                         alt="PlayHouse Logo"></a>
             </div>
 

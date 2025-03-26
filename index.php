@@ -21,7 +21,6 @@ if (isset($url[0]) && strtolower($url[0]) === 'gioi-thieu') {
 if (isset($url[0]) && strtolower($url[0]) === 'gio-hang' 
     && isset($url[1]) && strtolower($url[1]) === 'thanh-toan') {
     $controllerName = 'CheckoutController';
-    // Nếu có phần thứ ba, lấy nó làm action, nếu không mặc định index()
     $action = isset($url[2]) && $url[2] != '' ? $url[2] : 'index';
     $controllerPath = 'app/controllers/CheckoutController.php';
 }
@@ -33,11 +32,20 @@ else if (isset($url[0]) && strtolower($url[0]) === 'admin') {
         : 'ProductController';
     $action = isset($url[1]) && $url[1] != '' ? $url[1] : 'index';
     $controllerPath = 'app/controllers/admin/' . $controllerName . '.php';
-} else if (isset($url[0]) && strtolower($url[0]) === 'san-pham') {
+} 
+else if (isset($url[0]) && strtolower($url[0]) === 'san-pham') {
     $controllerName = 'ProductController';
     $action = 'index';
     $controllerPath = 'app/controllers/ProductController.php';
-} else {
+}
+// Thêm điều kiện cho trang chủ với đường dẫn: /trang-chu
+else if (isset($url[0]) && strtolower($url[0]) === 'trang-chu') {
+    $controllerName = 'HomeController';
+    $action = 'index';
+    $controllerPath = 'app/controllers/HomeController.php';
+} 
+// Mặc định
+else {
     $controllerName = isset($url[0]) && $url[0] != '' 
         ? ucfirst($url[0]) . 'Controller'
         : 'HomeController';

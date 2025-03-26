@@ -421,24 +421,30 @@
 
         // Khi trang sản phẩm load, đọc query parameter 'category'
         // Nếu không có tham số nào, mặc định là 'all'
-        const urlParams = new URLSearchParams(window.location.search);
-        const selectedCategory = urlParams.get('category') || 'all';
+// Khi trang sản phẩm load, đọc query parameter 'category'
+// Nếu không có tham số nào, mặc định là 'all'
+const urlParams = new URLSearchParams(window.location.search);
+const selectedCategory = urlParams.get('category') || 'all';
 
-        if (selectedCategory === 'all') {
-            document.querySelector('.page-title-collection').textContent = 'Tất cả sản phẩm';
-            const breadcrumbItems = document.querySelectorAll('.breadcrumb ul li');
-            breadcrumbItems[breadcrumbItems.length - 1].textContent = 'Tất cả sản phẩm';
-            filteredProducts = [...allProducts];  // Load toàn bộ sản phẩm
-            currentPage = 1;
-            applyCurrentSort();
-            updateDisplay();
-        } else {
-            const categoryName = categoryMapping[selectedCategory] || 'Tất cả sản phẩm';
-            document.querySelector('.page-title-collection').textContent = categoryName;
-            const breadcrumbItems = document.querySelectorAll('.breadcrumb ul li');
-            breadcrumbItems[breadcrumbItems.length - 1].textContent = categoryName;
-            filterProductsByCategory(selectedCategory);
-        }
+if (selectedCategory === 'all') {
+    // Cập nhật tiêu đề trang và breadcrumb
+    document.querySelector('.page-title-collection').textContent = 'Tất cả sản phẩm';
+    const breadcrumbItems = document.querySelectorAll('.breadcrumb ul li');
+    breadcrumbItems[breadcrumbItems.length - 1].textContent = 'Tất cả sản phẩm';
+    // Load toàn bộ sản phẩm
+    filteredProducts = [...allProducts];
+    currentPage = 1;
+    applyCurrentSort();
+    updateDisplay();
+} else {
+    // Nếu có danh mục cụ thể, hiển thị theo danh mục đó
+    const categoryName = categoryMapping[selectedCategory] || 'Tất cả sản phẩm';
+    document.querySelector('.page-title-collection').textContent = categoryName;
+    const breadcrumbItems = document.querySelectorAll('.breadcrumb ul li');
+    breadcrumbItems[breadcrumbItems.length - 1].textContent = categoryName;
+    filterProductsByCategory(selectedCategory);
+}
+
 
 
         // Lấy dữ liệu sản phẩm từ PHP (nếu có)

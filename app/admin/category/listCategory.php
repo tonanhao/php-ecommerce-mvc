@@ -57,7 +57,7 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
                                                 <img src="/DA_ADMIN_TEST/app/uploads/categories/default.png" class="img-thumbnail"
                                                     style="max-width: 50px; max-height: 50px;" alt="Default Avatar">
                                             <?php endif; ?>
-                                        </td>
+                                    </td>
                                     <td><?= htmlspecialchars($category->tenDanhMuc); ?></td>
                                     <td><?= htmlspecialchars($category->moTa); ?></td>
                                     <td>
