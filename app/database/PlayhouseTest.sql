@@ -317,11 +317,11 @@ INSERT INTO Quyen (tenQuyen, moTa) VALUES
 (N'Báo cáo thống kê', N'Có quyền xem báo cáo thống kê');
 
 -- Thêm dữ liệu vào bảng DanhMucSanPham
-INSERT INTO DanhMucSanPham (tenDanhMuc, moTa) VALUES 
-(N'Labubu', N'Các sản phẩm đồ chơi labubu'),
-(N'Lego', N'Các sản phẩm đồ chơi lego'),
-(N'BabyThree', N'Các sản phẩm đồ chơi babythree'),
-(N'Mô Hình Anime', N'Các sản phẩm mô hình anime');
+INSERT INTO DanhMucSanPham (tenDanhMuc, moTa, anhDanhMuc) VALUES 
+(N'Labubu', N'Các sản phẩm đồ chơi labubu','/DA_ADMIN_TEST/app/uploads/categories/danhmuc-labubu.jpg'),
+(N'Lego', N'Các sản phẩm đồ chơi lego','/DA_ADMIN_TEST/app/uploads/categories/danhmuc-leggo.jpg'),
+(N'BabyThree', N'Các sản phẩm đồ chơi babythree','/DA_ADMIN_TEST/app/uploads/categories/danhmuc-gaubong.jpg'),
+(N'Mô Hình Anime', N'Các sản phẩm mô hình anime','/DA_ADMIN_TEST/app/uploads/categories/danhmuc-mohinh.jpg');
 
 -- Thêm dữ liệu vào bảng TrangThaiDonHang
 INSERT INTO TrangThaiDonHang (tenTrangThai) VALUES 

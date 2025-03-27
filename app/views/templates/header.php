@@ -430,11 +430,12 @@
             </div>
 
             <!-- Ô nhập search ở giữa -->
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="" />
-                <button><img src="/DA_ADMIN_TEST/app/assets/images/search-white.png" alt="Search"></button>
-            </div>
-
+            <form class="search-box" action="/DA_ADMIN_TEST/product/search" method="GET">
+                <div class="search-box">
+                    <input type="text" id="searchInput" name="q" placeholder="" />
+                    <button><img src="/DA_ADMIN_TEST/app/assets/images/search-white.png" alt="Search"></button>
+                </div>
+            </form>
             <!-- Icon bên phải (nếu cần) -->
             <div class="icons">
                 <button class="icon-btn btn-search" id="toggleSearch" title="Tìm kiếm">
