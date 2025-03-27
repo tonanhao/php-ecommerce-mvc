@@ -3,8 +3,8 @@
 <div class="breadcrumb">
     <div class="container">
         <ul>
-            <li><a href="index.php">Trang chủ</a></li>
-            <li><a href="/danh-muc">Danh mục</a></li>
+            <li><a href="/DA_ADMIN_TEST/trang-chu">Trang chủ</a></li>
+            <li><a href="/DA_ADMIN_TEST/san-pham?category=all">Danh mục</a></li>
             <li>
                 <?= isset($category) && $category ? htmlspecialchars($category->tenDanhMuc) : 'Tất cả sản phẩm' ?>
             </li>

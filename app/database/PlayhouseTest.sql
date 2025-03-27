@@ -114,15 +114,23 @@ CREATE TABLE ChiTietDonHang (
     CONSTRAINT FK_ChiTietDonHang_SanPham FOREIGN KEY (sanPham_id) REFERENCES SanPham(id)
 );
 
+CREATE TABLE TrangThaiYC (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    tenTrangThai NVARCHAR(50)
+);
 
 CREATE TABLE YeuCauHoTro (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nguoiDung_id INT NOT NULL,
+    hoTen NVARCHAR(100),
+    email VARCHAR(200),
+    soDienThoai VARCHAR(11),
     tieuDe NVARCHAR(255),
     noiDung TEXT,
     ngayTao DATETIME,
-    trangThai VARCHAR(50),
-    CONSTRAINT FK_YeuCauHoTro_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id)
+    trangThai_id INT NOT NULL,
+    CONSTRAINT FK_YeuCauHoTro_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id),
+    CONSTRAINT FK_YeuCauHoTro_TrangThai FOREIGN KEY (trangThai_id) REFERENCES TrangThaiYC(id)
 );
 
 
@@ -334,6 +342,10 @@ INSERT INTO TrangThaiTK (tenTrangThai) VALUES
 (N'Đang hoạt động'),
 (N'Bị Khoá');
 
+INSERT INTO TrangThaiYC (tenTrangThai) VALUES 
+(N'Chưa xử lý'),
+(N'Đã xử lý');
+
 INSERT INTO KhuyenMai (maKhuyenMai, tenKhuyenMai, giaTriGiamGia, ngayBatDau, ngayKetThuc,trangThai) VALUES 
 ('PLHKM20K',N'SuperSunday',20,'2025-03-01','2025-09-30',N'Hoạt động'),
 ('PLHKM10K',N'SuperSunday2',10,'2025-03-01','2025-09-30',N'Hoạt động');
@@ -369,3 +381,4 @@ select * from ChiTietGioHang;
 select * from ThongTinVanChuyen;
 select * from ThongTinThanhToan;
 select * from DonHang;
+select * from YeuCauHoTro;

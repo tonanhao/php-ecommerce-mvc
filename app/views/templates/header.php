@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PlayHouse - Website</title>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Ví dụ: Bao gồm SweetAlert2 CSS & JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script> -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
@@ -340,7 +343,7 @@
                                     <?php endforeach; ?>
                                 </div>
                             </div>
-                            <div class="navbar-link"><a href="contact.html">Liên hệ</a></div>
+                            <div class="navbar-link"><a href="/DA_ADMIN_TEST/Contact">Liên hệ</a></div>
                             <div class="navbar-link"><a href="check-order.html">Kiểm tra đơn hàng</a></div>
                         </div>
                     </div>
@@ -364,25 +367,25 @@
             </div>
         </div>
         <script>
-document.addEventListener('DOMContentLoaded', function () {
-    // Xử lý click cho product-link (nếu cần xử lý bổ sung)
-    const productLink = document.querySelector('.product-link');
-    if (productLink) {
-        productLink.addEventListener('click', function (e) {
-            // Không cần preventDefault nếu muốn dựa vào href tự chuyển hướng
-            window.location.href = productLink.getAttribute('href');
-        });
-    }
-    // Xử lý cho dropdown-item (nếu muốn chuyển hướng qua JS)
-    const dropdownItems = document.querySelectorAll('.dropdown-menu a.dropdown-item');
-    dropdownItems.forEach(item => {
-        item.addEventListener('click', function (e) {
-            window.location.href = this.getAttribute('href');
-        });
-    });
-});
+            document.addEventListener('DOMContentLoaded', function () {
+                // Xử lý click cho product-link (nếu cần xử lý bổ sung)
+                const productLink = document.querySelector('.product-link');
+                if (productLink) {
+                    productLink.addEventListener('click', function (e) {
+                        // Không cần preventDefault nếu muốn dựa vào href tự chuyển hướng
+                        window.location.href = productLink.getAttribute('href');
+                    });
+                }
+                // Xử lý cho dropdown-item (nếu muốn chuyển hướng qua JS)
+                const dropdownItems = document.querySelectorAll('.dropdown-menu a.dropdown-item');
+                dropdownItems.forEach(item => {
+                    item.addEventListener('click', function (e) {
+                        window.location.href = this.getAttribute('href');
+                    });
+                });
+            });
 
-    </script>
+        </script>
 
     </header>
     <!-- Overlay for mobile menu -->
@@ -412,7 +415,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <?php endforeach; ?>
                 </div>
             </div>
-            <a href="contact.html"><i class="material-icons">headset_mic</i>Liên hệ</a>
+            <a href="/DA_ADMIN_TEST/Contact"><i class="material-icons">headset_mic</i>Liên hệ</a>
             <a href="check-order.html"><i class="material-icons">local_shipping</i>Kiểm tra đơn hàng</a>
         </div>
     </div>

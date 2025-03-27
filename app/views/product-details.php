@@ -4,7 +4,7 @@ include 'app/views/templates/header.php';
     <div class="breadcrumb">
         <div class="container">
             <ul>
-                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="/DA_ADMIN_TEST/trang-chu">Trang chủ</a></li>
                 <li><a href="/danh-muc">Labubu</a></li>
                 <li>Labubu Mokoko Fairy Tail - Mokoko V5 - Size 18cm</li>
             </ul>
