@@ -24,7 +24,13 @@ if (isset($url[0]) && strtolower($url[0]) === 'gio-hang'
     $action = isset($url[2]) && $url[2] != '' ? $url[2] : 'index';
     $controllerPath = 'app/controllers/CheckoutController.php';
 }
-// 3. Các xử lý khác ...
+// 3. URL cho trang giỏ hàng: /gio-hang
+else if (isset($url[0]) && strtolower($url[0]) === 'gio-hang') {
+    $controllerName = 'CartController';
+    $action = 'index';
+    $controllerPath = 'app/controllers/CartController.php';
+}
+// 4. Các xử lý khác ...
 else if (isset($url[0]) && strtolower($url[0]) === 'admin') {
     array_shift($url);
     $controllerName = isset($url[0]) && $url[0] != '' 

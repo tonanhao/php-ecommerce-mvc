@@ -116,31 +116,45 @@
             }, 3000);
         }
 
-        // Hàm thêm sản phẩm vào giỏ hàng
+        // Hàm thêm sản phẩm vào giỏ hàng (sử dụng form POST truyền thống)
         function handleAddToCart(productId) {
-            fetch('/api/cart/add', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ productId, quantity: 1 })
-            })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        const product = allProducts.find(p => p.id == productId);
-                        showToast("Thêm vào giỏ hàng thành công", `${product.tenSanPham} đã được thêm vào giỏ hàng.`);
-                        const cartBadge = document.querySelector('.cart-badge');
-                        if (cartBadge) {
-                            cartBadge.textContent = data.cartCount;
-                            cartBadge.style.display = 'block';
-                        }
-                    } else {
-                        showToast("Lỗi", data.message || "Không thể thêm sản phẩm vào giỏ hàng.");
-                    }
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    showToast("Lỗi", "Đã xảy ra lỗi khi thêm vào giỏ hàng.");
-                });
+            // Lấy giá sản phẩm từ mảng allProducts (hàm getProductPrice định nghĩa ở dưới)
+            const price = getProductPrice(productId);
+            // Tạo form ẩn
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/DA_ADMIN_TEST/cart/add';
+
+            // Tạo input ẩn cho productId
+            const inputProductId = document.createElement('input');
+            inputProductId.type = 'hidden';
+            inputProductId.name = 'productId';
+            inputProductId.value = productId;
+            form.appendChild(inputProductId);
+
+            // Tạo input ẩn cho số lượng (mặc định 1)
+            const inputQuantity = document.createElement('input');
+            inputQuantity.type = 'hidden';
+            inputQuantity.name = 'quantity';
+            inputQuantity.value = 1;
+            form.appendChild(inputQuantity);
+
+            // Tạo input ẩn cho giá
+            const inputPrice = document.createElement('input');
+            inputPrice.type = 'hidden';
+            inputPrice.name = 'price';
+            inputPrice.value = price;
+            form.appendChild(inputPrice);
+
+            // Thêm form vào body và submit
+            document.body.appendChild(form);
+            form.submit();
+        }
+
+        // Hàm lấy giá sản phẩm theo productId từ mảng allProducts
+        function getProductPrice(productId) {
+            const product = allProducts.find(p => p.id == productId);
+            return product ? product.gia : 0;
         }
 
         // Hàm thêm/xóa sản phẩm vào danh sách yêu thích
@@ -150,25 +164,25 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ productId })
             })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        const product = allProducts.find(p => p.id == productId);
-                        if (data.added) {
-                            btnWishlist.classList.add('wishlist-active');
-                            showToast("Đã thêm vào danh sách yêu thích", `${product.tenSanPham} đã được thêm vào danh sách yêu thích.`);
-                        } else {
-                            btnWishlist.classList.remove('wishlist-active');
-                            showToast("Đã xóa khỏi danh sách yêu thích", `${product.tenSanPham} đã được xóa khỏi danh sách yêu thích.`);
-                        }
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const product = allProducts.find(p => p.id == productId);
+                    if (data.added) {
+                        btnWishlist.classList.add('wishlist-active');
+                        showToast("Đã thêm vào danh sách yêu thích", `${product.tenSanPham} đã được thêm vào danh sách yêu thích.`);
                     } else {
-                        showToast("Lỗi", data.message || "Không thể cập nhật danh sách yêu thích.");
+                        btnWishlist.classList.remove('wishlist-active');
+                        showToast("Đã xóa khỏi danh sách yêu thích", `${product.tenSanPham} đã được xóa khỏi danh sách yêu thích.`);
                     }
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    showToast("Lỗi", "Đã xảy ra lỗi khi cập nhật danh sách yêu thích.");
-                });
+                } else {
+                    showToast("Lỗi", data.message || "Không thể cập nhật danh sách yêu thích.");
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showToast("Lỗi", "Đã xảy ra lỗi khi cập nhật danh sách yêu thích.");
+            });
         }
 
         // Hàm tạo thẻ sản phẩm
@@ -420,32 +434,24 @@
         }
 
         // Khi trang sản phẩm load, đọc query parameter 'category'
-        // Nếu không có tham số nào, mặc định là 'all'
-// Khi trang sản phẩm load, đọc query parameter 'category'
-// Nếu không có tham số nào, mặc định là 'all'
-const urlParams = new URLSearchParams(window.location.search);
-const selectedCategory = urlParams.get('category') || 'all';
+        const urlParams = new URLSearchParams(window.location.search);
+        const selectedCategory = urlParams.get('category') || 'all';
 
-if (selectedCategory === 'all') {
-    // Cập nhật tiêu đề trang và breadcrumb
-    document.querySelector('.page-title-collection').textContent = 'Tất cả sản phẩm';
-    const breadcrumbItems = document.querySelectorAll('.breadcrumb ul li');
-    breadcrumbItems[breadcrumbItems.length - 1].textContent = 'Tất cả sản phẩm';
-    // Load toàn bộ sản phẩm
-    filteredProducts = [...allProducts];
-    currentPage = 1;
-    applyCurrentSort();
-    updateDisplay();
-} else {
-    // Nếu có danh mục cụ thể, hiển thị theo danh mục đó
-    const categoryName = categoryMapping[selectedCategory] || 'Tất cả sản phẩm';
-    document.querySelector('.page-title-collection').textContent = categoryName;
-    const breadcrumbItems = document.querySelectorAll('.breadcrumb ul li');
-    breadcrumbItems[breadcrumbItems.length - 1].textContent = categoryName;
-    filterProductsByCategory(selectedCategory);
-}
-
-
+        if (selectedCategory === 'all') {
+            document.querySelector('.page-title-collection').textContent = 'Tất cả sản phẩm';
+            const breadcrumbItems = document.querySelectorAll('.breadcrumb ul li');
+            breadcrumbItems[breadcrumbItems.length - 1].textContent = 'Tất cả sản phẩm';
+            filteredProducts = [...allProducts];
+            currentPage = 1;
+            applyCurrentSort();
+            updateDisplay();
+        } else {
+            const categoryName = categoryMapping[selectedCategory] || 'Tất cả sản phẩm';
+            document.querySelector('.page-title-collection').textContent = categoryName;
+            const breadcrumbItems = document.querySelectorAll('.breadcrumb ul li');
+            breadcrumbItems[breadcrumbItems.length - 1].textContent = categoryName;
+            filterProductsByCategory(selectedCategory);
+        }
 
         // Lấy dữ liệu sản phẩm từ PHP (nếu có)
         <?php if (isset($products) && !empty($products)): ?>

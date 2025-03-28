@@ -359,9 +359,20 @@
                         <a href="wishlist.html"><img src="/DA_ADMIN_TEST/app/assets/images/heart.png" alt="Heart"></a>
                         <span class="badge">1</span>
                     </button>
+                    <?php
+                    // Giả sử bạn đã khởi tạo kết nối cơ sở dữ liệu $db và bắt đầu session
+                    require_once 'app/models/CartModel.php';
+
+                    $userId = isset($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : 1;
+                    $cartModel = new CartModel($db);
+                    $cartCount = $cartModel->countCartItems($userId);
+                    ?>
                     <button class="icon-btn" title="Giỏ hàng">
-                        <a href="cart.html"><img src="/DA_ADMIN_TEST/app/assets/images/shopcart.png" alt="Cart"></a>
-                        <span class="badge">0</span>
+                        <a href="/DA_ADMIN_TEST/gio-hang"><img src="/DA_ADMIN_TEST/app/assets/images/shopcart.png"
+                                alt="Cart"></a>
+                        <span class="badge">
+                            <?= $cartCount ?>
+                        </span>
                     </button>
                 </nav>
             </div>
@@ -450,7 +461,7 @@
                 </button>
                 <button class="icon-btn" title="Giỏ hàng">
                     <a href="cart.html"><img src="/DA_ADMIN_TEST/app/assets/images/shopcart.png" alt="Cart"></a>
-                    <span class="badge">0</span>
+                    <span class="badge"><?= $cartCount ?></span>
                 </button>
             </div>
         </div>
