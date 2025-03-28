@@ -162,32 +162,26 @@ include 'app/views/templates/header.php';
             return product ? product.gia : 0;
         }
 
-        // Hàm thêm/xóa sản phẩm vào danh sách yêu thích
+        // Hàm thêm/xóa sản phẩm vào danh sách yêu thích sử dụng form truyền thống
         function handleAddToWishlist(productId, btnWishlist) {
-            fetch('/api/wishlist/toggle', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ productId })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    const product = allProducts.find(p => p.id == productId);
-                    if (data.added) {
-                        btnWishlist.classList.add('wishlist-active');
-                        showToast("Đã thêm vào danh sách yêu thích", `${product.tenSanPham} đã được thêm vào danh sách yêu thích.`);
-                    } else {
-                        btnWishlist.classList.remove('wishlist-active');
-                        showToast("Đã xóa khỏi danh sách yêu thích", `${product.tenSanPham} đã được xóa khỏi danh sách yêu thích.`);
-                    }
-                } else {
-                    showToast("Lỗi", data.message || "Không thể cập nhật danh sách yêu thích.");
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                showToast("Lỗi", "Đã xảy ra lỗi khi cập nhật danh sách yêu thích.");
-            });
+            // Nếu button có class "wishlist-active" tức là sản phẩm đã có trong wishlist -> submit form xóa,
+            // ngược lại submit form thêm.
+            const action = btnWishlist.classList.contains('wishlist-active')
+                ? '/DA_ADMIN_TEST/wishlist/remove'
+                : '/DA_ADMIN_TEST/wishlist/add';
+
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = action;
+
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'sanPham_id';
+            input.value = productId;
+            form.appendChild(input);
+
+            document.body.appendChild(form);
+            form.submit();
         }
 
         // Hàm tạo thẻ sản phẩm
@@ -231,11 +225,13 @@ include 'app/views/templates/header.php';
 
             const btnWishlist = document.createElement('button');
             btnWishlist.setAttribute('aria-label', 'Yêu thích');
+            btnWishlist.className = product.wishlist ? 'wishlist-active' : '';
             btnWishlist.innerHTML = `
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20.84 4.61c-1.54-1.42-3.95-1.61-5.66-.39L12 6.09l-3.18-1.87C7.11 3.92 4.7 4.09 3.16 5.52c-2.18 2.02-2.26 5.39-.18 7.56l7.27 7.28c.39.39 1.02.39 1.41 0l7.27-7.28c2.08-2.17 2-5.54-.18-7.56z"></path>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                 </svg>
-            `;
+                <span class="tooltip">${product.wishlist ? 'Bỏ yêu thích' : 'Yêu thích'}</span>`;
             btnWishlist.addEventListener('click', function (e) {
                 e.stopPropagation();
                 handleAddToWishlist(product.id, btnWishlist);
@@ -309,4 +305,5 @@ include 'app/views/templates/header.php';
         <?php endif; ?>
     });
 </script>
+
 <?php include 'app/views/templates/footer.php'; ?>

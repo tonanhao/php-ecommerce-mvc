@@ -50,6 +50,12 @@ else if (isset($url[0]) && strtolower($url[0]) === 'trang-chu') {
     $action = 'index';
     $controllerPath = 'app/controllers/HomeController.php';
 } 
+// Thêm điều kiện cho trang chủ với đường dẫn: /trang-chu
+else if (isset($url[0]) && strtolower($url[0]) === 'yeu-thich') {
+    $controllerName = 'WishListController';
+    $action = 'index';
+    $controllerPath = 'app/controllers/WishListController.php';
+} 
 // Mặc định
 else {
     $controllerName = isset($url[0]) && $url[0] != '' 

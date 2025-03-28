@@ -283,6 +283,17 @@
                 font-size: 24px;
             }
         }
+        /* Màu cơ bản của nút wishlist */
+.overlay-buttons button[aria-label="Yêu thích"] svg {
+    stroke: #333;
+    fill: none;
+    transition: stroke 0.3s;
+}
+/* Khi đã được thêm vào wishlist (màu đỏ) */
+.overlay-buttons button[aria-label="Yêu thích"].wishlist-active svg {
+    stroke: red;
+}
+
     </style>
 </head>
 
@@ -355,9 +366,21 @@
                     <button class="icon-btn" id="userBtnHeader" title="Tài khoản">
                         <img src="/DA_ADMIN_TEST/app/assets/images/user.png" alt="User">
                     </button>
+                    <?php
+                    require_once 'app/models/WishListModel.php';
+
+                    $wishListModel = new WishListModel($db);
+
+                    // Lấy userId, thay đổi nếu có cơ chế đăng nhập
+                    $userId = isset($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : 1;
+
+                    // Lấy số lượng sản phẩm trong wishlist
+                    $wishlistCount = $wishListModel->getWishlistCount($userId);
+                    ?>
                     <button class="icon-btn" title="Yêu thích">
-                        <a href="wishlist.html"><img src="/DA_ADMIN_TEST/app/assets/images/heart.png" alt="Heart"></a>
-                        <span class="badge">1</span>
+                        <a href="/DA_ADMIN_TEST/yeu-thich"><img src="/DA_ADMIN_TEST/app/assets/images/heart.png"
+                                alt="Heart"></a>
+                        <span class="badge"><?= $wishlistCount ?></span>
                     </button>
                     <?php
                     // Giả sử bạn đã khởi tạo kết nối cơ sở dữ liệu $db và bắt đầu session
@@ -456,8 +479,9 @@
                     <img src="/DA_ADMIN_TEST/app/assets/images/user.png" alt="User">
                 </button>
                 <button class="icon-btn" title="Yêu thích">
-                    <a href="wishlist.html"><img src="/DA_ADMIN_TEST/app/assets/images/heart.png" alt="Heart"></a>
-                    <span class="badge">1</span>
+                    <a href="/DA_ADMIN_TEST/yeu-thich"><img src="/DA_ADMIN_TEST/app/assets/images/heart.png"
+                            alt="Heart"></a>
+                    <span class="badge"><?= $wishlistCount ?></span>
                 </button>
                 <button class="icon-btn" title="Giỏ hàng">
                     <a href="cart.html"><img src="/DA_ADMIN_TEST/app/assets/images/shopcart.png" alt="Cart"></a>
