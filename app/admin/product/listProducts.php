@@ -66,7 +66,7 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
                                         <td>
                                             <?php echo htmlspecialchars($product['category_name'], ENT_QUOTES, 'UTF-8'); ?>
                                         </td>
-                                        <td><?= $product['soLuongTon'] ?></td>
+                                        <td><span class="badge bg-success"><?= $product['soLuongTon'] ?> Sản phẩm</span></td>
                                         <td>
                                             <span class="badge bg-info"><?php echo htmlspecialchars($product['badge_name'], ENT_QUOTES, 'UTF-8'); ?></span>
                                         </td>

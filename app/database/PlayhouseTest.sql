@@ -366,6 +366,7 @@ select * from nguoidung;
 select * from taikhoan;
 select * from chitietvaitro;
 select * from giohang;
+select * from KhuyenMai;
 
 insert into GioHang (nguoiDung_id) values 
 (1);
@@ -378,6 +379,8 @@ insert into ChiTietGioHang (gioHang_id,sanPham_id,soLuong,gia,tongTien) values
 (1,7,1,450000,450000);
 
 select * from ChiTietGioHang;
+select * from ChiTietyeuThich;
+select * from YeuThich;
 select * from ThongTinVanChuyen;
 select * from ThongTinThanhToan;
 select * from DonHang;

@@ -90,7 +90,19 @@ class CheckoutController
             exit;
         }
     }
+    // Thêm phương thức này vào CheckoutController
+    public function removePromoCode()
+    {
+        // Xóa mã giảm giá khỏi session
+        if (isset($_SESSION['promo_code'])) {
+            unset($_SESSION['promo_code']);
+            $_SESSION['success_message'] = "Đã bỏ áp dụng mã giảm giá!";
+        }
 
+        // Quay lại trang thanh toán
+        header('Location: /DA_ADMIN_TEST/gio-hang/thanh-toan');
+        exit;
+    }
     // Xử lý đặt hàng
     public function placeOrder()
     {

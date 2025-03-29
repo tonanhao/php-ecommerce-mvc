@@ -80,7 +80,7 @@ class WishListController {
             if ($productId <= 0) {
                 $_SESSION['wishlist_status'] = 'error';
                 $_SESSION['wishlist_message'] = 'Sản phẩm không hợp lệ.';
-                header("Location: /DA_ADMIN_TEST/yeu-thich");
+                header("Location: " . $_SERVER['HTTP_REFERER']);
                 exit();
             }
 
@@ -94,12 +94,12 @@ class WishListController {
                 $_SESSION['wishlist_message'] = 'Không thể xoá sản phẩm khỏi danh sách yêu thích.';
             }
 
-            header("Location: /DA_ADMIN_TEST/yeu-thich");
+            header("Location: " . $_SERVER['HTTP_REFERER']);
             exit();
         } else {
             $_SESSION['wishlist_status'] = 'error';
             $_SESSION['wishlist_message'] = 'Phương thức không hợp lệ.';
-            header("Location: /DA_ADMIN_TEST/yeu-thich");
+            header("Location: " . $_SERVER['HTTP_REFERER']);
             exit();
         }
     }

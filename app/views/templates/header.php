@@ -283,17 +283,32 @@
                 font-size: 24px;
             }
         }
-        /* Màu cơ bản của nút wishlist */
-.overlay-buttons button[aria-label="Yêu thích"] svg {
-    stroke: #333;
-    fill: none;
-    transition: stroke 0.3s;
-}
-/* Khi đã được thêm vào wishlist (màu đỏ) */
-.overlay-buttons button[aria-label="Yêu thích"].wishlist-active svg {
-    stroke: red;
-}
 
+        /* Màu cơ bản của nút wishlist */
+        .overlay-buttons button[aria-label="Yêu thích"] svg {
+            stroke: #333;
+            fill: none;
+            transition: stroke 0.3s;
+        }
+
+        /* Khi đã được thêm vào wishlist (màu đỏ) */
+        .overlay-buttons button[aria-label="Yêu thích"].wishlist-active svg {
+            stroke: red;
+        }
+
+        .btn-remove-coupon {
+            padding: 8px 12px;
+            background-color: #ff5252;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+
+        .btn-remove-coupon:hover {
+            background-color: #ff1a1a;
+        }
     </style>
 </head>
 

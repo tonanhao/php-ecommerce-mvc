@@ -47,17 +47,18 @@ include 'app/views/templates/header.php';
                     <div id="payForm" class="pay-form-container">
                         <div class="pay-form-group">
                             <label for="name" class="pay-form-label">Họ và tên <span class="required">*</span></label>
-                            <input type="text" id="name" name="name" placeholder="Nhập họ và tên người nhận"
-                                required class="pay-form-input" value="<?php echo $userInfo->hoTen ?? ''; ?>">
+                            <input type="text" id="name" name="name" placeholder="Nhập họ và tên người nhận" required
+                                class="pay-form-input" value="<?php echo $userInfo->hoTen ?? ''; ?>">
                         </div>
                         <div class="pay-form-group">
                             <label for="address" class="pay-form-label">Địa chỉ <span class="required">*</span></label>
-                            <input type="text" id="address" name="address" placeholder="Nhập địa chỉ nhận hàng"
-                                required class="pay-form-input" value="<?php echo $userInfo->diaChi ?? ''; ?>">
+                            <input type="text" id="address" name="address" placeholder="Nhập địa chỉ nhận hàng" required
+                                class="pay-form-input" value="<?php echo $userInfo->diaChi ?? ''; ?>">
                         </div>
                         <div class="pay-form-group pay-form-row">
                             <div class="pay-form-col">
-                                <label for="phone" class="pay-form-label">Số điện thoại <span class="required">*</span></label>
+                                <label for="phone" class="pay-form-label">Số điện thoại <span
+                                        class="required">*</span></label>
                                 <input type="tel" id="phone" name="phone" placeholder="Nhập số điện thoại nhận hàng"
                                     class="pay-form-input" value="<?php echo $userInfo->soDienThoai ?? ''; ?>">
                             </div>
@@ -65,8 +66,7 @@ include 'app/views/templates/header.php';
                         <div class="pay-form-group">
                             <label for="message" class="pay-form-label">Ghi chú đơn hàng</label>
                             <textarea id="message" name="message" rows="5"
-                                placeholder="Nhập nội dung ghi chú cho shop..."
-                                class="pay-form-textarea"></textarea>
+                                placeholder="Nhập nội dung ghi chú cho shop..." class="pay-form-textarea"></textarea>
                         </div>
                     </div>
                 </div>
@@ -75,24 +75,30 @@ include 'app/views/templates/header.php';
                     <div class="pay-item">
                         <div class="pay-details">
                             <?php foreach ($cartItems as $item): ?>
-                            <div class="item">
-                                <div class="item-info">
-                                    <div class="item-image">
-                                        <img src="<?php echo $item->hinhAnh; ?>" alt="<?php echo $item->tenSanPham; ?>">
+                                <div class="item">
+                                    <div class="item-info">
+                                        <div class="item-image">
+                                            <img src="<?php echo $item->hinhAnh; ?>" alt="<?php echo $item->tenSanPham; ?>">
+                                        </div>
+                                        <div class="item-details">
+                                            <?php echo $item->tenSanPham; ?>
+                                            <div class="quantity">x <?php echo $item->soLuong; ?></div>
+                                        </div>
                                     </div>
-                                    <div class="item-details">
-                                        <?php echo $item->tenSanPham; ?>
-                                        <div class="quantity">x <?php echo $item->soLuong; ?></div>
-                                    </div>
+                                    <div class="item-price"><?php echo number_format($item->gia, 0, ',', '.'); ?> đ</div>
                                 </div>
-                                <div class="item-price"><?php echo number_format($item->gia, 0, ',', '.'); ?> đ</div>
-                            </div>
                             <?php endforeach; ?>
 
-                            <form action="/DA_ADMIN_TEST/gio-hang/thanh-toan/applyPromoCode" method="POST" class="coupon-form">
+                            <form action="/DA_ADMIN_TEST/gio-hang/thanh-toan/applyPromoCode" method="POST"
+                                class="coupon-form">
                                 <div class="coupon-box">
-                                    <input type="text" id="couponInput" name="couponInput" placeholder="Nhập mã giảm giá" value="<?php echo $promoCode ?? ''; ?>" />
-                                    <button type="submit" class="btn-coupon">Áp dụng</button>
+                                    <input type="text" id="couponInput" name="couponInput"
+                                        placeholder="Nhập mã giảm giá" value="<?php echo $promoCode ?? ''; ?>" />
+                                    <?php if (isset($promoCode) && !empty($promoCode)): ?>
+                                        <button type="button" id="removePromoBtn" class="btn-remove-coupon">Xóa</button>
+                                    <?php else: ?>
+                                        <button type="submit" class="btn-coupon">Áp dụng</button>
+                                    <?php endif; ?>
                                 </div>
                             </form>
 
@@ -135,34 +141,50 @@ include 'app/views/templates/header.php';
     </div>
 </main>
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    var couponButton = document.querySelector('.btn-coupon');
-    if(couponButton) {
-        couponButton.addEventListener('click', function(e) {
-            e.preventDefault(); // Ngăn chặn submit form chính
-            
-            // Lấy giá trị mã giảm giá
-            var promoCode = document.getElementById('couponInput').value.trim();
-            
-            // Nếu không nhập mã giảm giá, chỉ reload trang để không làm ảnh hưởng đến form đặt hàng
-            if(promoCode === '') {
-                window.location.reload();
-                return;
-            }
-            
-            // Gửi request AJAX nếu có nhập mã giảm giá
-            var xhr = new XMLHttpRequest();
-            xhr.open('POST', '/DA_ADMIN_TEST/gio-hang/thanh-toan/applyPromoCode', true);
-            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-            xhr.onreadystatechange = function() {
-                if(xhr.readyState === 4) {
+    document.addEventListener('DOMContentLoaded', function () {
+        var couponButton = document.querySelector('.btn-coupon');
+        if (couponButton) {
+            couponButton.addEventListener('click', function (e) {
+                e.preventDefault(); // Ngăn chặn submit form chính
+
+                // Lấy giá trị mã giảm giá
+                var promoCode = document.getElementById('couponInput').value.trim();
+
+                // Nếu không nhập mã giảm giá, chỉ reload trang để không làm ảnh hưởng đến form đặt hàng
+                if (promoCode === '') {
                     window.location.reload();
+                    return;
                 }
-            };
-            xhr.send('couponInput=' + encodeURIComponent(promoCode));
-        });
-    }
-});
+
+                // Gửi request AJAX nếu có nhập mã giảm giá
+                var xhr = new XMLHttpRequest();
+                xhr.open('POST', '/DA_ADMIN_TEST/gio-hang/thanh-toan/applyPromoCode', true);
+                xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+                xhr.onreadystatechange = function () {
+                    if (xhr.readyState === 4) {
+                        window.location.reload();
+                    }
+                };
+                xhr.send('couponInput=' + encodeURIComponent(promoCode));
+            });
+        }
+
+        // Thêm sự kiện cho nút xóa mã giảm giá
+        var removePromoBtn = document.getElementById('removePromoBtn');
+        if (removePromoBtn) {
+            removePromoBtn.addEventListener('click', function () {
+                // Gửi request AJAX để xóa mã giảm giá
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', '/DA_ADMIN_TEST/gio-hang/thanh-toan/removePromoCode', true);
+                xhr.onreadystatechange = function () {
+                    if (xhr.readyState === 4) {
+                        window.location.reload();
+                    }
+                };
+                xhr.send();
+            });
+        }
+    });
 </script>
 
 <?php include 'app/views/templates/footer.php'; ?>
