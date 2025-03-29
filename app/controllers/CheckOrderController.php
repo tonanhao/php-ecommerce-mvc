@@ -37,7 +37,7 @@ class CheckOrderController {
             $order = $this->orderModel->findOrderByPhone($phone);
             
             if (!$order) {
-                $_SESSION['order_message'] = 'Không tìm thấy đơn hàng với số điện thoại này.';
+                $_SESSION['order_message'] = '';
             }
             
             // Trả về view với dữ liệu đơn hàng

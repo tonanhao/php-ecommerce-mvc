@@ -133,5 +133,34 @@ class WishListModel
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
         return $result ? (int) $result['count'] : 0;
     }
+        /**
+     * Toggle favorite: nếu sản phẩm đã có trong wishlist thì xoá, nếu chưa có thì thêm.
+     * @param int $userId
+     * @param int $productId
+     * @return bool
+     */
+    public function toggleFavorite($userId, $productId)
+    {
+        $wishlistId = $this->getWishlistId($userId);
+        if (!$wishlistId) {
+            return false;
+        }
+        
+        // Kiểm tra xem sản phẩm đã có trong danh sách yêu thích chưa
+        $query = "SELECT * FROM " . $this->tableWishlistDetail . " 
+                  WHERE yeuThich_id = :wishlistId AND sanPham_id = :productId";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':wishlistId', $wishlistId, PDO::PARAM_INT);
+        $stmt->bindParam(':productId', $productId, PDO::PARAM_INT);
+        $stmt->execute();
+        
+        if ($stmt->rowCount() > 0) {
+            // Nếu đã có, xoá sản phẩm khỏi wishlist
+            return $this->removeFromWishlist($userId, $productId);
+        } else {
+            // Nếu chưa có, thêm sản phẩm vào wishlist
+            return $this->addToWishlist($userId, $productId);
+        }
+    }
 
 }

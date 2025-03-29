@@ -34,7 +34,7 @@
             </div>
 
             <div class="buttons">
-                <a href="/DA_ADMIN_TEST/account/orders" class="btn btn-secondary">Kiểm tra đơn hàng</a>
+                <a href="/DA_ADMIN_TEST/kiem-tra-don-hang" class="btn btn-secondary">Kiểm tra đơn hàng</a>
                 <a href="/DA_ADMIN_TEST/san-pham" class="btn btn-primary">Tiếp tục mua sắm</a>
             </div>
         </div>

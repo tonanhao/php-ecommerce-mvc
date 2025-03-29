@@ -188,7 +188,12 @@ include 'app/views/templates/header.php';
         function createProductCard(product) {
             const card = document.createElement('div');
             card.className = 'product-card';
-
+            // Khi người dùng nhấp vào card (ngoại trừ các nút bên trong) chuyển đến trang chi tiết sản phẩm
+            card.addEventListener('click', function (e) {
+                // Nếu nhấp vào nút hay link con thì không xử lý
+                if (e.target.closest('button') || e.target.closest('a')) return;
+                window.location.href = `/DA_ADMIN_TEST/san-pham/chi-tiet-san-pham/${product.id}`;
+            });
             const imageContainer = document.createElement('div');
             imageContainer.className = 'image-container';
 
@@ -239,7 +244,7 @@ include 'app/views/templates/header.php';
             overlay.appendChild(btnWishlist);
 
             const linkView = document.createElement('a');
-            linkView.href = `/DA_ADMIN_TEST/san-pham/chi-tiet/${product.id}`;
+            linkView.href = `/DA_ADMIN_TEST/san-pham/chi-tiet-san-pham/${product.id}`;
             linkView.setAttribute('aria-label', 'Xem chi tiết');
             linkView.innerHTML = `
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

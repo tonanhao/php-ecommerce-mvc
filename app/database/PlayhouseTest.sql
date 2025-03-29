@@ -50,6 +50,7 @@ CREATE TABLE SanPham (
     soLuongTon INT,
     hinhAnh VARCHAR(255),
     hinhAnhChiTiet LONGTEXT,
+    luotXem int,
     CONSTRAINT FK_SanPham_DanhMuc FOREIGN KEY (danhMuc_id) REFERENCES DanhMucSanPham(id),
     CONSTRAINT FK_SanPham_Badges FOREIGN KEY (badges_id) REFERENCES Badges(id),
     CONSTRAINT FK_SanPham_KhuyenMai FOREIGN KEY (khuyenMai_id) REFERENCES KhuyenMai(id)

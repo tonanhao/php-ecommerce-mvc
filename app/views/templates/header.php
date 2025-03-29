@@ -314,12 +314,28 @@
         .check-order-search-results.found {
             display: flex;
         }
-        .tt{
+
+        .tt {
             padding: 5px 7px;
-            background-color:rgba(36, 150, 221, 0.66);
+            background-color: rgba(36, 150, 221, 0.66);
             border-radius: 10px;
             color: white;
             font-size: 14px;
+        }
+
+        .inventory-status {
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            font-size: 16px;
+        }
+        .inventory-status>i {
+            margin-right: 5px;
+            font-size: 20px;
+        }
+        .wishlist-btn {
+            width: 45px;
+            height: 40px;
         }
     </style>
 </head>
