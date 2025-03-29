@@ -56,6 +56,12 @@ else if (isset($url[0]) && strtolower($url[0]) === 'yeu-thich') {
     $action = 'index';
     $controllerPath = 'app/controllers/WishListController.php';
 } 
+else if (isset($url[0]) && strtolower($url[0]) === 'kiem-tra-don-hang') {
+    $controllerName = 'CheckOrderController';
+    $action = isset($url[1]) && $url[1] != '' ? $url[1] : 'index';
+    $controllerPath = 'app/controllers/CheckOrderController.php';
+}
+
 // Mặc định
 else {
     $controllerName = isset($url[0]) && $url[0] != '' 

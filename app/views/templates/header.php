@@ -309,6 +309,18 @@
         .btn-remove-coupon:hover {
             background-color: #ff1a1a;
         }
+
+        /* Kết quả tìm thấy */
+        .check-order-search-results.found {
+            display: flex;
+        }
+        .tt{
+            padding: 5px 7px;
+            background-color:rgba(36, 150, 221, 0.66);
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+        }
     </style>
 </head>
 
@@ -370,7 +382,8 @@
                                 </div>
                             </div>
                             <div class="navbar-link"><a href="/DA_ADMIN_TEST/Contact">Liên hệ</a></div>
-                            <div class="navbar-link"><a href="check-order.html">Kiểm tra đơn hàng</a></div>
+                            <div class="navbar-link"><a href="/DA_ADMIN_TEST/kiem-tra-don-hang">Kiểm tra đơn hàng</a>
+                            </div>
                         </div>
                     </div>
                 </nav>
@@ -465,7 +478,7 @@
                 </div>
             </div>
             <a href="/DA_ADMIN_TEST/Contact"><i class="material-icons">headset_mic</i>Liên hệ</a>
-            <a href="check-order.html"><i class="material-icons">local_shipping</i>Kiểm tra đơn hàng</a>
+            <a href="/DA_ADMIN_TEST/kiem-tra-don-hang"><i class="material-icons">local_shipping</i>Kiểm tra đơn hàng</a>
         </div>
     </div>
     <!-- Khối Tìm Kiếm Ẩn (Slide-down) -->

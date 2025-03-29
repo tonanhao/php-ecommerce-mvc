@@ -41,7 +41,7 @@ class CheckoutController
         }
 
         // Lấy thông tin người dùng để điền sẵn vào form
-        $userInfo = $this->checkoutModel->getUserInfo($userId);
+        //$userInfo = $this->checkoutModel->getUserInfo($userId);
 
         // Tính tổng tiền giỏ hàng
         $cartTotal = $this->checkoutModel->getCartTotal($userId);

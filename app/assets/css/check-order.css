@@ -154,10 +154,6 @@
     font-weight: 500;
 }
 
-/* Kết quả tìm thấy */
-.check-order-search-results.found {
-    display: none;
-}
 
 .check-order-result-header {
     border-bottom: 1px solid #eee;

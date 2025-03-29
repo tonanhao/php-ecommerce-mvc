@@ -350,6 +350,18 @@ INSERT INTO KhuyenMai (maKhuyenMai, tenKhuyenMai, giaTriGiamGia, ngayBatDau, nga
 ('PLHKM20K',N'SuperSunday',20,'2025-03-01','2025-09-30',N'Hoạt động'),
 ('PLHKM10K',N'SuperSunday2',10,'2025-03-01','2025-09-30',N'Hoạt động');
 
+INSERT INTO NguoiDung(hoTen,ngaySinh,diaChi,anhDaiDien,diemTichLuy) VALUES
+(null,null,null,null,null);
+
+CREATE TABLE NguoiDung (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    hoTen NVARCHAR(100),
+    ngaySinh DATE,
+    diaChi NVARCHAR(255),
+    anhDaiDien VARCHAR(255),
+    diemTichLuy INT
+);
+
 select * from vaitro;
 select * from quyen;
 select * from TrangThaiDonHang;
@@ -378,6 +390,9 @@ insert into ChiTietGioHang (gioHang_id,sanPham_id,soLuong,gia,tongTien) values
 (1,5,1,790000,790000),
 (1,7,1,450000,450000);
 
+
+select * from chitietdonhang;
+select * from nguoidung;
 select * from ChiTietGioHang;
 select * from ChiTietyeuThich;
 select * from YeuThich;
@@ -385,3 +400,6 @@ select * from ThongTinVanChuyen;
 select * from ThongTinThanhToan;
 select * from DonHang;
 select * from YeuCauHoTro;
+
+
+SELECT nd.id FROM NguoiDung nd JOIN TaiKhoan tk ON nd.id = tk.nguoiDung_id WHERE tk.soDienThoai = '0843067367' LIMIT 1;
