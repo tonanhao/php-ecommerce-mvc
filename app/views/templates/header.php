@@ -334,8 +334,12 @@
             font-size: 20px;
         }
         .wishlist-btn {
-            width: 45px;
+            width: 48px;
             height: 40px;
+            margin: auto;
+        }
+        .wishlist-btn>i {
+            margin: auto;
         }
     </style>
 </head>
