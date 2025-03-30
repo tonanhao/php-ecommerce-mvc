@@ -2,11 +2,14 @@
 require_once 'app/config/PlayHouseDBTest.php';
 require_once 'app/models/ProductDetailModel.php';
 require_once 'app/models/CartModel.php';
+require_once('app/models/CheckoutModel.php');
 
 class ProductDetailController {
     private $productDetailModel;
     private $conn;
     private $cartModel;
+    private $checkoutModel;
+    private $shippingFee = 30000; // Phí vận chuyển mặc định
     
     public function __construct() {
         // Khởi tạo kết nối CSDL
@@ -19,6 +22,9 @@ class ProductDetailController {
         
         // Khởi tạo model giỏ hàng
         $this->cartModel = new CartModel($db);
+
+        // Khởi tạo model thanh toán
+        $this->checkoutModel = new CheckoutModel($db);
     }
     
     /**
@@ -133,6 +139,65 @@ class ProductDetailController {
         
         header("Location: /DA_ADMIN_TEST/san-pham/chi-tiet-san-pham/{$id}");
         exit();
+    }
+    /**
+     * Xử lý chức năng "Mua ngay".
+     * Dữ liệu nhận từ POST: 'product_id' và 'quantity'
+     */
+    public function buyNow() {
+        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+            // Khởi tạo session nếu chưa có
+            if (session_status() == PHP_SESSION_NONE) {
+                session_start();
+            }
+            
+            $productId = isset($_POST['product_id']) ? (int) $_POST['product_id'] : 0;
+            $quantity = isset($_POST['quantity']) ? (int) $_POST['quantity'] : 1;
+            
+            if ($productId <= 0) {
+                header("Location: /DA_ADMIN_TEST/trang-chu");
+                exit();
+            }
+            
+            // Lấy thông tin chi tiết sản phẩm
+            $cartItems = $this->productDetailModel->getProductDetail($productId);    
+            if (!$cartItems) {
+                header("Location: /DA_ADMIN_TEST/trang-chu");
+                exit();
+            }
+            
+            // Tính tổng tiền dựa trên số lượng mua (sử dụng trường 'gia' từ CSDL)
+            $totalPrice = $cartItems['gia'] * $quantity;
+            
+            // Áp dụng mã khuyến mãi (nếu có)
+            $discount = 0;
+            $promoCode = isset($_SESSION['promo_code']) ? $_SESSION['promo_code'] : null;
+            if ($promoCode) {
+                $promotion = $this->checkoutModel->applyPromoCode($promoCode);
+                if ($promotion) {
+                    $discount = $totalPrice * ($promotion->giaTriGiamGia / 100);
+                }
+            }
+            
+            // Tổng thanh toán = Tổng tiền sản phẩm + phí vận chuyển - giảm giá
+            $grandTotal = $totalPrice + $this->shippingFee - $discount;
+            
+            // Gói dữ liệu truyền sang view thanh toán
+            $data = [
+                'product'     => $cartItems,
+                'quantity'    => $quantity,
+                'totalPrice'  => $totalPrice,
+                'discount'    => $discount,
+                'shippingFee' => $this->shippingFee,
+                'grandTotal'  => $grandTotal
+            ];
+            
+            // Hiển thị form thanh toán (checkout view)
+            include 'app/views/checkout.php';
+        } else {
+            header("Location: /DA_ADMIN_TEST/trang-chu");
+            exit();
+        }
     }
 }
 ?>

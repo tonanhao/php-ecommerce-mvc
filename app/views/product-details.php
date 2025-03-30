@@ -93,8 +93,9 @@ include 'app/views/templates/header.php';
                         </button>
                     </div>
 
-                    <!-- Form Mua ngay truyền thống -->
-                    <form action="/DA_ADMIN_TEST/san-pham/mua-ngay" method="post" class="buy-now-form">
+                    <!-- Form Mua Ngay -->
+                    <form action="/DA_ADMIN_TEST/san-pham/mua-ngay" method="post" class="buy-now-form"
+                        onsubmit="syncBuyQuantity()">
                         <input type="hidden" name="product_id" value="<?php echo $product['id']; ?>">
                         <input type="hidden" name="quantity" id="buy-quantity" value="1">
                         <button type="submit" class="product-details-btn btn-primary" <?php echo ($product['soLuongTon'] <= 0) ? 'disabled' : ''; ?>>
@@ -158,7 +159,8 @@ include 'app/views/templates/header.php';
                         </button>
                         <div class="accordion-content">
                             <p><strong>Điều kiện đổi trả</strong></p>
-                            <p>Quý khách hàng cần kiểm tra tình trạng hàng hóa và có thể đổi/trả hàng ngay khi giao/nhận hàng theo quy định.</p>
+                            <p>Quý khách hàng cần kiểm tra tình trạng hàng hóa và có thể đổi/trả hàng ngay khi giao/nhận
+                                hàng theo quy định.</p>
                         </div>
                     </div>
                 </div>
@@ -180,7 +182,8 @@ include 'app/views/templates/header.php';
                                 </div>
                                 <div class="review-rating">
                                     <?php for ($i = 1; $i <= 5; $i++): ?>
-                                        <i class="material-icons <?php echo ($i <= $review['soSao']) ? 'star-filled' : 'star-empty'; ?>">
+                                        <i
+                                            class="material-icons <?php echo ($i <= $review['soSao']) ? 'star-filled' : 'star-empty'; ?>">
                                             <?php echo ($i <= $review['soSao']) ? 'star' : 'star_border'; ?>
                                         </i>
                                     <?php endfor; ?>
@@ -222,7 +225,8 @@ include 'app/views/templates/header.php';
                                             stroke-linecap="round" stroke-linejoin="round">
                                             <circle cx="9" cy="21" r="1"></circle>
                                             <circle cx="20" cy="21" r="1"></circle>
-                                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61l1.38-7.39H6"></path>
+                                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61l1.38-7.39H6">
+                                            </path>
                                         </svg>
                                     </button>
                                     <!-- Nút Toggle wishlist -->
@@ -231,7 +235,9 @@ include 'app/views/templates/header.php';
                                         class="<?= isset($relatedProduct['in_wishlist']) && $relatedProduct['in_wishlist'] ? 'wishlist-active' : '' ?>">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor"
                                             stroke-width="2" viewBox="0 0 24 24">
-                                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                            <path
+                                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                                            </path>
                                         </svg>
                                         <span class="tooltip">Bỏ yêu thích</span>
                                     </button>
@@ -265,6 +271,10 @@ include 'app/views/templates/header.php';
 </main>
 
 <script>
+    // Đồng bộ giá trị số lượng giữa input hiển thị và input ẩn của form mua ngay
+    function syncBuyQuantity() {
+        document.getElementById('buy-quantity').value = document.getElementById('quantity').value;
+    }
     document.addEventListener('DOMContentLoaded', function () {
         const quantityInput = document.getElementById('quantity');
         const cartQuantityInput = document.getElementById('cart-quantity');
@@ -302,7 +312,7 @@ include 'app/views/templates/header.php';
         if (maxValue > 0 && currentValue < maxValue) {
             currentValue++;
             quantityInput.value = currentValue;
-            if(document.getElementById('buy-quantity')) {
+            if (document.getElementById('buy-quantity')) {
                 document.getElementById('buy-quantity').value = currentValue;
             }
         }
@@ -314,7 +324,7 @@ include 'app/views/templates/header.php';
         if (currentValue > 1) {
             currentValue--;
             quantityInput.value = currentValue;
-            if(document.getElementById('buy-quantity')) {
+            if (document.getElementById('buy-quantity')) {
                 document.getElementById('buy-quantity').value = currentValue;
             }
         }
