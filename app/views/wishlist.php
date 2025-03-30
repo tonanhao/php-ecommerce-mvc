@@ -59,7 +59,7 @@ include 'app/views/templates/header.php';
                                                 <span class="tooltip">Bỏ yêu thích</span>
                                             </button>
                                             <!-- View Details Button -->
-                                            <a href="/DA_ADMIN_TEST/san-pham/chi-tiet/<?= $product['sanPham_id']; ?>"
+                                            <a href="/DA_ADMIN_TEST/san-pham/chi-tiet-san-pham/<?= $product['sanPham_id']; ?>"
                                                 aria-label="Xem chi tiết">
                                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                                     stroke-linecap="round" stroke-linejoin="round">
