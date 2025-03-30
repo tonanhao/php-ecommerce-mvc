@@ -199,60 +199,7 @@ class CheckoutController
 
         include 'app/views/orderConfirmation.php';
     }
-    // Phương thức hiển thị trang thanh toán cho đơn hàng (cho cả giỏ hàng và mua ngay)
-    // Trong trường hợp mua ngay, chúng ta sẽ lấy thông tin đơn hàng từ session 'mua_ngay_item'
-    public function thanhToan()
-    {
-        // Nếu có đơn hàng "MUA NGAY" đã được lưu vào session
-        if (isset($_SESSION['mua_ngay_item'])) {
-            // Lấy thông tin đơn hàng mua ngay từ session
-            $item = $_SESSION['mua_ngay_item'];
-            // Tạo biến $cartItems chứa một phần tử (theo kiểu object để view hiển thị)
-            $cartItems = [ (object)$item ];
-            $cartTotal = $item['tongTien'];
-            // Trong mua ngay, thường không áp dụng mã giảm giá
-            $discount = 0;
-            $promoCode = isset($_SESSION['promo_code']) ? $_SESSION['promo_code'] : null;
-            if ($promoCode) {
-                $promotion = $this->checkoutModel->applyPromoCode($promoCode);
-                if ($promotion) {
-                    $discount = $cartTotal * ($promotion->giaTriGiamGia / 100);
-                }
-            }
-            $grandTotal = $cartTotal + $this->shippingFee - $discount;
-            
-            // Giả sử thông tin người dùng được lấy từ UserModel (hoặc từ session)
-            //$userModel = new UserModel($this->db);
-            //$userInfo = $userModel->getUserInfo($_SESSION['user_id']);
-        }
-        // Nếu không có mua ngay, có thể là thanh toán giỏ hàng (nếu cần xử lý riêng)
-        else {
-            $userId = $_SESSION['user_id'];
-            $cartItems = $this->checkoutModel->getCartItems($userId);
-            if (empty($cartItems)) {
-                header('Location: /DA_ADMIN_TEST/gio-hang');
-                exit;
-            }
-            $cartTotal = $this->checkoutModel->getCartTotal($userId);
-            $discount = 0;
-            $promoCode = isset($_SESSION['promo_code']) ? $_SESSION['promo_code'] : null;
-            if ($promoCode) {
-                $promotion = $this->checkoutModel->applyPromoCode($promoCode);
-                if ($promotion) {
-                    $discount = $cartTotal * ($promotion->giaTriGiamGia / 100);
-                }
-            }
-            $grandTotal = $cartTotal + $this->shippingFee - $discount;
-            
-            // Lấy thông tin người dùng
-            //$userModel = new UserModel($this->db);
-            //$userInfo = $userModel->getUserInfo($userId);
-        }
-
-        include 'app/views/checkout.php';
-    }
-
-    // Phương thức xử lý "MUA NGAY" từ trang chi tiết sản phẩm
+    // PHƯƠNG THỨC XỬ LÝ "MUA NGAY" (BƯỚC 1: Lấy thông tin sản phẩm và lưu vào session)
     public function buyNow()
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -287,7 +234,74 @@ class CheckoutController
             }
             $total = $price * $quantity;
 
-            // Tạo mã vận đơn
+            // Lưu thông tin sản phẩm mua ngay vào session (chưa tạo đơn hàng)
+            $_SESSION['mua_ngay_item'] = [
+                'id'         => $productId,
+                'tenSanPham' => $product['tenSanPham'],
+                'hinhAnh'    => $product['hinhAnh'],
+                'soLuong'    => $quantity,
+                'gia'        => $price,
+                'tongTien'   => $total
+            ];
+
+            // Chuyển hướng đến trang thanh toán cho đơn hàng "MUA NGAY"
+            header("Location: /DA_ADMIN_TEST/san-pham/mua-ngay/thanh-toan");
+            exit;
+        } else {
+            header("Location: /DA_ADMIN_TEST/trang-chu");
+            exit;
+        }
+    }
+
+    // PHƯƠNG THỨC XỬ LÝ "ĐẶT HÀNG" CHO ĐƠN HÀNG MUA NGAY (BƯỚC 2: Sau khi người dùng kiểm tra thông tin và nhấn Đặt hàng)
+    public function placeOrderMuaNgay()
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $userId = $_SESSION['user_id'];
+            // Lấy thông tin nhận hàng từ form thanh toán
+            $receiverName = $_POST['name'] ?? '';
+            $address = $_POST['address'] ?? '';
+            $phone = $_POST['phone'] ?? '';
+            $note = $_POST['message'] ?? '';
+            $paymentMethod = $_POST['pay-method'] ?? 'offline';
+
+            $errors = [];
+            if (empty($receiverName)) {
+                $errors[] = "Vui lòng nhập họ tên người nhận";
+            }
+            if (empty($address)) {
+                $errors[] = "Vui lòng nhập địa chỉ nhận hàng";
+            }
+            if (empty($phone)) {
+                $errors[] = "Vui lòng nhập số điện thoại";
+            } elseif (!preg_match('/^[0-9]{10,11}$/', $phone)) {
+                $errors[] = "Số điện thoại không hợp lệ";
+            }
+            if (!empty($errors)) {
+                $_SESSION['checkout_errors'] = $errors;
+                header("Location: /DA_ADMIN_TEST/san-pham/mua-ngay/thanh-toan");
+                exit;
+            }
+
+            // Lấy thông tin đơn hàng mua ngay từ session
+            if (!isset($_SESSION['mua_ngay_item'])) {
+                $_SESSION['error_message'] = "Đơn hàng mua ngay không tồn tại.";
+                header("Location: /DA_ADMIN_TEST/trang-chu");
+                exit;
+            }
+            $item = $_SESSION['mua_ngay_item'];
+            $total = $item['tongTien'];
+
+            // Tính giảm giá nếu áp dụng (nếu bạn muốn cho mua ngay áp dụng mã giảm giá)
+            $discount = 0;
+            if (isset($_SESSION['promo_code'])) {
+                $promoCode = $_SESSION['promo_code'];
+                $promotion = $this->checkoutModel->applyPromoCode($promoCode);
+                if ($promotion) {
+                    $discount = $total * ($promotion->giaTriGiamGia / 100);
+                }
+            }
+            $orderTotal = $total + $this->shippingFee - $discount;
             $shippingTrackingNumber = $this->checkoutModel->generateShippingCode();
 
             try {
@@ -301,31 +315,31 @@ class CheckoutController
                 $orderStmt->execute();
                 $orderId = $this->db->lastInsertId();
 
-                // Thêm chi tiết đơn hàng cho sản phẩm được mua ngay
+                // Thêm chi tiết đơn hàng dựa trên thông tin mua ngay lưu trong session
                 $orderDetailQuery = "INSERT INTO ChiTietDonHang 
                     (donHang_id, sanPham_id, soLuong, gia, tongTien, ghiChu, ngayTao)
                     VALUES (:orderId, :productId, :quantity, :price, :total, '', :createdDate)";
                 $orderDetailStmt = $this->db->prepare($orderDetailQuery);
                 $today = date('Y-m-d');
                 $orderDetailStmt->bindParam(':orderId', $orderId, PDO::PARAM_INT);
-                $orderDetailStmt->bindParam(':productId', $productId, PDO::PARAM_INT);
-                $orderDetailStmt->bindParam(':quantity', $quantity, PDO::PARAM_INT);
-                $orderDetailStmt->bindParam(':price', $price);
-                $orderDetailStmt->bindParam(':total', $total);
+                $orderDetailStmt->bindParam(':productId', $item['id'], PDO::PARAM_INT);
+                $orderDetailStmt->bindParam(':quantity', $item['soLuong'], PDO::PARAM_INT);
+                $orderDetailStmt->bindParam(':price', $item['gia']);
+                $orderDetailStmt->bindParam(':total', $item['tongTien']);
                 $orderDetailStmt->bindParam(':createdDate', $today);
                 $orderDetailStmt->execute();
 
-                // Cập nhật số lượng tồn kho
+                // Cập nhật tồn kho cho sản phẩm
                 $updateQuery = "UPDATE SanPham SET soLuongTon = soLuongTon - :quantity WHERE id = :productId";
                 $updateStmt = $this->db->prepare($updateQuery);
-                $updateStmt->bindParam(':quantity', $quantity, PDO::PARAM_INT);
-                $updateStmt->bindParam(':productId', $productId, PDO::PARAM_INT);
+                $updateStmt->bindParam(':quantity', $item['soLuong'], PDO::PARAM_INT);
+                $updateStmt->bindParam(':productId', $item['id'], PDO::PARAM_INT);
                 $updateStmt->execute();
 
-                // Lưu thông tin vận chuyển (sử dụng thông tin mặc định)
-                $receiverName = "Người mua";
-                $phone = "0000000000";
-                $address = "Địa chỉ mặc định";
+                // Lưu thông tin vận chuyển (bạn có thể lấy thông tin nhận hàng từ form)
+                $receiverNameDB = $receiverName;
+                $phoneDB = $phone;
+                $addressDB = $address;
                 $expectedDate = date('Y-m-d', strtotime('+3 days'));
                 $shippingQuery = "INSERT INTO ThongTinVanChuyen 
                     (donHang_id, trangThaiDonHang_id, hoTenNguoiNhan, soDienThoaiNhanHang, 
@@ -333,17 +347,16 @@ class CheckoutController
                     VALUES (:orderId, 1, :receiverName, :phone, :address, :shippingFee, :expectedDate, :shippingTrackingNumber)";
                 $shippingStmt = $this->db->prepare($shippingQuery);
                 $shippingStmt->bindParam(':orderId', $orderId, PDO::PARAM_INT);
-                $shippingStmt->bindParam(':receiverName', $receiverName);
-                $shippingStmt->bindParam(':phone', $phone);
-                $shippingStmt->bindParam(':address', $address);
+                $shippingStmt->bindParam(':receiverName', $receiverNameDB);
+                $shippingStmt->bindParam(':phone', $phoneDB);
+                $shippingStmt->bindParam(':address', $addressDB);
                 $shippingStmt->bindParam(':shippingFee', $this->shippingFee);
                 $shippingStmt->bindParam(':expectedDate', $expectedDate);
                 $shippingStmt->bindParam(':shippingTrackingNumber', $shippingTrackingNumber);
                 $shippingStmt->execute();
 
                 // Lưu thông tin thanh toán (mặc định thanh toán khi nhận hàng)
-                $paymentMethod = 'offline';
-                $orderTotal = $total + $this->shippingFee;
+                //$paymentMethod = $paymentMethod;
                 $paymentStatusId = ($paymentMethod == 'offline') ? 1 : 3;
                 $paymentQuery = "INSERT INTO ThongTinThanhToan 
                     (donHang_id, trangThaiThanhToan_id, phuongThucThanhToan, soTien, ngayThanhToan, maGiaoDich)
@@ -357,25 +370,18 @@ class CheckoutController
 
                 $this->db->commit();
 
-                // Lưu thông tin đơn hàng "MUA NGAY" vào session để hiển thị trong view thanh toán
+                // Xóa thông tin đơn hàng mua ngay khỏi session sau khi tạo thành công
+                unset($_SESSION['mua_ngay_item']);
+
+                // Lưu thông tin order id vào session để hiển thị trang xác nhận
                 $_SESSION['order_success'] = true;
                 $_SESSION['order_id'] = $orderId;
-                $_SESSION['mua_ngay_item'] = [
-                    'id' => $productId,
-                    'tenSanPham' => $product['tenSanPham'],
-                    'hinhAnh' => $product['hinhAnh'],
-                    'soLuong' => $quantity,
-                    'gia' => $price,
-                    'tongTien' => $total
-                ];
-
-                // Chuyển hướng đến trang thanh toán cho đơn hàng "MUA NGAY"
-                header("Location: /DA_ADMIN_TEST/san-pham/mua-ngay/thanh-toan");
+                header("Location: /DA_ADMIN_TEST/san-pham/mua-ngay/thanh-toan/confirmation");
                 exit;
             } catch (Exception $e) {
                 $this->db->rollBack();
                 $_SESSION['error_message'] = "Có lỗi khi xử lý đơn hàng: " . $e->getMessage();
-                header("Location: /DA_ADMIN_TEST/san-pham/" . $productId);
+                header("Location: /DA_ADMIN_TEST/san-pham/" . $item['id']);
                 exit;
             }
         } else {
@@ -383,5 +389,34 @@ class CheckoutController
             exit;
         }
     }
+        // Phương thức hiển thị trang thanh toán cho đơn hàng mua ngay
+        public function thanhToan()
+        {
+            if (isset($_SESSION['mua_ngay_item'])) {
+                $item = $_SESSION['mua_ngay_item'];
+                // Tạo biến cartItems dạng object để view có thể hiển thị đơn hàng mua ngay
+                $cartItems = [(object)$item];
+                $cartTotal = $item['tongTien'];
+                // Áp dụng mã giảm giá nếu có (nếu muốn áp dụng cho mua ngay)
+                $discount = 0;
+                $promoCode = isset($_SESSION['promo_code']) ? $_SESSION['promo_code'] : null;
+                if ($promoCode) {
+                    $promotion = $this->checkoutModel->applyPromoCode($promoCode);
+                    if ($promotion) {
+                        $discount = $cartTotal * ($promotion->giaTriGiamGia / 100);
+                    }
+                }
+                $grandTotal = $cartTotal + $this->shippingFee - $discount;
+                // Lấy thông tin người dùng nếu cần (ví dụ, từ UserModel)
+                //$userModel = new UserModel($this->db);
+                //$userInfo = $userModel->getUserInfo($_SESSION['user_id']);
+            } else {
+                // Nếu không có mua ngay, chuyển hướng về giỏ hàng
+                header('Location: /DA_ADMIN_TEST/gio-hang');
+                exit;
+            }
+    
+            include 'app/views/checkout.php';
+        }
 
 }
