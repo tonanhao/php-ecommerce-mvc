@@ -17,6 +17,7 @@
     a {
       text-decoration: none;
     }
+.bg-teal-400 { background-color:rgb(0, 121, 173); }
   </style>
 </head>
 
@@ -47,10 +48,11 @@
           <i class="fas fa-layer-group"></i>
           <span>Categorys</span>
         </a>
-        <div class="nav-item <?= (strpos($currentPath, 'orders') !== false) ? 'active' : '' ?>" data-tab="orders">
+        <a href="/DA_ADMIN_TEST/Admin/Order"
+          class="nav-item <?= (strpos($currentPath, 'Order') !== false) ? 'active' : '' ?>" data-tab="Order">
           <i class="fas fa-shopping-cart"></i>
           <span>Orders</span>
-        </div>
+        </a>
         <a href="/DA_ADMIN_TEST/Admin/User" class="nav-item <?= (strpos($currentPath, 'User') !== false) ? 'active' : '' ?>"
           data-tab="users">
           <i class="fas fa-users"></i>

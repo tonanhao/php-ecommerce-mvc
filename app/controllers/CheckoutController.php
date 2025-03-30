@@ -356,7 +356,7 @@ class CheckoutController
                 $shippingStmt->execute();
 
                 // Lưu thông tin thanh toán (mặc định thanh toán khi nhận hàng)
-                //$paymentMethod = $paymentMethod;
+                $paymentMethod = $paymentMethod;
                 $paymentStatusId = ($paymentMethod == 'offline') ? 1 : 3;
                 $paymentQuery = "INSERT INTO ThongTinThanhToan 
                     (donHang_id, trangThaiThanhToan_id, phuongThucThanhToan, soTien, ngayThanhToan, maGiaoDich)
