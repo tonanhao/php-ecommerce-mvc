@@ -14,27 +14,8 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
                     </a>
                 </div>
                 <div class="card-body">
-                    <?php if (isset($_SESSION['success_message'])): ?>
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            <?= $_SESSION['success_message'] ?>
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close"
-                                style="display: none;">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                        <?php unset($_SESSION['success_message']); ?>
-                    <?php endif; ?>
 
-                    <?php if (isset($_SESSION['error_message'])): ?>
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            <?= $_SESSION['error_message'] ?>
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close"
-                                style="display: none;">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                        <?php unset($_SESSION['error_message']); ?>
-                    <?php endif; ?>
+                    <!-- Bỏ các đoạn alert Bootstrap truyền thống -->
 
                     <div class="table-responsive">
                         <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
@@ -54,21 +35,17 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
                                 <?php foreach ($products as $product): ?>
                                     <tr style="text-align: center;vertical-align: middle;">
                                         <td>#<?= $product['id'] ?></td>
-
                                         <td>
                                             <img src="<?= $product['hinhAnh'] ?? 'app/uploads/products/default.png' ?>"
                                                 alt="<?= $product['tenSanPham'] ?>" class="img-thumbnail"
                                                 style="max-width: 50px; max-height: 50px;">
                                         </td>
                                         <td style="text-align: left;"><?= $product['tenSanPham'] ?></td>
-                                        <td style="text-align: right;"><?= number_format($product['gia'], 0, ',', '.') ?>
-                                            VNĐ</td>
-                                        <td>
-                                            <?php echo htmlspecialchars($product['category_name'], ENT_QUOTES, 'UTF-8'); ?>
-                                        </td>
+                                        <td style="text-align: right;"><?= number_format($product['gia'], 0, ',', '.') ?> VNĐ</td>
+                                        <td><?= htmlspecialchars($product['category_name'], ENT_QUOTES, 'UTF-8'); ?></td>
                                         <td><span class="badge bg-success"><?= $product['soLuongTon'] ?> Sản phẩm</span></td>
                                         <td>
-                                            <span class="badge bg-info"><?php echo htmlspecialchars($product['badge_name'], ENT_QUOTES, 'UTF-8'); ?></span>
+                                            <span class="badge bg-info"><?= htmlspecialchars($product['badge_name'], ENT_QUOTES, 'UTF-8'); ?></span>
                                         </td>
                                         <td>
                                             <a href="/DA_ADMIN_TEST/Admin/Product/showProduct/<?= $product['id'] ?>"
@@ -110,43 +87,51 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
 </div>
 
 <script>
+    // Hiển thị thông báo thành công hoặc lỗi từ session bằng SweetAlert2
     document.addEventListener('DOMContentLoaded', function () {
-        // Get all alert elements
-        var alerts = document.querySelectorAll('.alert');
-
-        // Function to close an alert
-        function closeAlert(alert) {
-            // Remove the show class to start the fade out
-            alert.classList.remove('show');
-
-            // After the fade animation completes, hide the element
-            setTimeout(function () {
-                alert.style.display = 'none';
-            }, 150);
-        }
-
-        // Set up manual close buttons
-        var closeButtons = document.querySelectorAll('.alert .close');
-        closeButtons.forEach(function (button) {
-            button.addEventListener('click', function () {
-                var alert = this.closest('.alert');
-                closeAlert(alert);
+        <?php if (isset($_SESSION['success_message'])): ?>
+            Swal.fire({
+                icon: 'success',
+                title: 'Thành công',
+                text: "<?= $_SESSION['success_message'] ?>",
+                timer: 1500,
+                showConfirmButton: false
             });
-        });
+            <?php unset($_SESSION['success_message']); ?>
+        <?php endif; ?>
 
-        // Auto-close alerts after 2 seconds
-        alerts.forEach(function (alert) {
-            setTimeout(function () {
-                closeAlert(alert);
-            }, 1500); // 2000 milliseconds = 2 seconds
-        });
+        <?php if (isset($_SESSION['error_message'])): ?>
+            Swal.fire({
+                icon: 'error',
+                title: 'Lỗi',
+                text: "<?= $_SESSION['error_message'] ?>",
+                timer: 1500,
+                showConfirmButton: false
+            });
+            <?php unset($_SESSION['error_message']); ?>
+        <?php endif; ?>
     });
-    function confirmDelete(id) {
-        if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')) {
-            window.location.href = '/DA_ADMIN_TEST/Admin/Product/deleteProduct/' + id;
-        }
-    }
 
+    // Thay thế confirm xóa bằng SweetAlert2
+    function confirmDelete(id) {
+        Swal.fire({
+            title: 'Bạn có chắc chắn muốn xóa sản phẩm này?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Đồng ý',
+            cancelButtonText: 'Hủy'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Nếu người dùng xác nhận, chuyển hướng tới URL xóa sản phẩm
+                window.location.href = '/DA_ADMIN_TEST/Admin/Product/deleteProduct/' + id;
+            }
+        });
+    }
+</script>
+
+<script>
     $(document).ready(function () {
         $('#dataTable').DataTable({
             "language": {
@@ -155,6 +140,7 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
         });
     });
 </script>
+
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const table = document.getElementById('dataTable');
@@ -220,6 +206,5 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
         // Hiển thị trang đầu tiên mặc định
         displayPage(1);
     });
-
 </script>
 <?php include 'app/views/admin/footerAdmin.php'; ?>

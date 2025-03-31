@@ -10,25 +10,8 @@ include 'app/views/admin/headerAdmin.php';
           <h6 class="m-0 font-weight-bold text-primary">Danh sách đơn hàng</h6>
         </div>
         <div class="card-body">
-          <?php if (isset($_SESSION['success_message'])): ?>
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-              <?= $_SESSION['success_message'] ?>
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="display: none;">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <?php unset($_SESSION['success_message']); ?>
-          <?php endif; ?>
+          <!-- Bỏ phần alert Bootstrap truyền thống -->
 
-          <?php if (isset($_SESSION['error_message'])): ?>
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-              <?= $_SESSION['error_message'] ?>
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="display: none;">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <?php unset($_SESSION['error_message']); ?>
-          <?php endif; ?>
           <!-- Tìm kiếm và Lọc dữ liệu -->
           <div class="row mb-3">
             <div class="col-md-6">
@@ -84,23 +67,20 @@ include 'app/views/admin/headerAdmin.php';
                 <?php foreach ($orders as $order): ?>
                   <tr style="text-align: center; vertical-align: middle;">
                     <td>#<?= $order['id'] ?></td>
-                    <td style="text-align: left;"><?= htmlspecialchars($order['hoTenNguoiNhan'], ENT_QUOTES, 'UTF-8') ?>
-                    </td>
+                    <td style="text-align: left;"><?= htmlspecialchars($order['hoTenNguoiNhan'], ENT_QUOTES, 'UTF-8') ?></td>
                     <td style="text-align: left;"><?= $order['ngayDat'] ?></td>
-                    <td style="text-align: left;"><span
-                    class="badge bg-teal-400"><?= htmlspecialchars($order['phuongThucThanhToan'], ENT_QUOTES, 'UTF-8') ?></span>
-                    <td>
-                      <span
-                        class="badge bg-info"><?= htmlspecialchars($order['trangThaiDonHang'], ENT_QUOTES, 'UTF-8') ?></span>
+                    <td style="text-align: left;">
+                      <span class="badge bg-teal-400"><?= htmlspecialchars($order['phuongThucThanhToan'], ENT_QUOTES, 'UTF-8') ?></span>
                     </td>
                     <td>
-                      <span
-                        class="badge bg-info"><?= htmlspecialchars($order['trangThaiThanhToan'], ENT_QUOTES, 'UTF-8') ?></span>
+                      <span class="badge bg-info"><?= htmlspecialchars($order['trangThaiDonHang'], ENT_QUOTES, 'UTF-8') ?></span>
+                    </td>
+                    <td>
+                      <span class="badge bg-info"><?= htmlspecialchars($order['trangThaiThanhToan'], ENT_QUOTES, 'UTF-8') ?></span>
                     </td>
                     <td style="text-align: right;"><?= number_format($order['tongTien'], 0, ',', '.') ?> VNĐ</td>
                     <td>
-                      <span
-                        class="badge bg-success"><?= htmlspecialchars($order['maVanDon'], ENT_QUOTES, 'UTF-8') ?></span>
+                      <span class="badge bg-success"><?= htmlspecialchars($order['maVanDon'], ENT_QUOTES, 'UTF-8') ?></span>
                     </td>
                     <td>
                       <a href="/DA_ADMIN_TEST/Admin/Order/viewOrder/<?= $order['id'] ?>" class="btn btn-info btn-sm">
@@ -132,36 +112,50 @@ include 'app/views/admin/headerAdmin.php';
 </div>
 
 <script>
-  // Tự động đóng các thông báo sau 1.5 giây
+  // Hiển thị thông báo từ session bằng SweetAlert2
   document.addEventListener('DOMContentLoaded', function () {
-    var alerts = document.querySelectorAll('.alert');
-    function closeAlert(alert) {
-      alert.classList.remove('show');
-      setTimeout(function () {
-        alert.style.display = 'none';
-      }, 150);
-    }
-    var closeButtons = document.querySelectorAll('.alert .close');
-    closeButtons.forEach(function (button) {
-      button.addEventListener('click', function () {
-        var alert = this.closest('.alert');
-        closeAlert(alert);
+    <?php if (isset($_SESSION['success_message'])): ?>
+      Swal.fire({
+        icon: 'success',
+        title: 'Thành công',
+        text: "<?= $_SESSION['success_message'] ?>",
+        timer: 1500,
+        showConfirmButton: false
       });
-    });
-    alerts.forEach(function (alert) {
-      setTimeout(function () {
-        closeAlert(alert);
-      }, 1500);
-    });
+      <?php unset($_SESSION['success_message']); ?>
+    <?php endif; ?>
+
+    <?php if (isset($_SESSION['error_message'])): ?>
+      Swal.fire({
+        icon: 'error',
+        title: 'Lỗi',
+        text: "<?= $_SESSION['error_message'] ?>",
+        timer: 1500,
+        showConfirmButton: false
+      });
+      <?php unset($_SESSION['error_message']); ?>
+    <?php endif; ?>
   });
 
-  // Xác nhận xóa đơn hàng
+  // Xác nhận xóa đơn hàng bằng SweetAlert2
   function confirmDelete(id) {
-    if (confirm('Bạn có chắc chắn muốn xóa đơn hàng này?')) {
-      window.location.href = '/DA_ADMIN_TEST/Admin/Order/deleteOrder/' + id;
-    }
+    Swal.fire({
+      title: 'Bạn có chắc chắn muốn xóa đơn hàng này?',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: 'Đồng ý',
+      cancelButtonText: 'Hủy'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        window.location.href = '/DA_ADMIN_TEST/Admin/Order/deleteOrder/' + id;
+      }
+    });
   }
+</script>
 
+<script>
   // Khởi tạo DataTable với tiếng Việt
   $(document).ready(function () {
     $('#dataTable').DataTable({
@@ -171,26 +165,22 @@ include 'app/views/admin/headerAdmin.php';
     });
   });
 </script>
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const searchInput = document.getElementById('searchInput');
-    const filterRole = document.getElementById('filterRole'); // Lọc theo trạng thái đơn hàng
-    const filterStatus = document.getElementById('filterStatus'); // Lọc theo trạng thái thanh toán
-    const filterDate = document.getElementById('filterDate'); // Lọc theo ngày đặt
+    const filterRole = document.getElementById('filterRole');
+    const filterStatus = document.getElementById('filterStatus');
+    const filterDate = document.getElementById('filterDate');
     const table = document.getElementById('dataTable');
     const tbody = table.querySelector('tbody');
     const rows = tbody.querySelectorAll('tr');
 
-    // Hàm kiểm tra ngày có nằm trong khoảng lựa chọn hay không
     function isDateInRange(dateStr, filterValue) {
         if (!filterValue) return true;
-        
         const date = new Date(dateStr);
         const today = new Date();
-        
-        // Đảm bảo date là một đối tượng Date hợp lệ
         if (isNaN(date.getTime())) return false;
-        
         switch(filterValue) {
             case 'today':
                 return date.toDateString() === today.toDateString();
@@ -205,7 +195,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Hàm chuẩn hóa chuỗi tiếng Việt để so sánh không phân biệt dấu
     function normalizeVietnamese(str) {
         return str.normalize('NFD')
                  .replace(/[\u0300-\u036f]/g, '')
@@ -219,43 +208,32 @@ document.addEventListener('DOMContentLoaded', function () {
         const dateValue = filterDate.value.trim();
 
         rows.forEach(function (row) {
-            // Lấy và chuẩn hóa dữ liệu cần tìm kiếm
             const idText = normalizeVietnamese(row.cells[0] ? row.cells[0].textContent : "");
             const recipient = normalizeVietnamese(row.cells[1] ? row.cells[1].textContent : "");
             const trackingCode = normalizeVietnamese(row.cells[7] ? row.cells[7].textContent : "");
-            
-            const matchesSearch = searchValue === "" || 
-                                  idText.includes(searchValue) || 
-                                  recipient.includes(searchValue) || 
+            const matchesSearch = searchValue === "" ||
+                                  idText.includes(searchValue) ||
+                                  recipient.includes(searchValue) ||
                                   trackingCode.includes(searchValue);
-
-            // Lọc theo trạng thái đơn hàng (cột 4)
             const orderStatus = normalizeVietnamese(row.cells[4] ? row.cells[4].textContent : "");
-            const matchesRole = roleValue === "" || 
+            const matchesRole = roleValue === "" ||
                                 orderStatus.includes(normalizeVietnamese(roleValue));
-
-            // Lọc theo trạng thái thanh toán (cột 5)
             const paymentStatus = normalizeVietnamese(row.cells[5] ? row.cells[5].textContent : "");
-            const matchesStatus = statusValue === "" || 
+            const matchesStatus = statusValue === "" ||
                                   paymentStatus.includes(normalizeVietnamese(statusValue));
-
-            // Lọc theo ngày đặt (cột 2)
             const createdDate = row.cells[2] ? row.cells[2].textContent : "";
             const matchesDate = dateValue === "" || isDateInRange(createdDate, dateValue);
-
-            // Hiển thị dòng nếu thỏa tất cả điều kiện
             row.style.display = (matchesSearch && matchesRole && matchesStatus && matchesDate) ? '' : 'none';
         });
     }
 
-    // Gán sự kiện cho ô tìm kiếm và các dropdown lọc
     searchInput.addEventListener('input', filterTable);
     filterRole.addEventListener('change', filterTable);
     filterStatus.addEventListener('change', filterTable);
     filterDate.addEventListener('change', filterTable);
     document.getElementById('btnSearch').addEventListener('click', filterTable);
-    
-    // Khởi tạo bộ lọc lần đầu (nếu có giá trị mặc định)
+
+    // Khởi tạo bộ lọc khi trang vừa tải
     filterTable();
 });
 </script>

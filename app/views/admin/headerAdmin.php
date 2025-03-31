@@ -34,10 +34,11 @@
       </div>
       <div class="nav-menu">
         <!-- Giả sử URL dashboard có chứa "dashboard" -->
-        <div class="nav-item <?= (strpos($currentPath, 'dashboard') !== false) ? 'active' : '' ?>" data-tab="dashboard">
+        <a href="/DA_ADMIN_TEST/Admin/Dashboard"
+          class="nav-item <?= (strpos($currentPath, 'Dashboard') !== false) ? 'active' : '' ?>" data-tab="dashboard">
           <i class="fas fa-chart-pie"></i>
           <span>Dashboard</span>
-        </div>
+        </a>
         <a href="/DA_ADMIN_TEST/Admin/Product"
           class="nav-item <?= (strpos($currentPath, 'Product') !== false) ? 'active' : '' ?>" data-tab="products">
           <i class="fas fa-box"></i>
@@ -60,7 +61,7 @@
         </a>
         <a href="/DA_ADMIN_TEST/Admin/Request" class="nav-item <?= (strpos($currentPath, 'Request') !== false) ? 'active' : '' ?>"
           data-tab="requests">
-          <i class="fas fa-users"></i>
+          <i class="fa-solid fa-comment"></i>
           <span>Request</span>
         </a>
       </div>

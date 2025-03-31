@@ -14,26 +14,8 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
                     </a>
                 </div>
                 <div class="card-body">
-                    <?php if (isset($_SESSION['success_message'])): ?>
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            <?= $_SESSION['success_message'] ?>
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                        <?php unset($_SESSION['success_message']); ?>
-                    <?php endif; ?>
-                    
-                    <?php if (isset($_SESSION['error_message'])): ?>
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            <?= $_SESSION['error_message'] ?>
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                        <?php unset($_SESSION['error_message']); ?>
-                    <?php endif; ?>
-                    
+                    <!-- Bỏ phần alert Bootstrap truyền thống -->
+
                     <div class="table-responsive">
                         <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                             <thead>
@@ -50,13 +32,13 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
                                 <tr style="text-align: center; vertical-align: middle;">
                                     <td>#<?= htmlspecialchars($category->id); ?></td>
                                     <td>
-                                            <?php if (!empty($category->anhDanhMuc)): ?>
-                                                <img src="<?= $category->anhDanhMuc ?>" class="img-thumbnail"
-                                                    style="max-width: 50px; max-height: 50px;" alt="<?= $category->tenDanhMuc ?>">
-                                            <?php else: ?>
-                                                <img src="/DA_ADMIN_TEST/app/uploads/categories/default.png" class="img-thumbnail"
-                                                    style="max-width: 50px; max-height: 50px;" alt="Default Avatar">
-                                            <?php endif; ?>
+                                        <?php if (!empty($category->anhDanhMuc)): ?>
+                                            <img src="<?= $category->anhDanhMuc ?>" class="img-thumbnail"
+                                                 style="max-width: 50px; max-height: 50px;" alt="<?= $category->tenDanhMuc ?>">
+                                        <?php else: ?>
+                                            <img src="/DA_ADMIN_TEST/app/uploads/categories/default.png" class="img-thumbnail"
+                                                 style="max-width: 50px; max-height: 50px;" alt="Default Avatar">
+                                        <?php endif; ?>
                                     </td>
                                     <td><?= htmlspecialchars($category->tenDanhMuc); ?></td>
                                     <td><?= htmlspecialchars($category->moTa); ?></td>
@@ -81,44 +63,50 @@ include 'app/views/admin/headerAdmin.php'; // Sửa đường dẫn include
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Lấy tất cả các phần tử alert
-    var alerts = document.querySelectorAll('.alert');
-    
-    // Hàm đóng alert
-    function closeAlert(alert) {
-        alert.classList.remove('show');
-        setTimeout(function() {
-            alert.style.display = 'none';
-        }, 150);
-    }
-    
-    // Thiết lập sự kiện cho nút đóng
-    var closeButtons = document.querySelectorAll('.alert .close');
-    closeButtons.forEach(function(button) {
-        button.addEventListener('click', function() {
-            var alert = this.closest('.alert');
-            closeAlert(alert);
-        });
-    });
-    
-    // Tự động đóng alert sau 1.5 giây
-    alerts.forEach(function(alert) {
-        setTimeout(function() {
-            closeAlert(alert);
-        }, 1500);
-    });
+document.addEventListener('DOMContentLoaded', function () {
+    // Hiển thị thông báo từ session bằng SweetAlert2
+    <?php if (isset($_SESSION['success_message'])): ?>
+      Swal.fire({
+        icon: 'success',
+        title: 'Thành công',
+        text: "<?= $_SESSION['success_message'] ?>",
+        timer: 1500,
+        showConfirmButton: false
+      });
+      <?php unset($_SESSION['success_message']); ?>
+    <?php endif; ?>
+
+    <?php if (isset($_SESSION['error_message'])): ?>
+      Swal.fire({
+        icon: 'error',
+        title: 'Lỗi',
+        text: "<?= $_SESSION['error_message'] ?>",
+        timer: 1500,
+        showConfirmButton: false
+      });
+      <?php unset($_SESSION['error_message']); ?>
+    <?php endif; ?>
 });
 
-// Hàm xác nhận xóa danh mục sản phẩm
+// Hàm xác nhận xóa danh mục sản phẩm bằng SweetAlert2
 function confirmDelete(id) {
-    if (confirm('Bạn có chắc chắn muốn xóa danh mục sản phẩm này?')) {
-        window.location.href = '/DA_ADMIN_TEST/Admin/Category/deleteCategory/' + id;
-    }
+    Swal.fire({
+        title: 'Bạn có chắc chắn muốn xóa danh mục sản phẩm này?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Đồng ý',
+        cancelButtonText: 'Hủy'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = '/DA_ADMIN_TEST/Admin/Category/deleteCategory/' + id;
+        }
+    });
 }
 
-// Khởi tạo DataTable khi tài liệu đã sẵn sàng
-$(document).ready(function() {
+// Khởi tạo DataTable với tiếng Việt
+$(document).ready(function () {
     $('#dataTable').DataTable({
         "language": {
             "url": "//cdn.datatables.net/plug-ins/1.10.25/i18n/Vietnamese.json"

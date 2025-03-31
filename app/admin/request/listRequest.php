@@ -10,26 +10,7 @@ include 'app/views/admin/headerAdmin.php';
           <h6 class="m-0 font-weight-bold text-primary">Danh sách yêu cầu hỗ trợ</h6>
         </div>
         <div class="card-body">
-          <?php if (isset($_SESSION['success_message'])): ?>
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-              <?= $_SESSION['success_message'] ?>
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="display: none;">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <?php unset($_SESSION['success_message']); ?>
-          <?php endif; ?>
-
-          <?php if (isset($_SESSION['error_message'])): ?>
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-              <?= $_SESSION['error_message'] ?>
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="display: none;">
-                <span aria-hidden="true">&times;</span>
-              </button>
-            </div>
-            <?php unset($_SESSION['error_message']); ?>
-          <?php endif; ?>
-
+          <!-- Các phần khác của giao diện (tìm kiếm, lọc, bảng dữ liệu, phân trang) -->
           <!-- Tìm kiếm và Lọc dữ liệu -->
           <div class="row mb-3">
             <div class="col-md-6">
@@ -50,7 +31,6 @@ include 'app/views/admin/headerAdmin.php';
                     </option>
                   <?php endforeach; ?>
                 </select>
-                <!-- Có thể bổ sung thêm bộ lọc theo ngày nếu cần -->
                 <select id="filterDate" class="form-select w-auto">
                   <option value="">Ngày tạo</option>
                   <option value="today">Hôm nay</option>
@@ -130,30 +110,25 @@ include 'app/views/admin/headerAdmin.php';
 </div>
 
 <script>
-  // Tự động đóng các thông báo sau 1.5 giây
-  document.addEventListener('DOMContentLoaded', function () {
-    var alerts = document.querySelectorAll('.alert');
-    function closeAlert(alert) {
-      alert.classList.remove('show');
-      setTimeout(function () {
-        alert.style.display = 'none';
-      }, 150);
-    }
-    alerts.forEach(function (alert) {
-      setTimeout(function () {
-        closeAlert(alert);
-      }, 1500);
-    });
-  });
-
   // Xác nhận xóa yêu cầu hỗ trợ
   function confirmDelete(id) {
-    if (confirm('Bạn có chắc chắn muốn xóa yêu cầu hỗ trợ này?')) {
-      window.location.href = '/DA_ADMIN_TEST/Admin/Request/delete/' + id;
-    }
+    Swal.fire({
+      title: 'Xác nhận',
+      text: 'Bạn có chắc chắn muốn xóa yêu cầu hỗ trợ này?',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: 'Xóa ngay',
+      cancelButtonText: 'Hủy'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        window.location.href = '/DA_ADMIN_TEST/Admin/Request/delete/' + id;
+      }
+    });
   }
 
-  // Nếu bạn sử dụng DataTable thì khởi tạo ở đây, hoặc sử dụng phân trang tự render phía server
+  // Nếu sử dụng DataTable thì khởi tạo ở đây
   $(document).ready(function () {
     $('#dataTable').DataTable({
       "language": {
@@ -202,7 +177,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const dateValue = filterDate.value.trim();
 
         rows.forEach(function (row) {
-            // Lấy các thông tin cần so sánh: ID, họ tên, email, số điện thoại, tiêu đề
             const idText = normalizeText(row.cells[0] ? row.cells[0].textContent : "");
             const nameText = normalizeText(row.cells[1] ? row.cells[1].textContent : "");
             const emailText = normalizeText(row.cells[2] ? row.cells[2].textContent : "");
@@ -216,11 +190,9 @@ document.addEventListener('DOMContentLoaded', function () {
                                   phoneText.includes(searchValue) ||
                                   titleText.includes(searchValue);
 
-            // Lọc theo trạng thái (cột 7)
             const statusText = normalizeText(row.cells[6] ? row.cells[6].textContent : "");
             const matchesStatus = statusValue === "" || statusText.includes(statusValue);
 
-            // Lọc theo ngày tạo (cột 6)
             const createdDate = row.cells[5] ? row.cells[5].textContent : "";
             const matchesDate = dateValue === "" || isDateInRange(createdDate, dateValue);
 
@@ -233,8 +205,34 @@ document.addEventListener('DOMContentLoaded', function () {
     filterDate.addEventListener('change', filterTable);
     document.getElementById('btnSearch').addEventListener('click', filterTable);
 
-    // Khởi tạo bộ lọc nếu có giá trị mặc định
     filterTable();
+});
+</script>
+
+<!-- Hiển thị thông báo nếu có session message -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  <?php if (isset($_SESSION['success_message'])): ?>
+    Swal.fire({
+      icon: 'success',
+      title: 'Thành công',
+      text: '<?= addslashes($_SESSION['success_message']) ?>',
+      timer: 1500,
+      showConfirmButton: false
+    });
+    <?php unset($_SESSION['success_message']); ?>
+  <?php endif; ?>
+
+  <?php if (isset($_SESSION['error_message'])): ?>
+    Swal.fire({
+      icon: 'error',
+      title: 'Lỗi',
+      text: '<?= addslashes($_SESSION['error_message']) ?>',
+      timer: 1500,
+      showConfirmButton: false
+    });
+    <?php unset($_SESSION['error_message']); ?>
+  <?php endif; ?>
 });
 </script>
 

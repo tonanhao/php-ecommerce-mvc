@@ -14,30 +14,8 @@ include 'app/views/admin/headerAdmin.php';
                     </a>
                 </div>
                 <div class="card-body">
-                    <!-- Hiển thị thông báo -->
-                    <?php if (isset($_SESSION['success_message'])): ?>
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            <?= $_SESSION['success_message'] ?>
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close"
-                                style="display: none;">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                        <?php unset($_SESSION['success_message']); ?>
-                    <?php endif; ?>
-
-                    <?php if (isset($_SESSION['error_message'])): ?>
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            <?= $_SESSION['error_message'] ?>
-                            <button type="button" class="close" data-dismiss="alert" aria-label="Close"
-                                style="display: none;">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                        <?php unset($_SESSION['error_message']); ?>
-                    <?php endif; ?>
-
-                    <!-- Tìm kiếm và Lọc dữ liệu -->
+                    <!-- Thông báo sẽ được hiển thị qua SweetAlert2, do đó không cần div alert ở đây -->
+                    
                     <!-- Tìm kiếm và Lọc dữ liệu -->
                     <div class="row mb-3">
                         <div class="col-md-6">
@@ -65,7 +43,6 @@ include 'app/views/admin/headerAdmin.php';
                             </div>
                         </div>
                     </div>
-
 
                     <!-- Bảng danh sách người dùng -->
                     <div class="table-responsive">
@@ -122,21 +99,25 @@ include 'app/views/admin/headerAdmin.php';
                                                 class="btn btn-sm btn-primary" title="Chỉnh sửa">
                                                 <i class="fas fa-edit"></i>
                                             </a>
-                                            <a href="/DA_ADMIN_TEST/Admin/User/deleteUser/<?= $user->id ?>"
-                                                class="btn btn-sm btn-danger" title="Xoá tài khoản người dùng"
-                                                onclick="return confirm('Bạn có chắc muốn xoá tài khoản người dùng này?')">
+                                            <!-- Thay đổi hành động xoá sử dụng SweetAlert2 -->
+                                            <a href="javascript:void(0);" 
+                                               class="btn btn-sm btn-danger" 
+                                               title="Xoá tài khoản người dùng" 
+                                               onclick="confirmAction('Bạn có chắc muốn xoá tài khoản người dùng này?', '/DA_ADMIN_TEST/Admin/User/deleteUser/<?= $user->id ?>')">
                                                 <i class="fas fa-trash"></i>
                                             </a>
                                             <?php if ($user->trangThaiTK == 1): ?>
-                                                <a href="/DA_ADMIN_TEST/Admin/User/toggleAccountStatus/<?= $user->id ?>/1"
-                                                    class="btn btn-sm btn-warning" title="Khoá tài khoản"
-                                                    onclick="return confirm('Bạn có chắc muốn khoá tài khoản này?')">
+                                                <a href="javascript:void(0);" 
+                                                   class="btn btn-sm btn-warning" 
+                                                   title="Khoá tài khoản" 
+                                                   onclick="confirmAction('Bạn có chắc muốn khoá tài khoản này?', '/DA_ADMIN_TEST/Admin/User/toggleAccountStatus/<?= $user->id ?>/1')">
                                                     <i class="fas fa-lock"></i>
                                                 </a>
                                             <?php else: ?>
-                                                <a href="/DA_ADMIN_TEST/Admin/User/toggleAccountStatus/<?= $user->id ?>/2"
-                                                    class="btn btn-sm btn-success" title="Mở khoá tài khoản"
-                                                    onclick="return confirm('Bạn có chắc muốn mở khoá tài khoản này?')">
+                                                <a href="javascript:void(0);" 
+                                                   class="btn btn-sm btn-success" 
+                                                   title="Mở khoá tài khoản" 
+                                                   onclick="confirmAction('Bạn có chắc muốn mở khoá tài khoản này?', '/DA_ADMIN_TEST/Admin/User/toggleAccountStatus/<?= $user->id ?>/2')">
                                                     <i class="fas fa-unlock"></i>
                                                 </a>
                                             <?php endif; ?>
@@ -167,142 +148,158 @@ include 'app/views/admin/headerAdmin.php';
     </div>
 </div>
 
-<!-- Script tự động đóng thông báo và khởi tạo DataTable -->
+<!-- Script hiển thị thông báo session bằng SweetAlert2 -->
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        // Tự động đóng các alert sau 1.5 giây
-        var alerts = document.querySelectorAll('.alert');
-        alerts.forEach(function (alert) {
-            setTimeout(function () {
-                alert.classList.remove('show');
-                setTimeout(function () {
-                    alert.style.display = 'none';
-                }, 150);
-            }, 1500);
+document.addEventListener('DOMContentLoaded', function () {
+    <?php if (isset($_SESSION['success_message'])): ?>
+        Swal.fire({
+            icon: 'success',
+            title: 'Thành công',
+            text: '<?= addslashes($_SESSION['success_message']) ?>',
+            timer: 1500,
+            showConfirmButton: false
         });
-    });
-    $(document).ready(function () {
-        $('#dataTable').DataTable({
-            "language": {
-                "url": "//cdn.datatables.net/plug-ins/1.10.25/i18n/Vietnamese.json"
-            }
-        });
-    });
+        <?php unset($_SESSION['success_message']); ?>
+    <?php endif; ?>
 
+    <?php if (isset($_SESSION['error_message'])): ?>
+        Swal.fire({
+            icon: 'error',
+            title: 'Lỗi',
+            text: '<?= addslashes($_SESSION['error_message']) ?>',
+            timer: 1500,
+            showConfirmButton: false
+        });
+        <?php unset($_SESSION['error_message']); ?>
+    <?php endif; ?>
+});
+</script>
+
+<!-- Script xác nhận hành động (xóa, khoá/mở khoá) sử dụng SweetAlert2 -->
+<script>
+function confirmAction(message, url) {
+    Swal.fire({
+        title: 'Xác nhận',
+        text: message,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Đồng ý',
+        cancelButtonText: 'Hủy'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = url;
+        }
+    });
+}
+</script>
+
+<!-- Script khởi tạo DataTable -->
+<script>
+$(document).ready(function () {
+    $('#dataTable').DataTable({
+        "language": {
+            "url": "//cdn.datatables.net/plug-ins/1.10.25/i18n/Vietnamese.json"
+        }
+    });
+});
+</script>
+
+<!-- Các script khác (phân trang, lọc, tìm kiếm) giữ nguyên -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const table = document.getElementById('dataTable');
+    if (!table) return;
+    const tbody = table.querySelector('tbody');
+    const rows = tbody.querySelectorAll('tr');
+    const rowsPerPage = 20;
+    const paginationContainer = document.querySelector('.pagination');
+
+    if (rows.length <= rowsPerPage) {
+        if (paginationContainer) {
+            paginationContainer.style.display = 'none';
+        }
+        return;
+    } else {
+        if (paginationContainer) {
+            paginationContainer.style.display = 'flex';
+        }
+    }
+
+    const totalPages = Math.ceil(rows.length / rowsPerPage);
+    paginationContainer.innerHTML = '';
+
+    for (let i = 1; i <= totalPages; i++) {
+        const li = document.createElement('li');
+        li.classList.add('page-item');
+        if (i === 1) li.classList.add('active');
+        const a = document.createElement('a');
+        a.classList.add('page-link');
+        a.href = "#";
+        a.textContent = i;
+        a.addEventListener('click', function (e) {
+            e.preventDefault();
+            paginationContainer.querySelectorAll('.page-item').forEach(function (el) {
+                el.classList.remove('active');
+            });
+            li.classList.add('active');
+            displayPage(i);
+        });
+        li.appendChild(a);
+        paginationContainer.appendChild(li);
+    }
+
+    function displayPage(page) {
+        rows.forEach(function (row) {
+            row.style.display = 'none';
+        });
+        const start = (page - 1) * rowsPerPage;
+        const end = start + rowsPerPage;
+        for (let i = start; i < end && i < rows.length; i++) {
+            rows[i].style.display = '';
+        }
+    }
+    displayPage(1);
+});
 </script>
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const table = document.getElementById('dataTable');
-        if (!table) return;
-        const tbody = table.querySelector('tbody');
-        const rows = tbody.querySelectorAll('tr');
-        const rowsPerPage = 20;
-        const paginationContainer = document.querySelector('.pagination');
+document.addEventListener('DOMContentLoaded', function () {
+    const searchInput = document.getElementById('searchInput');
+    const filterRole = document.getElementById('filterRole');
+    const filterStatus = document.getElementById('filterStatus');
+    const table = document.getElementById('dataTable');
+    const tbody = table.querySelector('tbody');
+    const rows = tbody.querySelectorAll('tr');
 
-        // Nếu số hàng ít hơn hoặc bằng số dòng mỗi trang => ẩn phân trang
-        if (rows.length <= rowsPerPage) {
-            if (paginationContainer) {
-                paginationContainer.style.display = 'none';
-            }
-            return;
-        } else {
-            // Nếu có nhiều hơn 20 hàng, hiển thị khối phân trang
-            if (paginationContainer) {
-                paginationContainer.style.display = 'flex';
-            }
-        }
+    function filterTable() {
+        const searchValue = searchInput.value.trim().toLowerCase();
+        const roleValue = filterRole.value.trim().toLowerCase();
+        const statusValue = filterStatus.value.trim().toLowerCase();
 
-        const totalPages = Math.ceil(rows.length / rowsPerPage);
-        // Xóa nội dung HTML cũ nếu có
-        paginationContainer.innerHTML = '';
+        rows.forEach(function (row) {
+            const hoTen = row.cells[2] ? row.cells[2].textContent.toLowerCase() : "";
+            const email = row.cells[4] ? row.cells[4].textContent.toLowerCase() : "";
+            const role = row.cells[6] ? row.cells[6].textContent.toLowerCase() : "";
+            const status = row.cells[7] ? row.cells[7].textContent.toLowerCase() : "";
 
-        // Tạo nút phân trang động theo số trang cần hiển thị
-        for (let i = 1; i <= totalPages; i++) {
-            const li = document.createElement('li');
-            li.classList.add('page-item');
-            if (i === 1) li.classList.add('active');
-            const a = document.createElement('a');
-            a.classList.add('page-link');
-            a.href = "#";
-            a.textContent = i;
-            a.addEventListener('click', function (e) {
-                e.preventDefault();
-                // Cập nhật trạng thái active cho nút phân trang
-                paginationContainer.querySelectorAll('.page-item').forEach(function (el) {
-                    el.classList.remove('active');
-                });
-                li.classList.add('active');
-                displayPage(i);
-            });
-            li.appendChild(a);
-            paginationContainer.appendChild(li);
-        }
+            const matchesSearch = (hoTen.indexOf(searchValue) > -1 || email.indexOf(searchValue) > -1);
+            const matchesRole = roleValue === "" || role.indexOf(roleValue) > -1;
+            const matchesStatus = statusValue === "" || status.indexOf(statusValue) > -1;
 
-        // Hàm hiển thị trang theo số thứ tự
-        function displayPage(page) {
-            // Ẩn tất cả các hàng
-            rows.forEach(function (row) {
+            if (matchesSearch && matchesRole && matchesStatus) {
+                row.style.display = '';
+            } else {
                 row.style.display = 'none';
-            });
-            // Tính chỉ số bắt đầu và kết thúc của hàng cần hiển thị
-            const start = (page - 1) * rowsPerPage;
-            const end = start + rowsPerPage;
-            for (let i = start; i < end && i < rows.length; i++) {
-                rows[i].style.display = '';
             }
-        }
+        });
+    }
 
-        // Hiển thị trang đầu tiên mặc định
-        displayPage(1);
-    });
-
-</script>
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        // Lấy các phần tử cần thiết
-        const searchInput = document.getElementById('searchInput');
-        const filterRole = document.getElementById('filterRole');
-        const filterStatus = document.getElementById('filterStatus');
-        const table = document.getElementById('dataTable');
-        const tbody = table.querySelector('tbody');
-        const rows = tbody.querySelectorAll('tr');
-
-        // Hàm lọc các hàng theo tìm kiếm và bộ lọc
-        function filterTable() {
-            const searchValue = searchInput.value.trim().toLowerCase();
-            const roleValue = filterRole.value.trim().toLowerCase();
-            const statusValue = filterStatus.value.trim().toLowerCase();
-
-            rows.forEach(function (row) {
-                // Lấy các cột cần so sánh (giả sử cột Họ tên, Email, Vai trò và Trạng thái)
-                const hoTen = row.cells[2] ? row.cells[2].textContent.toLowerCase() : "";
-                const email = row.cells[4] ? row.cells[4].textContent.toLowerCase() : "";
-                // Lấy vai trò từ badge (cột 6)
-                const role = row.cells[6] ? row.cells[6].textContent.toLowerCase() : "";
-                // Lấy trạng thái từ badge (cột 7)
-                const status = row.cells[7] ? row.cells[7].textContent.toLowerCase() : "";
-
-                // Kiểm tra điều kiện tìm kiếm và lọc
-                const matchesSearch = (hoTen.indexOf(searchValue) > -1 || email.indexOf(searchValue) > -1);
-                const matchesRole = roleValue === "" || role.indexOf(roleValue) > -1;
-                const matchesStatus = statusValue === "" || status.indexOf(statusValue) > -1;
-
-                if (matchesSearch && matchesRole && matchesStatus) {
-                    row.style.display = '';
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-        }
-
-        // Gọi filterTable mỗi khi có sự thay đổi trên các trường tìm kiếm, lọc
-        searchInput.addEventListener('keyup', filterTable);
-        filterRole.addEventListener('change', filterTable);
-        filterStatus.addEventListener('change', filterTable);
-
-        // Nếu muốn kích hoạt tìm kiếm khi nhấn nút search
-        document.getElementById('btnSearch').addEventListener('click', filterTable);
-    });
+    searchInput.addEventListener('keyup', filterTable);
+    filterRole.addEventListener('change', filterTable);
+    filterStatus.addEventListener('change', filterTable);
+    document.getElementById('btnSearch').addEventListener('click', filterTable);
+});
 </script>
 
 

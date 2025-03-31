@@ -3,7 +3,7 @@
 <div class="container-fluid px-0">
   <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h3 text-gray-800">Chỉnh sửa yêu cầu hỗ trợ</h1>
-    <a href="/DA_ADMIN_TEST/Admin/Request/view/<?= $supportRequest['id'] ?>" class="d-none d-sm-inline-block btn btn-sm btn-secondary shadow-sm">
+    <a href="/DA_ADMIN_TEST/Admin/Request" class="d-none d-sm-inline-block btn btn-sm btn-secondary shadow-sm">
       <i class="fas fa-arrow-left fa-sm text-white-50"></i> Quay lại
     </a>
   </div>
