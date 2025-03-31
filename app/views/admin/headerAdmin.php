@@ -58,10 +58,11 @@
           <i class="fas fa-users"></i>
           <span>Users</span>
         </a>
-        <div class="nav-item <?= (strpos($currentPath, 'banner') !== false) ? 'active' : '' ?>" data-tab="banner">
-          <i class="fas fa-images"></i>
-          <span>Banner</span>
-        </div>
+        <a href="/DA_ADMIN_TEST/Admin/Request" class="nav-item <?= (strpos($currentPath, 'Request') !== false) ? 'active' : '' ?>"
+          data-tab="requests">
+          <i class="fas fa-users"></i>
+          <span>Request</span>
+        </a>
       </div>
       <div class="sidebar-footer">© PlayHouseAdmin_Nhom4</div>
     </div>
