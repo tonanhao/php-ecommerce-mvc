@@ -2,7 +2,7 @@
 // Nạp các file cần thiết
 require_once('app/config/PlayHouseDBTest.php');
 require_once('app/models/DashBoardModel.php');
-
+require_once('vendor/autoload.php');
 class DashBoardController {
     private $dashboardModel;
     private $db;
@@ -17,6 +17,7 @@ class DashBoardController {
     public function index() {
         // Lấy dữ liệu tổng quan
         $overviewStats = $this->dashboardModel->getOverviewStatistics();
+        
         
         // Lấy dữ liệu thống kê gần đây
         $currentDate = date('Y-m-d');
@@ -38,7 +39,56 @@ class DashBoardController {
         
         include 'app/admin/dashboard/viewDashBoard.php';
     }
-    
+    // Action xuất báo cáo PDF
+    public function exportPdf() {
+        // Lấy dữ liệu báo cáo (bạn có thể điều chỉnh theo nhu cầu)
+        $overviewStats = $this->dashboardModel->getOverviewStatistics();
+        // Ví dụ: lấy thêm thống kê doanh thu trong 30 ngày gần nhất
+        $currentDate = date('Y-m-d');
+        $lastMonth = date('Y-m-d', strtotime('-30 days'));
+        $revenueStats = $this->dashboardModel->getRevenueStatistics($lastMonth, $currentDate);
+
+        // Tạo nội dung HTML cho báo cáo
+        $html = '
+            <h1>Báo cáo Tổng quan</h1>
+            <table border="1" cellpadding="10" cellspacing="0" width="100%">
+                <tr>
+                    <th>Tổng Người Dùng</th>
+                    <th>Tổng Sản Phẩm</th>
+                    <th>Tổng Đơn Hàng</th>
+                    <th>Tổng Doanh Thu</th>
+                </tr>
+                <tr>
+                    <td>' . $overviewStats['tongNguoiDung'] . '</td>
+                    <td>' . $overviewStats['tongSanPham'] . '</td>
+                    <td>' . $overviewStats['tongDonHang'] . '</td>
+                    <td>' . number_format($overviewStats['tongDoanhThu'] ?? 0, 0, ',', '.') . ' VND</td>
+                </tr>
+            </table>
+            <br>
+            <h2>Doanh thu 30 ngày gần nhất</h2>
+            <table border="1" cellpadding="10" cellspacing="0" width="100%">
+                <tr>
+                    <th>Ngày</th>
+                    <th>Doanh Thu</th>
+                </tr>';
+        foreach ($revenueStats as $item) {
+            $html .= '<tr>
+                        <td>' . $item['ngay'] . '</td>
+                        <td>' . number_format($item['doanhThuNgay'], 0, ',', '.') . ' VND</td>
+                      </tr>';
+        }
+        $html .= '</table>';
+
+        // Khởi tạo mPDF và tạo file PDF từ HTML
+        $mpdf = new \Mpdf\Mpdf();
+        $mpdf->WriteHTML($html);
+        
+        // Xuất file PDF và thiết lập header để tải xuống
+        $pdfFileName = 'baocao_' . date('Ymd_His') . '.pdf';
+        $mpdf->Output($pdfFileName, \Mpdf\Output\Destination::INLINE);
+        exit;
+    }    
     // Quản lý báo cáo
     public function reports() {
         // Lấy danh sách báo cáo

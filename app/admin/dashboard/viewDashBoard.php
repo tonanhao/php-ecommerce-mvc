@@ -1,7 +1,10 @@
 <?php include 'app/views/admin/headerAdmin.php'; ?>
 
 <div class="container-fluid">
-  <h1 class="mt-4 mb-4">Dashboard Quản Trị</h1>
+  <h3 class="mt-4 mb-4" style="color: #3498db;">Dashboard Quản Trị</h3>
+  <div style="display: flex; justify-content: flex-end;">
+    <a href="/DA_ADMIN_TEST/Admin/Dashboard/exportPdf" class="btn btn-secondary mb-3"><i class="fa-solid fa-print"></i> Xuất báo cáo PDF</a>
+  </div>
 
   <!-- Các card thống kê tổng quan -->
   <div class="row">
@@ -112,7 +115,7 @@
     echo implode(',', $labels);
   ?>];
   var revenueData = [<?php 
-    $data = array_map(function($item) { return $item['doanhThu']; }, $revenueStats);
+    $data = array_map(function($item) { return $item['doanhThuNgay']; }, $revenueStats);
     echo implode(',', $data);
   ?>];
 

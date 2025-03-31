@@ -147,23 +147,36 @@ class DashBoardModel
      */
     public function getRevenueStatistics($fromDate, $toDate)
     {
-        $query = "SELECT 
-                    DATE(tt.ngayThanhToan) as ngay,
-                    SUM(tt.soTien) as doanhThu
-                  FROM " . $this->tableThongTinThanhToan . " tt
-                  JOIN " . $this->tableDonHang . " dh ON tt.donHang_id = dh.id
-                  WHERE tt.ngayThanhToan BETWEEN :fromDate AND :toDate
-                    AND tt.trangThaiThanhToan_id = (SELECT id FROM TrangThaiThanhToan WHERE tenTrangThai = 'Đã thanh toán')
-                  GROUP BY DATE(tt.ngayThanhToan)
-                  ORDER BY ngay";
-        
+        // Truy vấn sử dụng recursive CTE để tạo dãy ngày liên tục
+        $query = "
+            WITH RECURSIVE dates AS (
+                SELECT :fromDate AS ngay
+                UNION ALL
+                SELECT DATE_ADD(ngay, INTERVAL 1 DAY) 
+                FROM dates 
+                WHERE ngay < :toDate
+            )
+            SELECT 
+                dates.ngay,
+                COALESCE(SUM(tt.soTien), 0) AS doanhThuNgay
+            FROM dates
+            LEFT JOIN " . $this->tableThongTinThanhToan . " tt 
+                ON DATE(tt.ngayThanhToan) = dates.ngay
+                AND tt.trangThaiThanhToan_id = (
+                    SELECT id FROM TrangThaiThanhToan WHERE tenTrangThai = 'Đã thanh toán'
+                )
+            GROUP BY dates.ngay
+            ORDER BY dates.ngay
+        ";
+    
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':fromDate', $fromDate);
         $stmt->bindParam(':toDate', $toDate);
         $stmt->execute();
-        
+    
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+    
 
     /**
      * Thống kê đơn hàng theo trạng thái
@@ -208,7 +221,7 @@ class DashBoardModel
                     sp.tenSanPham,
                     sp.hinhAnh,
                     SUM(ctdh.soLuong) as soLuongBan,
-                    SUM(ctdh.tongTien) as doanhThu
+                    SUM(tt.soTien) as doanhThu
                   FROM " . $this->tableChiTietDonHang . " ctdh
                   JOIN " . $this->tableSanPham . " sp ON ctdh.sanPham_id = sp.id
                   JOIN " . $this->tableDonHang . " dh ON ctdh.donHang_id = dh.id
