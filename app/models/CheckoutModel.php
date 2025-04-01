@@ -6,7 +6,7 @@ class CheckoutModel
     private $userTable = "NguoiDung";
     private $cartTable = "GioHang";
     private $cartDetailTable = "ChiTietGioHang";
-    private $orderTable = "DonHang";
+    public $orderTable = "DonHang";
     private $orderDetailTable = "ChiTietDonHang";
     private $productTable = "SanPham";
     private $shippingTable = "ThongTinVanChuyen";
@@ -72,7 +72,7 @@ class CheckoutModel
         return $stmt->fetch(PDO::FETCH_OBJ);
     }
 
-    // Tạo đơn hàng mới
+    // Tạo đơn hàng mới từ giỏ hàng (sử dụng giỏ hàng hiện có)
     public function createOrder($userId, $shippingTrackingNumber)
     {
         try {
@@ -97,8 +97,8 @@ class CheckoutModel
                                  VALUES (:orderId, :productId, :quantity, :price, :total, :note, :createdDate)";
             $orderDetailStmt = $this->conn->prepare($orderDetailQuery);
             
-            $today = date('Y-m-d');
-            $note = ''; // Ghi chú có thể được cập nhật sau
+            $today = date('Y-m-d H:i:s');
+            $note = '';
             
             foreach ($cartItems as $item) {
                 $orderDetailStmt->bindParam(':orderId', $orderId, PDO::PARAM_INT);
@@ -121,12 +121,47 @@ class CheckoutModel
             return $orderId;
         } catch (Exception $e) {
             $this->conn->rollBack();
+            error_log("Exception in createOrder: " . $e->getMessage());
+            return false;
+        }
+    }
+
+    // Tạo đơn hàng mới cho "Mua Ngay" (không dùng giỏ hàng)
+    public function createOrderForBuyNow($userId, $shippingTrackingNumber, $item)
+    {
+        try {
+            $this->conn->beginTransaction();
+
+            // Tạo đơn hàng mới
+            $orderQuery = "INSERT INTO " . $this->orderTable . " (nguoiDung_id, maVanDon) 
+                           VALUES (:userId, :shippingTrackingNumber)";
+            $orderStmt = $this->conn->prepare($orderQuery);
+            $orderStmt->bindParam(':userId', $userId, PDO::PARAM_INT);
+            $orderStmt->bindParam(':shippingTrackingNumber', $shippingTrackingNumber);
+            $orderStmt->execute();
+            $orderId = $this->conn->lastInsertId();
+
+            // Thêm chi tiết đơn hàng cho sản phẩm mua ngay
+            if (!$this->createOrderDetail($orderId, $item)) {
+                throw new Exception("Không thể lưu chi tiết đơn hàng");
+            }
+
+            // Cập nhật tồn kho cho sản phẩm
+            if (!$this->updateProductStock($item['id'], $item['soLuong'])) {
+                throw new Exception("Không thể cập nhật tồn kho cho sản phẩm");
+            }
+
+            $this->conn->commit();
+            return $orderId;
+        } catch (Exception $e) {
+            $this->conn->rollBack();
+            error_log("Exception in createOrderForBuyNow: " . $e->getMessage());
             return false;
         }
     }
 
     // Cập nhật số lượng tồn kho sản phẩm
-    private function updateProductStock($productId, $quantity)
+    public function updateProductStock($productId, $quantity)
     {
         $query = "UPDATE " . $this->productTable . " 
                   SET soLuongTon = soLuongTon - :quantity 
@@ -140,7 +175,6 @@ class CheckoutModel
     // Xóa giỏ hàng sau khi đặt hàng thành công
     private function clearCart($userId)
     {
-        // Lấy ID giỏ hàng
         $cartQuery = "SELECT id FROM " . $this->cartTable . " WHERE nguoiDung_id = :userId";
         $cartStmt = $this->conn->prepare($cartQuery);
         $cartStmt->bindParam(':userId', $userId, PDO::PARAM_INT);
@@ -148,7 +182,6 @@ class CheckoutModel
         $cart = $cartStmt->fetch(PDO::FETCH_OBJ);
         
         if ($cart) {
-            // Xóa chi tiết giỏ hàng
             $deleteDetailsQuery = "DELETE FROM " . $this->cartDetailTable . " WHERE gioHang_id = :cartId";
             $deleteDetailsStmt = $this->conn->prepare($deleteDetailsQuery);
             $deleteDetailsStmt->bindParam(':cartId', $cart->id, PDO::PARAM_INT);
@@ -161,8 +194,7 @@ class CheckoutModel
     // Lưu thông tin vận chuyển
     public function saveShippingInfo($orderId, $receiverName, $phone, $address, $shippingFee, $note, $shippingTrackingNumber)
     {
-        // Mặc định trạng thái đơn hàng là "Chờ xác nhận" (ID = 1)
-        $statusId = 1;
+        $statusId = 1; // "Chờ xác nhận"
         $expectedDate = date('Y-m-d', strtotime('+3 days'));
         
         $query = "INSERT INTO " . $this->shippingTable . " 
@@ -182,15 +214,11 @@ class CheckoutModel
         
         return $stmt->execute();
     }
-    
 
     // Lưu thông tin thanh toán
     public function savePaymentInfo($orderId, $paymentMethod, $shippingFee, $discount)
     {
-        // Nếu thanh toán khi nhận hàng, trạng thái là "Chưa thanh toán" (ID = 1)
-        // Nếu thanh toán trực tuyến, trạng thái là "Đang xử lý" (ID = 3)
         $statusId = ($paymentMethod == 'offline') ? 1 : 3;
-        // Cộng phí vận chuyển vào tổng tiền sản phẩm
         $amount = $this->getOrderTotal($orderId) + $shippingFee - $discount;
         $date = ($paymentMethod == 'online') ? date('Y-m-d H:i:s') : null;
         $transactionCode = ($paymentMethod == 'online') ? $this->generateTransactionCode() : null;
@@ -210,8 +238,6 @@ class CheckoutModel
         return $stmt->execute();
     }
     
-    
-
     // Lấy tổng tiền đơn hàng
     private function getOrderTotal($orderId)
     {
@@ -250,4 +276,37 @@ class CheckoutModel
         
         return $stmt->fetch(PDO::FETCH_OBJ);
     }
+
+    // Tạo chi tiết đơn hàng (dùng cho cả giỏ hàng và mua ngay)
+    public function createOrderDetail($orderId, $item)
+    {
+        try {
+            $today = date('Y-m-d H:i:s');
+            $note = '';
+            
+            $query = "INSERT INTO " . $this->orderDetailTable . " 
+                      (donHang_id, sanPham_id, soLuong, gia, tongTien, ghiChu, ngayTao) 
+                      VALUES (:orderId, :productId, :quantity, :price, :total, :note, :createdDate)";
+            
+            $stmt = $this->conn->prepare($query);
+            $stmt->bindValue(':orderId', intval($orderId), PDO::PARAM_INT);
+            $stmt->bindValue(':productId', intval($item['id']), PDO::PARAM_INT);
+            $stmt->bindValue(':quantity', intval($item['soLuong']), PDO::PARAM_INT);
+            $stmt->bindValue(':price', $item['gia'], PDO::PARAM_STR);
+            $stmt->bindValue(':total', $item['tongTien'], PDO::PARAM_STR);
+            $stmt->bindValue(':note', $note, PDO::PARAM_STR);
+            $stmt->bindValue(':createdDate', $today, PDO::PARAM_STR);
+            
+            $result = $stmt->execute();
+            if (!$result) {
+                error_log("Error in createOrderDetail: " . implode(" | ", $stmt->errorInfo()));
+                return false;
+            }
+            return true;
+        } catch (Exception $e) {
+            error_log("Exception in createOrderDetail: " . $e->getMessage());
+            return false;
+        }
+    }
 }
+?>

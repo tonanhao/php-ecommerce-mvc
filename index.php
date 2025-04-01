@@ -53,18 +53,21 @@ else if (isset($url[0]) && strtolower($url[0]) === 'kiem-tra-don-hang') {
     $action = isset($url[1]) && $url[1] !== '' ? $url[1] : 'index';
     $controllerPath = 'app/controllers/CheckOrderController.php';
 }
-// 7. Route cho chức năng "Mua ngay": /san-pham/mua-ngay hoặc /san-pham/mua-ngay/thanh-toan
+// 7. Route cho chức năng "Mua ngay": /san-pham/mua-ngay hoặc /san-pham/mua-ngay/thanh-toan/...
 else if (isset($url[0]) && strtolower($url[0]) === 'san-pham' 
     && isset($url[1]) && strtolower($url[1]) === 'mua-ngay') {
+
     $controllerName = 'CheckoutController';
-    // Nếu phần thứ ba của URL là "thanh-toan", gọi action "thanhToan", ngược lại gọi action "buyNow"
+    // Nếu có phần thứ 3 và nó là "thanh-toan"
     if (isset($url[2]) && strtolower($url[2]) === 'thanh-toan') {
-        $action = 'thanhToan';
+        // Nếu có phần thứ 4, dùng nó làm action, ngược lại mặc định là "thanhToan"
+        $action = isset($url[3]) && $url[3] !== '' ? $url[3] : 'thanhToan';
     } else {
         $action = 'buyNow';
     }
     $controllerPath = 'app/controllers/CheckoutController.php';
 }
+
 // Route cho trang chi tiết sản phẩm: /san-pham/chi-tiet-san-pham/...
 else if (isset($url[0]) && strtolower($url[0]) === 'san-pham' 
     && isset($url[1]) && strtolower($url[1]) === 'chi-tiet-san-pham') {

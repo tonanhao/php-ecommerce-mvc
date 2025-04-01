@@ -1,5 +1,10 @@
 day là project test khong
 
+cài đặt composer để có thể xuất báo cáo bằng pdf:
+===> " composer require mpdf/mpdf "
+
+
+
 =======> Chức năng chưa phát triển <==========
 
         <!-- Phần đánh giá sản phẩm -->
