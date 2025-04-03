@@ -229,7 +229,26 @@ class UserAPIController
             $this->response->sendError($result['message'], 400);
         }
     }
+    public function logout()
+    {
+        // Đoạn code PHP xử lý đăng xuất (logout)
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            session_unset();
+            session_destroy();
+            // Xóa cookie session nếu cần
+            if (ini_get("session.use_cookies")) {
+                $params = session_get_cookie_params();
+                setcookie(session_name(), '', time() - 42000,
+                    $params["path"], $params["domain"],
+                    $params["secure"], $params["httponly"]
+                );
+            }
+            echo json_encode(['message' => 'Đăng xuất thành công']);
+            exit;
+        }
 
+    }
+    
     // ----- Các chức năng quản trị -----
 
     // Lấy danh sách người dùng (chỉ Admin)

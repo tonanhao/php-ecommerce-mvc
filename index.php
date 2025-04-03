@@ -97,6 +97,13 @@ else if (isset($url[0]) && strtolower($url[0]) === 'trang-chu') {
     $action = 'index';
     $controllerPath = 'app/controllers/HomeController.php';
 }
+// 11. Route cho tài khoản: /account/...
+else if (isset($url[0]) && strtolower($url[0]) === 'account') {
+    $controllerName = 'UserAPIController';
+    // Sửa default action từ 'index' thành 'showLoginForm' vì AccountController không có method index()
+    $action = isset($url[1]) && $url[1] !== '' ? $url[1] : 'showLoginForm';
+    $controllerPath = 'app/controllers/UserAPIController.php';
+}
 // 10. Mặc định: nếu không khớp với các điều kiện trên, chuyển đến HomeController
 else {
     $controllerName = isset($url[0]) && $url[0] !== '' 

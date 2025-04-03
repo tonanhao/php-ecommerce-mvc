@@ -329,17 +329,63 @@
             align-items: center;
             font-size: 16px;
         }
+
         .inventory-status>i {
             margin-right: 5px;
             font-size: 20px;
         }
+
         .wishlist-btn {
             width: 48px;
             height: 40px;
             margin: auto;
         }
+
         .wishlist-btn>i {
             margin: auto;
+        }
+
+        /* Định vị cho dropdown */
+        .dropdownAccount {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Ẩn menu dropdown theo mặc định */
+        .dropdownAccount-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 200px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        /* Các liên kết bên trong dropdown */
+        .dropdownAccount-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        /* Hiệu ứng khi hover vào liên kết */
+        .dropdownAccount-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* Khi hover vào dropdown, hiển thị menu */
+        .dropdownAccount:hover .dropdownAccount-content {
+            display: block;
+        }
+
+        /* Tùy chỉnh thêm cho nút (nếu cần) */
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
         }
     </style>
 </head>
@@ -411,9 +457,15 @@
                     <button class="icon-btn btn-search" id="toggleSearch" title="Tìm kiếm">
                         <img src="/DA_ADMIN_TEST/app/assets/images/search.png" alt="Search">
                     </button>
-                    <button class="icon-btn" id="userBtnHeader" title="Tài khoản">
-                        <img src="/DA_ADMIN_TEST/app/assets/images/user.png" alt="User">
-                    </button>
+                    <div class="dropdownAccount">
+                        <button class="icon-btn" id="userBtnHeader" title="Tài khoản">
+                            <img src="/DA_ADMIN_TEST/app/assets/images/user.png" alt="User">
+                        </button>
+                        <div class="dropdownAccount-content">
+                            <a href="/DA_ADMIN_TEST/tai-khoan/thong-tin">Thông tin cá nhân</a>
+                            <a href="/DA_ADMIN_TEST/account/logout" id="logoutLink">Đăng xuất</a>
+                        </div>
+                    </div>
                     <?php
                     require_once 'app/models/WishListModel.php';
 
@@ -538,124 +590,6 @@
             </div>
         </div>
     </div>
-    <!-- Modal Login/Register -->
-    <div class="auth-modal" id="authModal">
-        <div class="auth-container">
-            <button class="close-modal" id="closeAuthModal">&times;</button>
-
-            <!-- Navigation Tabs -->
-            <div class="auth-tabs">
-                <button class="auth-tab active" data-tab="login">Đăng nhập</button>
-                <button class="auth-tab" data-tab="register">Đăng ký</button>
-            </div>
-
-            <!-- Login Form -->
-            <div class="auth-form active" id="loginForm">
-                <h2>Đăng nhập</h2>
-                <form>
-                    <div class="form-group">
-                        <label for="loginEmail">Email</label>
-                        <input type="email" id="loginEmail" placeholder="Nhập email của bạn" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="loginPassword">Mật khẩu</label>
-                        <div class="password-input">
-                            <input type="password" id="loginPassword" placeholder="Nhập mật khẩu" required>
-                            <button type="button" class="toggle-password">
-                                <i class="material-icons">visibility_off</i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="form-options">
-                        <div class="remember-me">
-                            <input type="checkbox" id="rememberMe">
-                            <label for="rememberMe">Ghi nhớ đăng nhập</label>
-                        </div>
-                        <button type="button" id="forgotPasswordBtn">Quên mật khẩu?</button>
-                    </div>
-                    <button type="submit" class="auth-btn">Đăng nhập</button>
-                </form>
-                <div class="social-login">
-                    <p>Hoặc đăng nhập với</p>
-                    <div class="social-buttons">
-                        <button class="social-btn facebook">
-                            <i class="material-icons">facebook</i>
-                            Facebook
-                        </button>
-                        <button class="social-btn google">
-                            <img src="/DA_ADMIN_TEST/app/assets/images/logo-gg.png" alt="Google">
-                            Google
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Register Form -->
-            <div class="auth-form" id="registerForm">
-                <h2>Đăng ký</h2>
-                <form>
-                    <div class="form-group">
-                        <label for="registerName">Họ <span class="required">*</span></label>
-                        <input type="text" id="registerName" placeholder="Họ" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="registerName">Tên <span class="required">*</span></label>
-                        <input type="text" id="registerName" placeholder="Tên" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="registerPhone">Số điện thoại <span class="required">*</span></label>
-                        <input type="tel" id="registerPhone" placeholder="Số điện thoại" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="registerEmail">Email <span class="required">*</span></label>
-                        <input type="email" id="registerEmail" placeholder="Email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="registerPassword">Mật khẩu <span class="required">*</span></label>
-                        <div class="password-input">
-                            <input type="password" id="registerPassword" placeholder="Mật khẩu" required>
-                            <button type="button" class="toggle-password">
-                                <i class="material-icons">visibility_off</i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="form-options">
-                        <div class="remember-me">
-                            <input type="checkbox" id="agreeTerms" required>
-                            <label for="agreeTerms">Tôi đồng ý với <a href="#">Điều khoản dịch vụ</a> và <a
-                                    href="#">Chính sách bảo mật</a></label>
-                        </div>
-                    </div>
-                    <button type="submit" class="auth-btn">Đăng ký</button>
-                </form>
-                <div class="social-login">
-                    <p>Hoặc đăng ký với</p>
-                    <div class="social-buttons">
-                        <button class="social-btn facebook">
-                            <i class="material-icons">facebook</i>
-                            Facebook
-                        </button>
-                        <button class="social-btn google">
-                            <img src="/DA_ADMIN_TEST/app/assets/images/logo-gg.png" alt="Google">
-                            Google
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Forgot Password Form -->
-            <div class="auth-form" id="forgotPasswordForm">
-                <h2>Quên mật khẩu</h2>
-                <!-- <p></p> -->
-                <form>
-                    <div class="form-group">
-                        <label for="forgotEmail">Vui lòng nhập email đã đăng ký để đặt lại mật khẩu. <span
-                                class="required">*</span></label>
-                        <input type="email" id="forgotEmail" placeholder="Nhập email của bạn" required>
-                    </div>
-                    <button type="submit" class="auth-btn">Gửi yêu cầu</button>
-                    <button type="button" class="back-to-login">Quay lại đăng nhập</button>
-                </form>
-            </div>
-        </div>
-    </div>
+    <?php
+    include 'app/views/auth.php';
+    ?>
