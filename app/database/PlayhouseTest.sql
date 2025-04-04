@@ -274,6 +274,8 @@ CREATE TABLE TaiKhoan (
     trangThaiTK_id INT NOT NULL,
     ngayTao DATETIME,
     lanDangNhapCuoi DATETIME,
+    reset_token VARCHAR(255),
+    reset_token_expiry datetime,
     CONSTRAINT FK_TaiKhoan_NguoiDung FOREIGN KEY (nguoiDung_id) REFERENCES NguoiDung(id),
     CONSTRAINT FK_TaiKhoan_TrangThaiTK FOREIGN KEY (trangThaiTK_id) REFERENCES TrangThaiTK(id)
 );
@@ -375,7 +377,7 @@ select * from SanPham;
 
 delete from SanPham where id=2;
 
-select * from nguoidung;
+	
 select * from taikhoan;
 select * from chitietvaitro;
 select * from giohang;

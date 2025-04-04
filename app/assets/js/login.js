@@ -30,6 +30,7 @@ document.addEventListener('DOMContentLoaded', function() {
         document.body.style.overflow = 'hidden';
     });
     
+    
     // Close auth modal
     closeAuthModal.addEventListener('click', function() {
         authModal.classList.remove('active');
@@ -137,7 +138,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 body: JSON.stringify(payload)
             });
             const data = await res.json();
-            // console.log('Toàn bộ dữ liệu:', data);
+            //console.log('Toàn bộ dữ liệu:', data);
             // console.log('Giá trị của data.role.id:', data.data.role.id);
             
         showMessage('loginForm', data.message, res.ok);
@@ -151,6 +152,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Nếu là Quản trị viên hoặc Nhân viên
                 showMessage('loginForm', 'Đang chuyển hướng đến trang quản trị...', true);
                 setTimeout(() => {
+                    console.log('Toàn bộ dữ liệu:', data);
                     window.location.href = '/DA_ADMIN_TEST/Admin/Dashboard';
                 }, 2000); // Delay chút để hiển thị thông báo
                 }
@@ -180,10 +182,12 @@ document.addEventListener('DOMContentLoaded', function() {
         const avatar = localStorage.getItem('anhDaiDien') || '/DA_ADMIN_TEST/app/assets/images/UserDefault.png';
         // Cập nhật nội dung của nút tài khoản để hiển thị ảnh và tên người dùng
         userBtn.innerHTML = `<img src="${avatar}" alt="User">`;
+        const avatarOver = localStorage.getItem('anhDaiDien') || '/DA_ADMIN_TEST/app/assets/images/UserDefault.png';
+        userBtnOverlay.innerHTML = `<img src="${avatarOver}" alt="User">`;
         // Thêm event cho nút tài khoản: chuyển hướng tới trang thông tin cá nhân
-        userBtn.addEventListener('click', function() {
-            window.location.href = '/DA_ADMIN_TEST/';
-        });
+        // userBtn.addEventListener('click', function() {
+        //     window.location.href = '/DA_ADMIN_TEST/';
+        // });
     }  
     // Kiểm tra trạng thái đăng nhập qua token trong localStorage
     const token = localStorage.getItem('token');
@@ -200,8 +204,13 @@ document.addEventListener('DOMContentLoaded', function() {
         userBtn.addEventListener('click', function() {
             authModal.classList.add('active');
             document.body.style.overflow = 'hidden';
+        });    
+        userBtnOverlay.addEventListener('click', function() {
+            authModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
         });
     }
+    
     // Xử lý đăng ký
     document.querySelector('#registerForm form').addEventListener('submit', async function(e) {
         e.preventDefault();
@@ -288,7 +297,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     // Xử lý sự kiện đăng xuất
     const logoutBtn = document.getElementById('logoutLink');
-
+    const logoutBtnOver = document.getElementById('logoutLinkOver');
     logoutBtn.addEventListener('click', function() {
         // Xóa thông tin đăng nhập khỏi localStorage
         localStorage.clear();
@@ -310,6 +319,27 @@ document.addEventListener('DOMContentLoaded', function() {
         // Nếu không gửi yêu cầu đến server, chuyển hướng người dùng về trang chủ ngay lập tức
         // window.location.href = '/DA_ADMIN_TEST/';
     });  
+    logoutBtnOver.addEventListener('click', function() {
+        // Xóa thông tin đăng nhập khỏi localStorage
+        localStorage.clear();
+
+        // Nếu cần gửi yêu cầu đến server để hủy phiên làm việc, bạn có thể bỏ comment đoạn code bên dưới:
+        fetch('/DA_ADMIN_TEST/account/logout', { method: 'POST' })
+            .then(res => res.json())
+            .then(data => {
+                console.log(data.message);
+                // Chuyển hướng sau khi đăng xuất thành công
+                window.location.href = '/DA_ADMIN_TEST/';
+            })
+            .catch(error => {
+                console.error('Lỗi:', error);
+                // Trong trường hợp có lỗi, chuyển hướng về trang chủ
+                window.location.href = '/DA_ADMIN_TEST/';
+            });
+
+        // Nếu không gửi yêu cầu đến server, chuyển hướng người dùng về trang chủ ngay lập tức
+        // window.location.href = '/DA_ADMIN_TEST/';
+    }); 
     // Helper function để hiển thị thông báo (thành công hoặc lỗi) trong form
     function showMessage(formId, message, isSuccess) {
         // Xóa thông báo hiện có

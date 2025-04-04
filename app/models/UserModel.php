@@ -538,5 +538,75 @@ public function deleteUser($accountId)
         return ['success' => false, 'message' => 'Xoá tài khoản thất bại'];
     }
 }
-
+    // Yêu cầu đặt lại mật khẩu
+    public function requestPasswordReset($email)
+    {
+        try {
+            // Kiểm tra email có tồn tại trong hệ thống không
+            $query = "SELECT * FROM " . $this->table_name . " WHERE email = :email";
+            $stmt = $this->conn->prepare($query);
+            $stmt->bindParam(':email', $email);
+            $stmt->execute();
+            
+            $user = $stmt->fetch(PDO::FETCH_OBJ);
+            
+            if (!$user) {
+                return [
+                    'success' => false,
+                    'message' => 'Email không tồn tại trong hệ thống'
+                ];
+            }
+            
+            // Tạo token đặt lại mật khẩu (sử dụng mã ngẫu nhiên)
+            $resetToken = bin2hex(random_bytes(32));
+            $resetTokenExpiry = date('Y-m-d H:i:s', strtotime('+1 hour')); // Hết hạn sau 1 giờ
+            
+            // Lưu token vào database (giả sử bảng có các cột reset_token và reset_token_expiry)
+            $updateQuery = "UPDATE " . $this->table_name . " SET reset_token = :reset_token, reset_token_expiry = :reset_token_expiry WHERE email = :email";
+            $updateStmt = $this->conn->prepare($updateQuery);
+            $updateStmt->bindParam(':reset_token', $resetToken);
+            $updateStmt->bindParam(':reset_token_expiry', $resetTokenExpiry);
+            $updateStmt->bindParam(':email', $email);
+            
+            $updateStmt->execute();
+            
+            if ($updateStmt->rowCount() === 0) {
+                return [
+                    'success' => false,
+                    'message' => 'Không thể tạo yêu cầu đặt lại mật khẩu'
+                ];
+            }
+            
+            // Gửi email chứa liên kết đặt lại mật khẩu
+            $resetLink = "http://" . $_SERVER['HTTP_HOST'] . "/DA_ADMIN_TEST/reset-password?token=" . $resetToken;
+            
+            // Nội dung email
+            $subject = "Đặt lại mật khẩu - Cửa hàng của chúng tôi";
+            $message = "Xin chào,\n\n";
+            $message .= "Bạn đã yêu cầu đặt lại mật khẩu cho tài khoản của mình. Vui lòng nhấp vào liên kết sau để đặt lại mật khẩu:\n\n";
+            $message .= $resetLink . "\n\n";
+            $message .= "Liên kết này có hiệu lực trong 1 giờ.\n\n";
+            $message .= "Nếu bạn không yêu cầu đặt lại mật khẩu, vui lòng bỏ qua email này.\n\n";
+            $message .= "Trân trọng,\n";
+            $message .= "Đội ngũ hỗ trợ";
+            
+            $headers = "From: support@yourstore.com\r\n";
+            
+            // Gửi email (trong môi trường thực tế, hãy bật hàm mail)
+            mail($email, $subject, $message, $headers);
+            
+            // Trả về thành công (có thể hiển thị link reset để debug, xóa ở môi trường production)
+            return [
+                'success' => true,
+                'message' => 'Yêu cầu đặt lại mật khẩu đã được gửi đến email của bạn. Vui lòng kiểm tra hộp thư đến.',
+                'reset_link' => $resetLink // Debug: xóa khi deploy thực tế
+            ];
+            
+        } catch (Exception $e) {
+            return [
+                'success' => false,
+                'message' => 'Đã xảy ra lỗi: ' . $e->getMessage()
+            ];
+        }
+    }
 }

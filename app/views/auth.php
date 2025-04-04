@@ -119,7 +119,7 @@
         </div>
 
         <!-- Forgot Password Form -->
-        <div class="auth-form" id="forgotPasswordForm" style="display:none;">
+        <div class="auth-form" id="forgotPasswordForm">
             <h2>Quên mật khẩu</h2>
             <form id="forgotPasswordFormElement">
                 <div class="form-group">

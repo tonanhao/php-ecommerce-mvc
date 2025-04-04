@@ -262,7 +262,7 @@
         }
 
         .animation-container {
-            height: 100px;
+            /* height: 100px; */
             margin: 20px 0;
             overflow: hidden;
         }
@@ -368,9 +368,19 @@
             color: #333;
             padding: 12px 16px;
             text-decoration: none;
-            display: block;
+            display: flex;
+            /* Chuyển sang flexbox */
+            align-items: center;
+            /* Căn giữa icon và chữ */
+            gap: 8px;
+            /* Khoảng cách giữa icon và chữ */
         }
-
+        .dropdownAccount-content>i {
+            font-size: 16px;
+            /* Kích thước icon */
+            color: #333;
+            /* Màu icon */
+        }
         /* Hiệu ứng khi hover vào liên kết */
         .dropdownAccount-content a:hover {
             background-color: #f1f1f1;
@@ -463,7 +473,8 @@
                         </button>
                         <div class="dropdownAccount-content">
                             <a href="/DA_ADMIN_TEST/tai-khoan/thong-tin">Thông tin cá nhân</a>
-                            <a href="/DA_ADMIN_TEST/account/logout" id="logoutLink">Đăng xuất</a>
+                            <a href="/DA_ADMIN_TEST/account/logout" id="logoutLink"><i class="material-icons">logout</i>
+                                Đăng xuất</a>
                         </div>
                     </div>
                     <?php
@@ -575,9 +586,15 @@
                 <button class="icon-btn btn-search" id="toggleSearch" title="Tìm kiếm">
                     <img src="/DA_ADMIN_TEST/app/assets/images/search.png" alt="Search">
                 </button>
-                <button class="icon-btn" id="userBtnOverlay" title="Tài khoản">
-                    <img src="/DA_ADMIN_TEST/app/assets/images/user.png" alt="User">
-                </button>
+                <div class="dropdownAccount">
+                    <button class="icon-btn" id="userBtnOverlay" title="Tài khoản">
+                        <img src="/DA_ADMIN_TEST/app/assets/images/user.png" alt="User">
+                    </button>
+                    <div class="dropdownAccount-content">
+                        <a href="/DA_ADMIN_TEST/tai-khoan/thong-tin">Thông tin cá nhân</a>
+                        <a href="/DA_ADMIN_TEST/account/logout" id="logoutLinkOver"><i class="material-icons">logout</i> Đăng xuất</a>
+                    </div>
+                </div>
                 <button class="icon-btn" title="Yêu thích">
                     <a href="/DA_ADMIN_TEST/yeu-thich"><img src="/DA_ADMIN_TEST/app/assets/images/heart.png"
                             alt="Heart"></a>

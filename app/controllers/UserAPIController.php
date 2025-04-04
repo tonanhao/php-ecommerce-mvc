@@ -101,6 +101,10 @@ class UserAPIController
         $result = $this->userModel->login($data->tenDangNhap, $data->matKhau);
         
         if ($result['success']) {
+            // Lưu thông tin user vào session
+            $_SESSION['user_id'] = $result['user_id'];
+            $_SESSION['username'] = $data->tenDangNhap;
+            $_SESSION['role'] = $result['role'];
             // Tạo token đăng nhập
             $token = $this->auth->generateToken($result['user_id']);
             
@@ -194,7 +198,31 @@ class UserAPIController
             $this->response->sendError('Cập nhật thông tin thất bại', 500);
         }
     }
-
+    // Xử lý quên mật khẩu
+    public function forgotPassword()
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->response->sendError('Phương thức không được hỗ trợ', 405);
+            return;
+        }
+        
+        $data = json_decode(file_get_contents("php://input"));
+        
+        if (empty($data->email)) {
+            $this->response->sendError('Vui lòng nhập địa chỉ email', 400);
+            return;
+        }
+        
+        $result = $this->userModel->requestPasswordReset($data->email);
+        
+        if ($result['success']) {
+            $this->response->sendSuccess([
+                'message' => 'Yêu cầu đặt lại mật khẩu đã được gửi đến email của bạn'
+            ]);
+        } else {
+            $this->response->sendError($result['message'], 400);
+        }
+    }
     // Đổi mật khẩu
     public function changePassword()
     {
