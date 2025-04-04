@@ -151,7 +151,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Nếu là Quản trị viên hoặc Nhân viên
                 showMessage('loginForm', 'Đang chuyển hướng đến trang quản trị...', true);
                 setTimeout(() => {
-                    window.location.href = '/DA_ADMIN_TEST/Admin/';
+                    window.location.href = '/DA_ADMIN_TEST/Admin/Dashboard';
                 }, 2000); // Delay chút để hiển thị thông báo
                 }
             // Kiểm tra role và chuyển hướng tương ứng
