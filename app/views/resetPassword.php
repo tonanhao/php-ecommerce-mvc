@@ -10,6 +10,7 @@
 
                 <div class="card-body">
                     <form id="resetPasswordForm">
+                        <!-- Lấy token từ query string -->
                         <input type="hidden" id="resetToken" value="<?php echo isset($_GET['token']) ? htmlspecialchars($_GET['token']) : ''; ?>">
                         
                         <div class="form-group">
@@ -66,7 +67,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Xử lý gửi form đặt lại mật khẩu
+    // Xử lý gửi form reset password
     resetPasswordForm.addEventListener('submit', async function(e) {
         e.preventDefault();
         
@@ -74,31 +75,29 @@ document.addEventListener('DOMContentLoaded', function() {
         const newPassword = document.getElementById('newPassword').value;
         const confirmPassword = document.getElementById('confirmPassword').value;
         
-        // Kiểm tra dữ liệu
+        // Kiểm tra dữ liệu đầu vào
         if (!resetToken) {
             showMessage('Token đặt lại mật khẩu không hợp lệ', false);
             return;
         }
-        
         if (!newPassword || !confirmPassword) {
             showMessage('Vui lòng nhập đầy đủ thông tin', false);
             return;
         }
-        
         if (newPassword !== confirmPassword) {
             showMessage('Mật khẩu xác nhận không khớp', false);
             return;
         }
-        
-        // Kiểm tra độ mạnh của mật khẩu
         if (newPassword.length < 6) {
             showMessage('Mật khẩu phải có ít nhất 6 ký tự', false);
             return;
         }
         
+        // Tạo payload bao gồm token, newPassword và confirmPassword
         const payload = {
             token: resetToken,
-            newPassword: newPassword
+            newPassword: newPassword,
+            confirmPassword: confirmPassword
         };
         
         try {
@@ -112,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function() {
             showMessage(data.message, res.ok);
             
             if (res.ok) {
-                // Chuyển về trang đăng nhập sau 3 giây
+                // Sau khi đặt lại mật khẩu thành công, chuyển hướng về trang đăng nhập sau 3 giây
                 setTimeout(() => {
                     window.location.href = '/DA_ADMIN_TEST/';
                 }, 3000);
@@ -122,8 +121,25 @@ document.addEventListener('DOMContentLoaded', function() {
             showMessage('Có lỗi xảy ra khi đặt lại mật khẩu', false);
         }
     });
-    
-    // Hiển thị thông báo
+    togglePasswordBtns.forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        // Tìm container cha chứa lớp .input-with-icon
+        const container = this.closest('.input-with-icon');
+        const passwordInput = container.querySelector('input');
+        const icon = this.querySelector('i');
+        
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            icon.textContent = 'visibility';
+        } else {
+            passwordInput.type = 'password';
+            icon.textContent = 'visibility_off';
+        }
+    });
+});
+
+    // Hàm hiển thị thông báo
     function showMessage(message, isSuccess) {
         messageContainer.innerHTML = '';
         
@@ -133,13 +149,11 @@ document.addEventListener('DOMContentLoaded', function() {
         
         messageContainer.appendChild(messageElement);
         
-        // Tự động ẩn thông báo sau 5 giây nếu thành công
+        // Nếu thành công, tự động ẩn thông báo sau 5 giây
         if (isSuccess) {
             setTimeout(() => {
                 messageElement.classList.add('fade-out');
-                setTimeout(() => {
-                    messageContainer.innerHTML = '';
-                }, 500);
+                setTimeout(() => { messageContainer.innerHTML = ''; }, 500);
             }, 5000);
         }
     }
