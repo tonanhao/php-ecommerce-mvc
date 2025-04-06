@@ -96,6 +96,113 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
+
+    // --- VALIDATION HELPER FUNCTIONS ---
+    function showError(input, message) {
+        let errorSpan = input.parentElement.querySelector('.error-message');
+        if (!errorSpan) {
+            errorSpan = document.createElement('span');
+            errorSpan.className = 'error-message';
+            errorSpan.style.color = '#ff3333';
+            errorSpan.style.fontSize = '12px';
+            input.parentElement.appendChild(errorSpan);
+        }
+        errorSpan.textContent = message;
+    }
+
+    function clearError(input) {
+        const errorSpan = input.parentElement.querySelector('.error-message');
+        if (errorSpan) {
+            errorSpan.textContent = '';
+        }
+    }
+
+    // Validate Login Form
+    function validateLoginForm() {
+        const usernameInput = document.getElementById('loginUserName');
+        const passwordInput = document.getElementById('loginPassword');
+        let valid = true;
+        
+        if (!usernameInput.value.trim()) {
+            showError(usernameInput, 'Vui lòng nhập tên đăng nhập.');
+            valid = false;
+        } else {
+            clearError(usernameInput);
+        }
+        if (!passwordInput.value.trim()) {
+            showError(passwordInput, 'Vui lòng nhập mật khẩu.');
+            valid = false;
+        } else {
+            clearError(passwordInput);
+        }
+        return valid;
+    }
+
+    // Validate Register Form
+    function validateRegisterForm() {
+        const usernameInput = document.getElementById('regTenDangNhap');
+        const fullNameInput = document.getElementById('regHoTen');
+        const dobInput = document.getElementById('regNgaySinh');
+        const addressInput = document.getElementById('regDiaChi');
+        const phoneInput = document.getElementById('regSoDienThoai');
+        const emailInput = document.getElementById('regEmail');
+        const passwordInput = document.getElementById('regMatKhau');
+        const agreeTerms = document.getElementById('agreeTerms');
+        let valid = true;
+
+        if (!usernameInput.value.trim()) {
+            showError(usernameInput, 'Tên đăng nhập là bắt buộc.');
+            valid = false;
+        } else { clearError(usernameInput); }
+
+        if (!fullNameInput.value.trim()) {
+            showError(fullNameInput, 'Họ và tên là bắt buộc.');
+            valid = false;
+        } else { clearError(fullNameInput); }
+
+        // Ngày sinh, địa chỉ có thể để trống tùy yêu cầu
+        // Kiểm tra số điện thoại (ví dụ: 10-11 chữ số)
+        const phoneRegex = /^\d{10,11}$/;
+        if (!phoneInput.value.trim() || !phoneRegex.test(phoneInput.value.trim())) {
+            showError(phoneInput, 'Số điện thoại không hợp lệ.');
+            valid = false;
+        } else { clearError(phoneInput); }
+
+        // Email
+        if (!emailInput.value.trim() || !emailInput.checkValidity()) {
+            showError(emailInput, 'Email không hợp lệ.');
+            valid = false;
+        } else { clearError(emailInput); }
+
+        // Kiểm tra mật khẩu:
+        // - Tối thiểu 6 ký tự
+        // - Ít nhất 1 chữ in hoa, 1 chữ số và 1 ký tự đặc biệt
+        const password = passwordInput.value.trim();
+        const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]).{6,}$/;
+        if (!password || !passwordRegex.test(password)) {
+            showError(passwordInput, 'Mật khẩu phải có ít nhất 6 ký tự, chứa 1 chữ in hoa, 1 số và 1 ký tự đặc biệt.');
+            valid = false;
+        } else { 
+            clearError(passwordInput); 
+        }
+        if (!agreeTerms.checked) {
+            showError(agreeTerms, 'Bạn phải đồng ý với điều khoản dịch vụ.');
+            valid = false;
+        } else { clearError(agreeTerms); }
+
+        return valid;
+    }
+
+    // Validate Forgot Password Form
+    function validateForgotPasswordForm() {
+        const emailInput = document.getElementById('forgotEmail');
+        let valid = true;
+        if (!emailInput.value.trim() || !emailInput.checkValidity()) {
+            showError(emailInput, 'Vui lòng nhập email hợp lệ.');
+            valid = false;
+        } else { clearError(emailInput); }
+        return valid;
+    }   
     // Hàm hiển thị thông báo (sử dụng trong login và các form khác)
     function showMessage(formId, message, isSuccess) {
         const existing = document.querySelector(`#${formId} .form-message`);
@@ -123,14 +230,16 @@ document.addEventListener('DOMContentLoaded', function() {
     // --- Xử lý đăng nhập ---
     document.querySelector('#loginForm form').addEventListener('submit', async function(e) {
         e.preventDefault();
-
+        if (!validateLoginForm()) {
+            return;
+        }
         const tenDangNhap = document.getElementById('loginUserName').value;
         const matKhau = document.getElementById('loginPassword').value;
 
-        if (!tenDangNhap || !matKhau) {
-            showFormError('loginForm', 'Vui lòng điền đầy đủ thông tin');
-            return;
-        }
+        // if (!tenDangNhap || !matKhau) {
+        //     showFormError('loginForm', 'Vui lòng điền đầy đủ thông tin');
+        //     return;
+        // }
 
         const payload = { tenDangNhap, matKhau };
 
@@ -234,6 +343,9 @@ document.addEventListener('DOMContentLoaded', function() {
     // Xử lý đăng ký
     document.querySelector('#registerForm form').addEventListener('submit', async function(e) {
         e.preventDefault();
+        if (!validateRegisterForm()) {
+            return;
+        }
         const form = e.target;
         const payload = {
             tenDangNhap: document.getElementById('regTenDangNhap').value,
@@ -245,11 +357,11 @@ document.addEventListener('DOMContentLoaded', function() {
             matKhau: document.getElementById('regMatKhau').value
         };
         
-        // Kiểm tra đồng ý với điều khoản
-        if (!document.getElementById('agreeTerms').checked) {
-            showFormError('registerForm', 'Vui lòng đồng ý với điều khoản dịch vụ');
-            return;
-        }
+        // // Kiểm tra đồng ý với điều khoản
+        // if (!document.getElementById('agreeTerms').checked) {
+        //     showFormError('registerForm', 'Vui lòng đồng ý với điều khoản dịch vụ');
+        //     return;
+        // }
         
         // // Nếu có file upload ảnh đại diện, chuyển sang base64
         // const fileInput = document.getElementById('regAnhDaiDien');
@@ -287,11 +399,14 @@ document.addEventListener('DOMContentLoaded', function() {
     // Xử lý quên mật khẩu
     document.querySelector('#forgotPasswordForm form').addEventListener('submit', async function(e) {
         e.preventDefault();
-        const email = document.getElementById('forgotEmail').value;
-        if (!email) {
-            showFormError('forgotPasswordForm', 'Vui lòng nhập email');
+        if (!validateForgotPasswordForm()) {
             return;
         }
+        const email = document.getElementById('forgotEmail').value;
+        // if (!email) {
+        //     showFormError('forgotPasswordForm', 'Vui lòng nhập email');
+        //     return;
+        // }
         const payload = { email };
         try {
             const res = await fetch('/DA_ADMIN_TEST/account/forgotPassword', {

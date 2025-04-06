@@ -64,11 +64,11 @@
                     <input type="text" name="hoTen" id="regHoTen" placeholder="Họ và tên" required>
                 </div>
                 <div class="form-group">
-                    <label for="regNgaySinh">Ngày sinh:</label>
+                    <label for="regNgaySinh">Ngày sinh: <span class="required">*</span></label>
                     <input type="date" name="ngaySinh" id="regNgaySinh">
                 </div>
                 <div class="form-group">
-                    <label for="regDiaChi">Địa chỉ:</label>
+                    <label for="regDiaChi">Địa chỉ: <span class="required">*</span></label>
                     <input type="text" name="diaChi" id="regDiaChi" placeholder="Địa chỉ">
                 </div>
                 <div class="form-group">
