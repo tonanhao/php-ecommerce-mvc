@@ -274,7 +274,30 @@ class UserModel
             return null;
         }
     }
-
+    public function getAccountByUsername($username)
+    {
+        try {
+            $query = "SELECT t.id, t.tenDangNhap, t.email, t.soDienThoai, t.ngayTao, t.lanDangNhapCuoi,
+                             n.id as nguoiDung_id, n.hoTen, n.ngaySinh, n.diaChi, n.anhDaiDien, n.diemTichLuy, 
+                             s.tenTrangThai as trangThaiTaiKhoan,
+                             v.id as vaiTro_id, v.tenVaiTro
+                      FROM " . $this->table_name . " t
+                      LEFT JOIN " . $this->user_table . " n ON t.nguoiDung_id = n.id
+                      LEFT JOIN TrangThaiTK s ON t.trangThaiTK_id = s.id
+                      LEFT JOIN ChiTietVaiTro ct ON n.id = ct.nguoiDung_id
+                      LEFT JOIN VaiTro v ON ct.vaiTro_id = v.id
+                      WHERE t.tenDangNhap = :username";
+    
+            $stmt = $this->conn->prepare($query);
+            $stmt->bindParam(':username', $username);
+            $stmt->execute();
+            return $stmt->fetch(PDO::FETCH_OBJ);
+        } catch (PDOException $e) {
+            error_log("Database error: " . $e->getMessage());
+            return null;
+        }
+    }
+    
     // Cập nhật thông tin người dùng
     public function updateUserInfo($nguoiDungId, $hoTen, $ngaySinh, $diaChi, $anhDaiDien = null)
     {

@@ -87,7 +87,10 @@ class UserAPIController
             $this->response->sendError('Phương thức không được hỗ trợ', 405);
             return;
         }
-
+        // Khởi tạo session nếu chưa có
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
         // Lấy dữ liệu từ request
         $data = json_decode(file_get_contents("php://input"));
 

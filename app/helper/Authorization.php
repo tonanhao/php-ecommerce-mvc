@@ -110,7 +110,22 @@ class Authorization
         // Kiểm tra vai trò Admin (ID 1)
         return $role && $role->id == 1;
     }
-    
+    // Kiểm tra người dùng có phải là Nhân Viên
+    public function isNhanVien($userId)
+    {
+        // Lấy thông tin người dùng
+        $user = $this->userModel->getUserById($userId);
+        
+        if (!$user) {
+            return false;
+        }
+        
+        // Lấy vai trò của người dùng
+        $role = $this->userModel->getUserRole($user->nguoiDung_id);
+        
+        // Kiểm tra vai trò Admin (ID 1)
+        return $role && $role->id == 2;
+    }
     // Mã hóa base64url
     private function base64UrlEncode($data)
     {

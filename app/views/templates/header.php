@@ -390,7 +390,6 @@
         .dropdownAccount:hover .dropdownAccount-content {
             display: block;
         }
-
         /* Tùy chỉnh thêm cho nút (nếu cần) */
         .icon-btn {
             background: none;
@@ -590,7 +589,7 @@
                     <button class="icon-btn" id="userBtnOverlay" title="Tài khoản">
                         <img src="/DA_ADMIN_TEST/app/assets/images/user.png" alt="User">
                     </button>
-                    <div class="dropdownAccount-content">
+                    <div class="dropdownAccount-content user2">
                         <a href="/DA_ADMIN_TEST/tai-khoan/thong-tin">Thông tin cá nhân</a>
                         <a href="/DA_ADMIN_TEST/account/logout" id="logoutLinkOver"><i class="material-icons">logout</i> Đăng xuất</a>
                     </div>
