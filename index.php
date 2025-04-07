@@ -20,8 +20,10 @@ if (isset($url[0]) && strtolower($url[0]) === 'gioi-thieu') {
 }
 
 // 2. Route cho trang thanh toán giỏ hàng: /gio-hang/thanh-toan
-if (isset($url[0]) && strtolower($url[0]) === 'gio-hang' 
-    && isset($url[1]) && strtolower($url[1]) === 'thanh-toan') {
+if (
+    isset($url[0]) && strtolower($url[0]) === 'gio-hang'
+    && isset($url[1]) && strtolower($url[1]) === 'thanh-toan'
+) {
     $controllerName = 'CheckoutController';
     $action = isset($url[2]) && $url[2] !== '' ? $url[2] : 'index';
     $controllerPath = 'app/controllers/CheckoutController.php';
@@ -35,8 +37,8 @@ else if (isset($url[0]) && strtolower($url[0]) === 'gio-hang') {
 // 4. Route cho trang quản trị (admin): /admin/...
 else if (isset($url[0]) && strtolower($url[0]) === 'admin') {
     array_shift($url);
-    $controllerName = isset($url[0]) && $url[0] !== '' 
-        ? ucfirst($url[0]) . 'Controller' 
+    $controllerName = isset($url[0]) && $url[0] !== ''
+        ? ucfirst($url[0]) . 'Controller'
         : 'ProductController';
     $action = isset($url[1]) && $url[1] !== '' ? $url[1] : 'index';
     $controllerPath = 'app/controllers/admin/' . $controllerName . '.php';
@@ -54,8 +56,10 @@ else if (isset($url[0]) && strtolower($url[0]) === 'kiem-tra-don-hang') {
     $controllerPath = 'app/controllers/CheckOrderController.php';
 }
 // 7. Route cho chức năng "Mua ngay": /san-pham/mua-ngay hoặc /san-pham/mua-ngay/thanh-toan/...
-else if (isset($url[0]) && strtolower($url[0]) === 'san-pham' 
-    && isset($url[1]) && strtolower($url[1]) === 'mua-ngay') {
+else if (
+    isset($url[0]) && strtolower($url[0]) === 'san-pham'
+    && isset($url[1]) && strtolower($url[1]) === 'mua-ngay'
+) {
 
     $controllerName = 'CheckoutController';
     // Nếu có phần thứ 3 và nó là "thanh-toan"
@@ -69,11 +73,13 @@ else if (isset($url[0]) && strtolower($url[0]) === 'san-pham'
 }
 
 // Route cho trang chi tiết sản phẩm: /san-pham/chi-tiet-san-pham/...
-else if (isset($url[0]) && strtolower($url[0]) === 'san-pham' 
-    && isset($url[1]) && strtolower($url[1]) === 'chi-tiet-san-pham') {
-    
+else if (
+    isset($url[0]) && strtolower($url[0]) === 'san-pham'
+    && isset($url[1]) && strtolower($url[1]) === 'chi-tiet-san-pham'
+) {
+
     $controllerName = 'ProductDetailController';
-    
+
     // Nếu phần thứ ba của URL là số (ID sản phẩm), đặt action là "index"
     if (isset($url[2]) && is_numeric($url[2])) {
         $action = 'index';
@@ -81,7 +87,7 @@ else if (isset($url[0]) && strtolower($url[0]) === 'san-pham'
         // Nếu phần thứ ba không phải là số, dùng nó làm action (hoặc mặc định "index")
         $action = isset($url[2]) && $url[2] != '' ? $url[2] : 'index';
     }
-    
+
     $controllerPath = 'app/controllers/ProductDetailController.php';
 }
 
@@ -99,14 +105,20 @@ else if (isset($url[0]) && strtolower($url[0]) === 'trang-chu') {
 }
 // 11. Route cho tài khoản: /account/...
 else if (isset($url[0]) && strtolower($url[0]) === 'account') {
-    $controllerName = 'UserAPIController';
-    // Sửa default action từ 'index' thành 'showLoginForm' vì AccountController không có method index()
-    $action = isset($url[1]) && $url[1] !== '' ? $url[1] : 'showLoginForm';
-    $controllerPath = 'app/controllers/UserAPIController.php';
+    if (isset($url[1]) && strtolower($url[1]) === 'profile') {
+        $controllerName = 'UserAPIController';
+        $action = 'showProfilePage';
+        $controllerPath = 'app/controllers/UserAPIController.php';
+    } else {
+        $controllerName = 'UserAPIController';
+        // Sửa default action từ 'index' thành 'showLoginForm' vì AccountController không có method index()
+        $action = isset($url[1]) && $url[1] !== '' ? $url[1] : 'showLoginForm';
+        $controllerPath = 'app/controllers/UserAPIController.php';
+    }
 }
 // 10. Mặc định: nếu không khớp với các điều kiện trên, chuyển đến HomeController
 else {
-    $controllerName = isset($url[0]) && $url[0] !== '' 
+    $controllerName = isset($url[0]) && $url[0] !== ''
         ? ucfirst($url[0]) . 'Controller'
         : 'HomeController';
     $action = isset($url[1]) && $url[1] !== '' ? $url[1] : 'index';

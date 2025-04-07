@@ -495,12 +495,69 @@ document.addEventListener('DOMContentLoaded', function() {
     //         div.remove();
     //     }, 3000);
     // }
-    
-    // Helper function hiển thị lỗi
-    function showFormError(formId, message) {
-        showMessage(formId, message, false);
+    // Hàm lấy thông tin profile và cập nhật UI
+// Hàm lấy thông tin profile và cập nhật UI
+function loadUserProfile() {
+    const token = localStorage.getItem('token');
+    if (!token) {
+        // Nếu chưa đăng nhập, chuyển hướng về trang đăng nhập
+        window.location.href = '/DA_ADMIN_TEST/account/login';
+        return;
     }
-});
+    fetch('/DA_ADMIN_TEST/account/profile', {
+        method: 'GET',
+        headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`  // Gửi token trong header
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Nếu thành công, hiển thị thông tin người dùng
+            const profileContainer = document.getElementById('profileContainer');
+            if (profileContainer) {
+                // Lấy ảnh đại diện từ localStorage nếu có, dùng ảnh mặc định nếu không
+                const avatar = localStorage.getItem('anhDaiDien') || '/DA_ADMIN_TEST/app/assets/images/UserDefault.png';
+                profileContainer.innerHTML = `
+                    <h2>Thông tin cá nhân</h2>
+                    <div class="profile-info">
+                        <img src="${avatar}" alt="Avatar" class="profile-avatar" />
+                        <div class="profile-details">
+                            <p><strong>Họ và tên:</strong> ${data.data.hoTen || 'Chưa cập nhật'}</p>
+                            <p><strong>Email:</strong> ${data.data.email || 'Chưa cập nhật'}</p>
+                            <p><strong>Số điện thoại:</strong> ${data.data.soDienThoai || 'Chưa cập nhật'}</p>
+                            <p><strong>Địa chỉ:</strong> ${data.data.diaChi || 'Chưa cập nhật'}</p>
+                            <p><strong>Ngày sinh:</strong> ${data.data.ngaySinh || 'Chưa cập nhật'}</p>
+                        </div>
+                    </div>
+                `;
+            }
+        } else {
+            console.error('Lỗi khi lấy thông tin profile:', data.message);
+            if (data.message === 'Không có quyền truy cập') {
+                localStorage.clear();
+                window.location.href = '/DA_ADMIN_TEST/account/login';
+            }
+        }
+    })
+    .catch(error => {
+        console.error('Có lỗi khi fetch profile:', error);
+    });
+}
+
+
+    // Kiểm tra nếu trang có phần tử hiển thị profile, thì load thông tin cá nhân
+    if (document.getElementById('profileContainer')) {
+        loadUserProfile();
+    }
+
+
+        // Helper function hiển thị lỗi
+        function showFormError(formId, message) {
+            showMessage(formId, message, false);
+        }
+    });
 
 // Thêm keyframes cho animation (có thể thêm vào file CSS)
 document.head.insertAdjacentHTML('beforeend', `

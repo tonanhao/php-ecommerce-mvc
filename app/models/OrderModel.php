@@ -32,7 +32,7 @@ class OrderModel
                   LEFT JOIN " . $this->order_status_table . " ttdh ON ttvc.trangThaiDonHang_id = ttdh.id
                   LEFT JOIN " . $this->payment_status_table . " tttt ON tt.trangThaiThanhToan_id = tttt.id
                   ORDER BY dh.id DESC";
-        
+
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -56,7 +56,7 @@ class OrderModel
                   LEFT JOIN " . $this->payment_status_table . " tttt ON tt.trangThaiThanhToan_id = tttt.id
                   JOIN " . $this->account_table . " tk ON nd.id = tk.nguoiDung_id
                   WHERE dh.id = :id LIMIT 1";
-        
+
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
@@ -81,14 +81,14 @@ class OrderModel
     public function createOrder($nguoiDung_id, $maVanDon = null)
     {
         $this->conn->beginTransaction();
-        
+
         try {
             $query = "INSERT INTO " . $this->table_name . " (nguoiDung_id, maVanDon) VALUES (:nguoiDung_id, :maVanDon)";
             $stmt = $this->conn->prepare($query);
             $stmt->bindParam(':nguoiDung_id', $nguoiDung_id, PDO::PARAM_INT);
             $stmt->bindParam(':maVanDon', $maVanDon);
             $stmt->execute();
-            
+
             $orderId = $this->conn->lastInsertId();
             $this->conn->commit();
             return $orderId;
@@ -103,11 +103,11 @@ class OrderModel
     {
         $tongTien = $soLuong * $gia;
         $ngayTao = date('Y-m-d');
-        
+
         $query = "INSERT INTO " . $this->detail_table . " 
                   (donHang_id, sanPham_id, soLuong, gia, tongTien, ghiChu, ngayTao) 
                   VALUES (:donHang_id, :sanPham_id, :soLuong, :gia, :tongTien, :ghiChu, :ngayTao)";
-        
+
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':donHang_id', $donHang_id, PDO::PARAM_INT);
         $stmt->bindParam(':sanPham_id', $sanPham_id, PDO::PARAM_INT);
@@ -116,7 +116,7 @@ class OrderModel
         $stmt->bindParam(':tongTien', $tongTien, PDO::PARAM_STR);
         $stmt->bindParam(':ghiChu', $ghiChu);
         $stmt->bindParam(':ngayTao', $ngayTao);
-        
+
         return $stmt->execute();
     }
 
@@ -126,7 +126,7 @@ class OrderModel
         $query = "INSERT INTO " . $this->shipping_table . " 
                   (donHang_id, trangThaiDonHang_id, hoTenNguoiNhan, soDienThoaiNhanHang, diaChiGiaoNhan, phiVanChuyen, ngayGiaoDuKien, maVanDon) 
                   VALUES (:donHang_id, :trangThaiDonHang_id, :hoTenNguoiNhan, :soDienThoaiNhanHang, :diaChiGiaoNhan, :phiVanChuyen, :ngayGiaoDuKien, :maVanDon)";
-        
+
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':donHang_id', $donHang_id, PDO::PARAM_INT);
         $stmt->bindParam(':trangThaiDonHang_id', $trangThaiDonHang_id, PDO::PARAM_INT);
@@ -136,7 +136,7 @@ class OrderModel
         $stmt->bindParam(':phiVanChuyen', $phiVanChuyen, PDO::PARAM_STR);
         $stmt->bindParam(':ngayGiaoDuKien', $ngayGiaoDuKien);
         $stmt->bindParam(':maVanDon', $maVanDon);
-        
+
         return $stmt->execute();
     }
 
@@ -144,11 +144,11 @@ class OrderModel
     public function addPaymentInfo($donHang_id, $trangThaiThanhToan_id, $phuongThucThanhToan, $soTien, $maGiaoDich = null)
     {
         $ngayThanhToan = date('Y-m-d H:i:s');
-        
+
         $query = "INSERT INTO " . $this->payment_table . " 
                   (donHang_id, trangThaiThanhToan_id, phuongThucThanhToan, soTien, ngayThanhToan, maGiaoDich) 
                   VALUES (:donHang_id, :trangThaiThanhToan_id, :phuongThucThanhToan, :soTien, :ngayThanhToan, :maGiaoDich)";
-        
+
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':donHang_id', $donHang_id, PDO::PARAM_INT);
         $stmt->bindParam(':trangThaiThanhToan_id', $trangThaiThanhToan_id, PDO::PARAM_INT);
@@ -156,7 +156,7 @@ class OrderModel
         $stmt->bindParam(':soTien', $soTien, PDO::PARAM_STR);
         $stmt->bindParam(':ngayThanhToan', $ngayThanhToan);
         $stmt->bindParam(':maGiaoDich', $maGiaoDich);
-        
+
         return $stmt->execute();
     }
 
@@ -166,11 +166,11 @@ class OrderModel
         $query = "UPDATE " . $this->shipping_table . " 
                   SET trangThaiDonHang_id = :trangThaiDonHang_id 
                   WHERE donHang_id = :donHang_id";
-        
+
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':donHang_id', $donHang_id, PDO::PARAM_INT);
         $stmt->bindParam(':trangThaiDonHang_id', $trangThaiDonHang_id, PDO::PARAM_INT);
-        
+
         return $stmt->execute();
     }
 
@@ -179,21 +179,21 @@ class OrderModel
     {
         $query = "UPDATE " . $this->payment_table . " 
                   SET trangThaiThanhToan_id = :trangThaiThanhToan_id";
-        
+
         if ($maGiaoDich) {
             $query .= ", maGiaoDich = :maGiaoDich, ngayThanhToan = NOW()";
         }
-        
+
         $query .= " WHERE donHang_id = :donHang_id";
-        
+
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':donHang_id', $donHang_id, PDO::PARAM_INT);
         $stmt->bindParam(':trangThaiThanhToan_id', $trangThaiThanhToan_id, PDO::PARAM_INT);
-        
+
         if ($maGiaoDich) {
             $stmt->bindParam(':maGiaoDich', $maGiaoDich);
         }
-        
+
         return $stmt->execute();
     }
 
@@ -239,32 +239,32 @@ class OrderModel
     public function deleteOrder($id)
     {
         $this->conn->beginTransaction();
-        
+
         try {
             // Xóa thông tin thanh toán
             $query1 = "DELETE FROM " . $this->payment_table . " WHERE donHang_id = :donHang_id";
             $stmt1 = $this->conn->prepare($query1);
             $stmt1->bindParam(':donHang_id', $id, PDO::PARAM_INT);
             $stmt1->execute();
-            
+
             // Xóa thông tin vận chuyển
             $query2 = "DELETE FROM " . $this->shipping_table . " WHERE donHang_id = :donHang_id";
             $stmt2 = $this->conn->prepare($query2);
             $stmt2->bindParam(':donHang_id', $id, PDO::PARAM_INT);
             $stmt2->execute();
-            
+
             // Xóa chi tiết đơn hàng
             $query3 = "DELETE FROM " . $this->detail_table . " WHERE donHang_id = :donHang_id";
             $stmt3 = $this->conn->prepare($query3);
             $stmt3->bindParam(':donHang_id', $id, PDO::PARAM_INT);
             $stmt3->execute();
-            
+
             // Xóa đơn hàng chính
             $query4 = "DELETE FROM " . $this->table_name . " WHERE id = :id";
             $stmt4 = $this->conn->prepare($query4);
             $stmt4->bindParam(':id', $id, PDO::PARAM_INT);
             $stmt4->execute();
-            
+
             $this->conn->commit();
             return true;
         } catch (Exception $e) {
@@ -272,7 +272,7 @@ class OrderModel
             return false;
         }
     }
-    
+
     // Tìm kiếm đơn hàng theo các tiêu chí khác nhau
     public function searchOrders($keyword, $status = null, $startDate = null, $endDate = null)
     {
@@ -288,42 +288,42 @@ class OrderModel
                   LEFT JOIN " . $this->order_status_table . " ttdh ON ttvc.trangThaiDonHang_id = ttdh.id
                   LEFT JOIN " . $this->payment_status_table . " tttt ON tt.trangThaiThanhToan_id = tttt.id
                   WHERE 1=1";
-        
+
         $params = array();
-        
+
         if (!empty($keyword)) {
             $query .= " AND (dh.maVanDon LIKE :keyword OR nd.hoTen LIKE :keyword)";
             $keywordParam = "%" . $keyword . "%";
             $params[':keyword'] = $keywordParam;
         }
-        
+
         if (!empty($status)) {
             $query .= " AND ttvc.trangThaiDonHang_id = :status";
             $params[':status'] = $status;
         }
-        
+
         if (!empty($startDate)) {
             $query .= " AND ttvc.ngayGiaoDuKien >= :startDate";
             $params[':startDate'] = $startDate;
         }
-        
+
         if (!empty($endDate)) {
             $query .= " AND ttvc.ngayGiaoDuKien <= :endDate";
             $params[':endDate'] = $endDate;
         }
-        
+
         $query .= " ORDER BY dh.id DESC";
-        
+
         $stmt = $this->conn->prepare($query);
-        
+
         foreach ($params as $key => $value) {
             $stmt->bindValue($key, $value);
         }
-        
+
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
-    
+
     // Lấy thống kê đơn hàng theo trạng thái
     public function getOrderStatistics()
     {
@@ -331,10 +331,44 @@ class OrderModel
                   FROM " . $this->order_status_table . " ttdh
                   LEFT JOIN " . $this->shipping_table . " ttvc ON ttvc.trangThaiDonHang_id = ttdh.id
                   GROUP BY ttdh.id, ttdh.tenTrangThai";
-        
+
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+    // Lấy danh sách đơn hàng của 1 người dùng dựa theo nguoiDung_id
+    public function getOrdersByUser($nguoiDung_id)
+    {
+        try {
+            $query = "SELECT 
+                        dh.id AS order_id,
+                        dh.maVanDon,
+                        MIN(ctd.ngayTao) AS order_date,
+                        SUM(ctd.tongTien) AS total_amount,
+                        ttvc.hoTenNguoiNhan AS nguoiNhan,
+                        ttdh.tenTrangThai AS trangThaiDonHang,
+                        tttt.tenTrangThai AS trangThaiThanhToan,
+                        tt.phuongThucThanhToan
+                        FROM DonHang dh
+                        LEFT JOIN ChiTietDonHang ctd ON dh.id = ctd.donHang_id
+                        LEFT JOIN ThongTinVanChuyen ttvc ON dh.id = ttvc.donHang_id
+                        LEFT JOIN TrangThaiDonHang ttdh ON ttvc.trangThaiDonHang_id = ttdh.id
+                        LEFT JOIN ThongTinThanhToan tt ON dh.id = tt.donHang_id
+                        LEFT JOIN TrangThaiThanhToan tttt ON tt.trangThaiThanhToan_id = tttt.id
+                        WHERE dh.nguoiDung_id = :nguoiDung_id
+                        GROUP BY dh.id, dh.maVanDon, ttvc.hoTenNguoiNhan, ttdh.tenTrangThai, tttt.tenTrangThai, tt.phuongThucThanhToan
+                        ORDER BY order_date DESC
+                        ";
+
+            $stmt = $this->conn->prepare($query);
+            $stmt->bindParam(':nguoiDung_id', $nguoiDung_id, PDO::PARAM_INT);
+            $stmt->execute();
+            return $stmt->fetchAll(PDO::FETCH_OBJ);
+        } catch (PDOException $e) {
+            error_log("Database error in getOrdersByUser: " . $e->getMessage());
+            return [];
+        }
+    }
+
 }
 ?>

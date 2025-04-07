@@ -72,6 +72,9 @@ class Authorization
         
         // Kiểm tra thời hạn token
         $payloadObj = json_decode($payload);
+        if (!isset($payloadObj->exp)) {
+            return false;
+        }
         $expiration = $payloadObj->exp;
         $now = time();
         

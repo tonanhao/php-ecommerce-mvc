@@ -3,13 +3,14 @@ require_once 'app/models/UserModel.php';
 require_once 'app/config/PlayHouseDBTest.php';
 require_once 'app/helper/Response.php';
 require_once 'app/helper/Authorization.php';
+require_once 'app/models/OrderModel.php';
 
 class UserAPIController
 {
     private $userModel;
     private $auth;
     private $response;
-
+    private $orderModel;
     public function __construct()
     {
         // Database connection
@@ -18,7 +19,7 @@ class UserAPIController
 
         // Initialize model
         $this->userModel = new UserModel($db);
-
+        $this->orderModel = new OrderModel($db);
         // Initialize auth helper
         $this->auth = new Authorization();
 
@@ -123,84 +124,176 @@ class UserAPIController
         }
     }
 
-    // Lấy thông tin người dùng
-    public function getUserProfile()
+    // API: Lấy thông tin profile
+    public function profile()
     {
-        // Kiểm tra phương thức request
         if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
             $this->response->sendError('Phương thức không được hỗ trợ', 405);
             return;
         }
 
-        // Kiểm tra xác thực
-        $userId = $this->auth->validateToken();
-        if (!$userId) {
-            $this->response->sendError('Không có quyền truy cập', 401);
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if (!isset($_SESSION['user_id'])) {
+            $this->response->sendError('Bạn chưa đăng nhập', 401);
             return;
         }
 
-        // Lấy thông tin người dùng
+        $userId = $_SESSION['user_id'];
         $user = $this->userModel->getUserById($userId);
+        $transactions = $this->orderModel->getOrdersByUser($userId);
 
         if ($user) {
-            // Bỏ trường mật khẩu trước khi trả về
-            unset($user->matKhau);
+            unset($user->matKhau); // Ẩn trường mật khẩu
 
-            $this->response->sendSuccess($user);
+            // Gộp thông tin người dùng và giao dịch thành một mảng
+            $data = [
+                'user' => $user,
+                'transactions' => $transactions
+            ];
+
+            $this->response->sendSuccess($data);
         } else {
             $this->response->sendError('Không tìm thấy thông tin người dùng', 404);
         }
     }
 
-    // Cập nhật thông tin cá nhân
-    public function updateProfile()
+
+    // Hiển thị trang profile
+    public function showProfilePage()
     {
-        // Kiểm tra phương thức request
-        if ($_SERVER['REQUEST_METHOD'] !== 'PUT') {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+        if (!isset($_SESSION['user_id'])) {
+            header("Location: /DA_ADMIN_TEST/account/login");
+            exit;
+        }
+        $user = $this->userModel->getUserById($_SESSION['user_id']);
+        if (!$user) {
+            echo "Không tìm thấy thông tin người dùng.";
+            exit;
+        }
+        // Lấy lịch sử giao dịch của người dùng
+        $transactions = $this->orderModel->getOrdersByUser($_SESSION['user_id']);
+
+        include 'app/views/profile.php';
+    }
+
+
+    // Cập nhật thông tin cá nhân
+    public function edit()
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+            if (session_status() === PHP_SESSION_NONE) {
+                session_start();
+            }
+            if (!isset($_SESSION['user_id'])) {
+                header("Location: /DA_ADMIN_TEST/account/login");
+                exit;
+            }
+            $user = $this->userModel->getUserById($_SESSION['user_id']);
+            if (!$user) {
+                echo "Không tìm thấy thông tin người dùng.";
+                exit;
+            }
+            include 'app/views/edit-profile.php';
+            return;
+        }
+    
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             $this->response->sendError('Phương thức không được hỗ trợ', 405);
             return;
         }
-
-        // Kiểm tra xác thực
-        $userId = $this->auth->validateToken();
-        if (!$userId) {
-            $this->response->sendError('Không có quyền truy cập', 401);
+    
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+    
+        if (!isset($_SESSION['user_id'])) {
+            $this->response->sendError('Bạn chưa đăng nhập', 401);
             return;
         }
-
-        // Lấy dữ liệu từ request
-        $data = json_decode(file_get_contents("php://input"));
-
-        // Lấy thông tin người dùng hiện tại
+    
+        $userId = $_SESSION['user_id'];
         $currentUser = $this->userModel->getUserById($userId);
-
         if (!$currentUser) {
             $this->response->sendError('Không tìm thấy thông tin người dùng', 404);
             return;
         }
-
-        // Cập nhật thông tin người dùng
+    
+        // Mặc định ảnh đại diện là null (không cập nhật)
+        $anhDaiDien = null;
+    
+        // Nếu có file ảnh được gửi lên (upload truyền thống từ form HTML)
+        if (isset($_FILES['anhDaiDien']) && $_FILES['anhDaiDien']['error'] === 0) {
+            $targetDir = $_SERVER['DOCUMENT_ROOT'] . '/DA_ADMIN_TEST/app/uploads/users/';
+            $relativeDir = '/DA_ADMIN_TEST/app/uploads/users/';
+            $fileName = uniqid() . '_' . basename($_FILES["anhDaiDien"]["name"]); // đặt tên file tránh trùng
+            $targetFilePath = $targetDir . $fileName;
+            $fileType = pathinfo($targetFilePath, PATHINFO_EXTENSION);
+            $allowTypes = ['jpg', 'png', 'jpeg', 'gif'];
+    
+            if (in_array(strtolower($fileType), $allowTypes)) {
+                if (move_uploaded_file($_FILES["anhDaiDien"]["tmp_name"], $targetFilePath)) {
+                    $anhDaiDien = $relativeDir . $fileName;
+                } else {
+                    $this->response->sendError('Không thể upload ảnh.', 500);
+                    return;
+                }
+            } else {
+                $this->response->sendError('Chỉ chấp nhận các định dạng JPG, JPEG, PNG, GIF.', 400);
+                return;
+            }
+        }
+    
+        // Nếu form gửi bằng JavaScript + JSON, lấy từ body
+        $data = json_decode(file_get_contents("php://input"));
+        if ($data !== null) {
+            if (isset($data->anhDaiDien)) {
+                // Xử lý base64 nếu ảnh được gửi dưới dạng base64
+                $base64String = $data->anhDaiDien;
+                if (preg_match('/^data:image\/(\w+);base64,/', $base64String, $type)) {
+                    $dataDecoded = substr($base64String, strpos($base64String, ',') + 1);
+                    $dataDecoded = base64_decode($dataDecoded);
+                    $extension = strtolower($type[1]);
+                    if (!in_array($extension, ['jpg', 'jpeg', 'png', 'gif'])) {
+                        $this->response->sendError('Định dạng ảnh không hợp lệ', 400);
+                        return;
+                    }
+                    $fileName = uniqid() . '.' . $extension;
+                    $filePath = $_SERVER['DOCUMENT_ROOT'] . '/DA_ADMIN_TEST/app/uploads/users/' . $fileName;
+                    file_put_contents($filePath, $dataDecoded);
+                    $anhDaiDien = '/DA_ADMIN_TEST/app/uploads/users/' . $fileName;
+                }
+            }
+        }
+    
+        // Cập nhật thông tin
         $updateUserResult = $this->userModel->updateUserInfo(
             $currentUser->nguoiDung_id,
             isset($data->hoTen) ? $data->hoTen : $currentUser->hoTen,
             isset($data->ngaySinh) ? $data->ngaySinh : $currentUser->ngaySinh,
             isset($data->diaChi) ? $data->diaChi : $currentUser->diaChi,
-            isset($data->anhDaiDien) ? $data->anhDaiDien : null
+            $anhDaiDien ?? $currentUser->anhDaiDien // Nếu không cập nhật, giữ nguyên ảnh cũ
         );
-
-        // Cập nhật thông tin tài khoản
+    
         $updateAccountResult = $this->userModel->updateAccountInfo(
             $userId,
             isset($data->email) ? $data->email : $currentUser->email,
             isset($data->soDienThoai) ? $data->soDienThoai : $currentUser->soDienThoai
         );
-
+    
         if ($updateUserResult && $updateAccountResult) {
             $this->response->sendSuccess(['message' => 'Cập nhật thông tin thành công']);
         } else {
             $this->response->sendError('Cập nhật thông tin thất bại', 500);
         }
     }
+    
+
     // Xử lý quên mật khẩu (gửi email với link reset)
     public function forgotPassword()
     {
@@ -313,37 +406,53 @@ class UserAPIController
     // Đổi mật khẩu
     public function changePassword()
     {
-        // Kiểm tra phương thức request
-        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+        // Nếu là GET mà không có dữ liệu, hiển thị giao diện đổi mật khẩu
+        if ($_SERVER['REQUEST_METHOD'] === 'GET' && empty(file_get_contents("php://input"))) {
+            if (session_status() === PHP_SESSION_NONE) {
+                session_start();
+            }
+            if (!isset($_SESSION['user_id'])) {
+                header("Location: /DA_ADMIN_TEST/account/login");
+                exit;
+            }
+            include 'app/views/change-pass.php';
+            return;
+        }
+        
+        // Nếu không phải POST, trả về lỗi
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             $this->response->sendError('Phương thức không được hỗ trợ', 405);
             return;
         }
-
-        // Kiểm tra xác thực
-        $userId = $this->auth->validateToken();
-        if (!$userId) {
-            $this->response->sendError('Không có quyền truy cập', 401);
+    
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+        if (!isset($_SESSION['user_id'])) {
+            $this->response->sendError('Bạn chưa đăng nhập', 401);
             return;
         }
-
-        // Lấy dữ liệu từ request
+        $userId = $_SESSION['user_id'];
+    
         $data = json_decode(file_get_contents("php://input"));
-
-        // Kiểm tra dữ liệu đầu vào
-        if (empty($data->oldPassword) || empty($data->newPassword)) {
+        if (empty($data->oldPassword)) {
             $this->response->sendError('Vui lòng nhập đầy đủ mật khẩu cũ và mật khẩu mới', 400);
             return;
+        }elseif ( empty($data->newPassword)) {
+            $this->response->sendError('Vui lòng nhập mật khẩu mới', 400);
+            return;
         }
-
-        // Xử lý đổi mật khẩu
+    
         $result = $this->userModel->changePassword($userId, $data->oldPassword, $data->newPassword);
-
+    
         if ($result['success']) {
             $this->response->sendSuccess(['message' => $result['message']]);
         } else {
             $this->response->sendError($result['message'], 400);
         }
     }
+    
+
     public function logout()
     {
         // Đoạn code PHP xử lý đăng xuất (logout)
@@ -551,6 +660,10 @@ class UserAPIController
         // Lấy danh sách trạng thái tài khoản
         $statuses = $this->userModel->getAllAccountStatuses();
 
-        $this->response->sendSuccess($statuses);
+        if ($statuses) {
+            $this->response->sendSuccess($statuses);
+        } else {
+            $this->response->sendError('Không lấy được danh sách trạng thái tài khoản', 500);
+        }
     }
 }
