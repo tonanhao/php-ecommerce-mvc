@@ -375,12 +375,14 @@
             gap: 8px;
             /* Khoảng cách giữa icon và chữ */
         }
+
         .dropdownAccount-content>i {
             font-size: 16px;
             /* Kích thước icon */
             color: #333;
             /* Màu icon */
         }
+
         /* Hiệu ứng khi hover vào liên kết */
         .dropdownAccount-content a:hover {
             background-color: #f1f1f1;
@@ -390,12 +392,20 @@
         .dropdownAccount:hover .dropdownAccount-content {
             display: block;
         }
+
         /* Tùy chỉnh thêm cho nút (nếu cần) */
         .icon-btn {
             background: none;
             border: none;
             cursor: pointer;
         }
+        .user-avatar {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
     </style>
 </head>
 
@@ -468,14 +478,16 @@
                     </button>
                     <div class="dropdownAccount">
                         <button class="icon-btn" id="userBtnHeader" title="Tài khoản">
-                            <img src="/DA_ADMIN_TEST/app/assets/images/user.png" alt="User">
+                            <img src="<?php echo isset($user->anhDaiDien) && !empty($user->anhDaiDien) ? $user->anhDaiDien : '/DA_ADMIN_TEST/app/assets/images/user.png'; ?>"
+                                alt="Avatar" onerror="this.src='/DA_ADMIN_TEST/app/assets/images/user.png'">
                         </button>
                         <div class="dropdownAccount-content">
-                            <a href="/DA_ADMIN_TEST/tai-khoan/thong-tin">Thông tin cá nhân</a>
+                            <a href="/DA_ADMIN_TEST/account/profile">Thông tin cá nhân</a>
                             <a href="/DA_ADMIN_TEST/account/logout" id="logoutLink"><i class="material-icons">logout</i>
                                 Đăng xuất</a>
                         </div>
                     </div>
+
                     <?php
                     require_once 'app/models/WishListModel.php';
 
@@ -590,8 +602,9 @@
                         <img src="/DA_ADMIN_TEST/app/assets/images/user.png" alt="User">
                     </button>
                     <div class="dropdownAccount-content user2">
-                        <a href="/DA_ADMIN_TEST/tai-khoan/thong-tin">Thông tin cá nhân</a>
-                        <a href="/DA_ADMIN_TEST/account/logout" id="logoutLinkOver"><i class="material-icons">logout</i> Đăng xuất</a>
+                        <a href="/DA_ADMIN_TEST/account/profile">Thông tin cá nhân</a>
+                        <a href="/DA_ADMIN_TEST/account/logout" id="logoutLinkOver"><i class="material-icons">logout</i>
+                            Đăng xuất</a>
                     </div>
                 </div>
                 <button class="icon-btn" title="Yêu thích">

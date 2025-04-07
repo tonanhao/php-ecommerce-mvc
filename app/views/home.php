@@ -222,6 +222,11 @@ include 'app/views/templates/header.php';
                     <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61l1.38-7.39H6"></path>
                 </svg>
             `;
+            // Thêm điều kiện disabled nếu sản phẩm hết hàng hoặc tag 'sold out'
+            if (product.soLuongTon <= 0 || (product.badge_name && product.badge_name.toLowerCase() === 'sold out')) {
+                btnCart.disabled = true;
+                btnCart.classList.add('disabled'); // Nếu bạn muốn style riêng cho nút disabled
+            }
             btnCart.addEventListener('click', function (e) {
                 e.stopPropagation();
                 handleAddToCart(product.id);

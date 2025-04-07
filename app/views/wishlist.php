@@ -35,7 +35,7 @@ include 'app/views/templates/header.php';
                                         <!-- Overlay Buttons -->
                                         <div class="overlay-buttons">
                                             <!-- Add to Cart Button -->
-                                            <button aria-label="Thêm vào giỏ hàng"
+                                            <button aria-label="Thêm vào giỏ hàng" <?php echo ($product['soLuongTon'] <= 0 || (isset($product['badge_name']) && strtolower($product['badge_name']) === 'sold out')) ? 'disabled' : ''; ?>
                                                 onclick="handleAddToCart(<?= $product['sanPham_id']; ?>, <?= $product['gia']; ?>)">
                                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                                     stroke-linecap="round" stroke-linejoin="round">

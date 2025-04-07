@@ -83,6 +83,12 @@ $currentPath = $_SERVER['REQUEST_URI'];
             <i class="fas fa-users"></i>
             <span>Users</span>
           </a>
+          <a href="/DA_ADMIN_TEST/"
+             class="nav-item <?= (strpos($currentPath, 'login') !== false) ? 'active' : '' ?>"
+             data-tab="login">
+            <i class="fas fa-sign-in-alt"></i>
+            <span>Trang Chủ</span>
+          </a>
         <?php elseif (SessionHelper::isNhanVien()): ?>
           <!-- Menu cho Nhân Viên -->
           <a href="/DA_ADMIN_TEST/Admin/Request"
@@ -90,6 +96,12 @@ $currentPath = $_SERVER['REQUEST_URI'];
              data-tab="requests">
             <i class="fa-solid fa-comment"></i>
             <span>Request</span>
+          </a>
+          <a href="/DA_ADMIN_TEST/"
+             class="nav-item <?= (strpos($currentPath, 'login') !== false) ? 'active' : '' ?>"
+             data-tab="login">
+            <i class="fas fa-sign-in-alt"></i>
+            <span>Trang Chủ</span>
           </a>
         <?php else: ?>
           <!-- Menu cho Guest -->

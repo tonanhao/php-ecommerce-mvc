@@ -105,18 +105,22 @@ class UserAPIController
         $result = $this->userModel->login($data->tenDangNhap, $data->matKhau);
 
         if ($result['success']) {
+            $user = $this->userModel->getUserById($result['user_id']);
             // Lưu thông tin user vào session
             $_SESSION['user_id'] = $result['user_id'];
             $_SESSION['username'] = $data->tenDangNhap;
             $_SESSION['role'] = $result['role'];
             // Tạo token đăng nhập
             $token = $this->auth->generateToken($result['user_id']);
-
+            $avatar = (!empty($user->anhDaiDien)) ? $user->anhDaiDien : '/DA_ADMIN_TEST/app/assets/images/UserDefault.png';
             $this->response->sendSuccess([
                 'message' => 'Đăng nhập thành công',
                 'user_id' => $result['user_id'],
                 'nguoiDung_id' => $result['nguoiDung_id'],
                 'role' => $result['role'],
+                'anhDaiDien'   => !empty($user->anhDaiDien) 
+                ? $user->anhDaiDien 
+                : '/DA_ADMIN_TEST/app/assets/images/UserDefault.png',
                 'token' => $token
             ]);
         } else {
@@ -455,28 +459,26 @@ class UserAPIController
 
     public function logout()
     {
-        // Đoạn code PHP xử lý đăng xuất (logout)
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             session_unset();
             session_destroy();
-            // Xóa cookie session nếu cần
             if (ini_get("session.use_cookies")) {
                 $params = session_get_cookie_params();
                 setcookie(
-                    session_name(),
-                    '',
-                    time() - 42000,
-                    $params["path"],
-                    $params["domain"],
-                    $params["secure"],
-                    $params["httponly"]
+                    session_name(), '', time() - 42000,
+                    $params["path"], $params["domain"],
+                    $params["secure"], $params["httponly"]
                 );
             }
-            echo json_encode(['message' => 'Đăng xuất thành công']);
+            echo json_encode([
+                'message' => 'Đăng xuất thành công',
+                // Bạn có thể trả về avatar mặc định nếu muốn client hiển thị lại:
+                'anhDaiDien' => '/DA_ADMIN_TEST/app/assets/images/UserDefault.png'
+            ]);
             exit;
         }
-
     }
+    
 
     // ----- Các chức năng quản trị -----
 

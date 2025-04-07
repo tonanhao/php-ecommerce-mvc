@@ -123,7 +123,7 @@
                         <div class="empty-state">
                             <div class="empty-icon"><i class="fas fa-shopping-cart"></i></div>
                             <p>Hiện chưa có giao dịch nào.</p>
-                            <a href="/DA_ADMIN_TEST/Shop" class="btn-shop">Mua sắm ngay</a>
+                            <a href="/DA_ADMIN_TEST/san-pham" class="btn-shop">Mua sắm ngay</a>
                         </div>
                     <?php endif; ?>
                 </div>
@@ -215,7 +215,7 @@
     .stat-value {
         font-size: 22px;
         font-weight: 700;
-        color: var(--primary-color);
+        color: #20B2AA;
     }
 
     .stat-label {
@@ -437,13 +437,13 @@
     }
 
     .btn-shop {
-        background-color: var(--primary-color);
+        background-color: #20B2AA;
         color: white;
         margin-top: 15px;
     }
 
     .btn-shop:hover {
-        background-color: #3a5bd9;
+        background-color:rgb(41, 203, 195);
     }
 
     /* Empty State Styles */
