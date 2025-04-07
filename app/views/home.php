@@ -311,7 +311,9 @@ include 'app/views/templates/header.php';
         // Lấy dữ liệu sản phẩm từ PHP (nếu có)
         <?php if (isset($products) && !empty($products)): ?>
             const initialProducts = <?php echo json_encode($products); ?>;
-            initializeProducts(initialProducts);
+            // Giới hạn số sản phẩm hiển thị là 8
+            const limitedProducts = initialProducts.slice(0, 8);
+            initializeProducts(limitedProducts);
         <?php endif; ?>
     });
 </script>
